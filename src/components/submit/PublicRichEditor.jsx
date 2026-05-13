@@ -34,7 +34,7 @@ const PublicRichEditor = ({ value, onChange, placeholder = 'Write your story her
       Link.configure({
         openOnClick: false,
         HTMLAttributes: {
-          class: 'text-emerald-600 underline',
+          class: 'text-secondary underline',
           rel: 'nofollow noopener noreferrer', // Force nofollow by default
         },
       }),
@@ -76,7 +76,7 @@ const PublicRichEditor = ({ value, onChange, placeholder = 'Write your story her
       onClick={onClick}
       title={title}
       className={`p-2 rounded-md transition-colors ${
-        isActive ? 'bg-emerald-100 text-emerald-700' : 'text-stone-600 hover:bg-stone-100'
+        isActive ? 'bg-primary text-secondary' : 'text-stone-600 hover:bg-stone-100'
       }`}
     >
       <Icon size={18} />
@@ -84,7 +84,7 @@ const PublicRichEditor = ({ value, onChange, placeholder = 'Write your story her
   );
 
   return (
-    <div className="w-full border border-stone-200 rounded-xl overflow-hidden bg-white shadow-sm focus-within:ring-2 focus-within:ring-emerald-500/20 focus-within:border-emerald-500 transition-all">
+    <div className="w-full border border-stone-200 rounded-xl overflow-hidden bg-white shadow-sm focus-within:ring-2 focus-within:ring-secondary/20 focus-within:border-secondary transition-all">
       {/* Toolbar */}
       <div className="flex items-center flex-wrap gap-1 p-2 border-b border-stone-100 bg-stone-50/50">
         <MenuButton 
@@ -162,7 +162,7 @@ const PublicRichEditor = ({ value, onChange, placeholder = 'Write your story her
       {/* Editor Surface */}
       <div className="relative">
         {editor.isEmpty && (
-          <div className="absolute top-4 left-4 text-stone-400 pointer-events-none text-sm italic">
+          <div className="absolute top-4 left-4 text-stone-400 pointer-events-none text-sm">
             {placeholder}
           </div>
         )}

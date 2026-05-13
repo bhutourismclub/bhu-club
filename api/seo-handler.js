@@ -4,7 +4,7 @@ const axios = require('axios');
 // --- CONFIG ---
 const PROJECT_ID = process.env.REACT_APP_FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID || process.env.FIREBASE_PROJECT_ID;
 const API_KEY = process.env.REACT_APP_FIREBASE_API_KEY || process.env.VITE_FIREBASE_API_KEY || process.env.FIREBASE_API_KEY;
-const SITE_URL = 'https://entrepreneurs.bd';
+const SITE_URL = 'https://bhutourismclub.in';
 const FONT_URL = 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/notosans/NotoSans%5Bwdth%2Cwght%5D.ttf';
 
 // --- FONT CACHE ---
@@ -41,7 +41,7 @@ const HTML_SHELL = `<!DOCTYPE html>
 </head>
 <body>
     <div class="loader">
-        <img src="/logo.png" alt="Entrepreneurs BD" class="logo" />
+        <img src="/logo.png" alt="BHU Tourism Club" class="logo" />
         <div class="spinner"></div>
         <div style="color: #064e3b; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Loading Growth Engine...</div>
     </div>
@@ -65,7 +65,7 @@ const BOT_HTML_SHELL = `<!DOCTYPE html>
 <body>
     <header style="padding:20px;text-align:center;">
         <a href="/">
-            <img src="/logo.png" alt="Entrepreneurs BD" width="120" height="auto" />
+            <img src="/logo.png" alt="BHU Tourism Club" width="120" height="auto" />
         </a>
     </header>
     <main style="max-width:800px;margin:0 auto;padding:20px;font-family:system-ui,sans-serif;">
@@ -73,7 +73,7 @@ const BOT_HTML_SHELL = `<!DOCTYPE html>
         <p>{{PAGE_DESCRIPTION}}</p>
     </main>
     <footer style="text-align:center;padding:20px;font-size:12px;color:#78716c;">
-        <p>&copy; ${new Date().getFullYear()} entrepreneurs.bd. All rights reserved.</p>
+        <p>&copy; ${new Date().getFullYear()} bhutourismclub.in. All rights reserved.</p>
         <nav>
             <a href="/blog">Blog</a> | <a href="/entrepreneurs">Entrepreneurs</a> | <a href="/directory">Directory</a> | <a href="/about">About</a> | <a href="/contact">Contact</a>
         </nav>
@@ -121,7 +121,7 @@ async function fetchFirestoreDoc(collection, slug) {
 async function generateOgImage(title, description, image, category) {
   const clean = (s) => (s || '').replace(/[^\x20-\x7E\u0980-\u09FF]/g, '').trim();
   const pEsc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const cleanTitle = pEsc(clean(title) || 'Entrepreneurs BD');
+  const cleanTitle = pEsc(clean(title) || 'BHU Tourism Club');
   const cleanCat = pEsc(clean(category) || 'STARTUP').toUpperCase();
 
   const font = await getFont();
@@ -184,7 +184,7 @@ async function generateOgImage(title, description, image, category) {
   layers.push({ input: barSvg, top: 540, left: 80 });
 
   // Footer watermark
-  const footOpts = { text: { text: `<span foreground="white" font_size="12pt" font_style="italic">entrepreneurs.bd</span>`, font: 'Noto Sans', rgba: true } };
+  const footOpts = { text: { text: `<span foreground="white" font_size="12pt" font_style="italic">bhutourismclub.in</span>`, font: 'Noto Sans', rgba: true } };
   if (fontFile) footOpts.text.fontfile = fontFile;
   try {
     const footBuf = await sharp(footOpts).png().toBuffer();
@@ -204,83 +204,83 @@ async function generateOgImage(title, description, image, category) {
 // --- STATIC PAGES CONFIG ---
 const STATIC_PAGES = {
   'submit': {
-    title: 'Apply to be Listed | Entrepreneurs BD',
+    title: 'Apply to be Listed | BHU Tourism Club',
     description: 'Share your journey or list your business in Bangladesh\'s premier entrepreneur directory and community ecosystem.',
     category: 'COMMUNITY'
   },
   'about': {
-    title: 'About Us | Entrepreneurs BD',
+    title: 'About Us | BHU Tourism Club',
     description: 'Learn about our mission to empower the next generation of business leaders and visionaries in Bangladesh.',
     category: 'MISSION'
   },
   'contact': {
-    title: 'Contact Us | Entrepreneurs BD',
-    description: 'Get in touch with the Entrepreneurs BD team for support, partnerships, or inquiries.',
+    title: 'Contact Us | BHU Tourism Club',
+    description: 'Get in touch with the BHU Tourism Club team for support, partnerships, or inquiries.',
     category: 'SUPPORT'
   },
   'blog': {
-    title: 'Insights & Stories | Entrepreneurs BD',
+    title: 'Insights & Stories | BHU Tourism Club',
     description: 'Explore the latest stories, guides, and insights from the Bangladeshi startup ecosystem.',
     category: 'INSIGHTS'
   },
   'entrepreneurs': {
-    title: 'Founder Directory | Entrepreneurs BD',
+    title: 'Founder Directory | BHU Tourism Club',
     description: 'Discover and connect with the visionaries building the future of Bangladesh.',
     category: 'FOUNDERS'
   },
   'directory': {
-    title: 'Business Directory | Entrepreneurs BD',
+    title: 'Business Directory | BHU Tourism Club',
     description: 'Browse the most comprehensive directory of startups and companies in Bangladesh.',
     category: 'DIRECTORY'
   },
   'knowledge': {
-    title: 'Knowledge Hub | Entrepreneurs BD',
+    title: 'Knowledge Hub | BHU Tourism Club',
     description: 'Access a wealth of resources, guides, and FAQs to help you scale your business.',
     category: 'KNOWLEDGE'
   },
   'resources': {
-    title: 'Resource Center | Entrepreneurs BD',
+    title: 'Resource Center | BHU Tourism Club',
     description: 'Tools and templates to accelerate your entrepreneurial journey.',
     category: 'RESOURCES'
   },
   'editorial': {
-    title: 'Editorial | Entrepreneurs BD',
+    title: 'Editorial | BHU Tourism Club',
     description: 'Curated content and deep dives into the trends shaping Bangladesh\'s economy.',
     category: 'EDITORIAL'
   },
   'author': {
-    title: 'Author Profiles | Entrepreneurs BD',
-    description: 'Connect with the contributors and thought leaders shaping the conversation at Entrepreneurs BD.',
+    title: 'Author Profiles | BHU Tourism Club',
+    description: 'Connect with the contributors and thought leaders shaping the conversation at BHU Tourism Club.',
     category: 'AUTHOR'
   },
   'faqs': {
-    title: 'Frequently Asked Questions | Entrepreneurs BD',
+    title: 'Frequently Asked Questions | BHU Tourism Club',
     description: 'Find answers to common questions about our platform, services, and the Bangladeshi startup ecosystem.',
     category: 'SUPPORT'
   },
   'guides': {
-    title: 'Entrepreneurship Guides | Entrepreneurs BD',
+    title: 'Entrepreneurship Guides | BHU Tourism Club',
     description: 'Step-by-step guides to starting and scaling your business in Bangladesh.',
     category: 'KNOWLEDGE'
   },
   'glossary': {
-    title: 'Startup Glossary | Entrepreneurs BD',
+    title: 'Startup Glossary | BHU Tourism Club',
     description: 'Master the terminology of the startup and investment world.',
     category: 'KNOWLEDGE'
   },
   'privacy': {
-    title: 'Privacy Policy | Entrepreneurs BD',
-    description: 'Learn how we protect and manage your data at Entrepreneurs BD.',
+    title: 'Privacy Policy | BHU Tourism Club',
+    description: 'Learn how we protect and manage your data at BHU Tourism Club.',
     category: 'LEGAL'
   },
   'disclaimer': {
-    title: 'Disclaimer | Entrepreneurs BD',
+    title: 'Disclaimer | BHU Tourism Club',
     description: 'Important legal information and disclaimers regarding our content and services.',
     category: 'LEGAL'
   },
   'terms': {
-    title: 'Terms of Service | Entrepreneurs BD',
-    description: 'Read the terms and conditions governing your use of the entrepreneurs.bd platform.',
+    title: 'Terms of Service | BHU Tourism Club',
+    description: 'Read the terms and conditions governing your use of the bhutourismclub.in platform.',
     category: 'LEGAL'
   }
 };
@@ -288,7 +288,7 @@ const STATIC_PAGES = {
 // --- MAIN HANDLER ---
 module.exports = async (req, res) => {
   const userAgent = req.headers['user-agent'] || '';
-  const host = req.headers.host || 'entrepreneurs.bd';
+  const host = req.headers.host || 'bhutourismclub.in';
   const protocol = req.headers['x-forwarded-proto'] || 'https';
   const SITE_URL_DYN = `${protocol}://${host}`;
   const isBot = /googlebot|bingbot|yandex|baiduspider|facebookexternalhit|facebot|whatsapp|linkedinbot|twitterbot|slackbot|discordbot|telegrambot|applebot|crawl|spider|metainspector|structured-data|rich-results|semrush|ahrefs|mj12bot|dotbot|petalbot/i.test(userAgent);
@@ -328,7 +328,7 @@ module.exports = async (req, res) => {
   const escapedRedirectPath = `${finalPath}${finalPath.includes('?') ? '&' : '?'}no_bot=1`;
 
   try {
-    let title = "Entrepreneurs BD | The National Engine of Growth";
+    let title = "BHU Tourism Club | The National Engine of Growth";
     let description = "Bangladesh's premier growth hub for startups and visionaries. Connect, discover, and scale your business within our national entrepreneurship ecosystem.";
     let image = `${SITE_URL}/og-default.png`;
     let docData = null;
@@ -370,13 +370,13 @@ module.exports = async (req, res) => {
     const dynamicOgUrl = `${SITE_URL}/api/og-image?title=${encodeURIComponent(title.substring(0, 100))}&amp;description=${encodeURIComponent(description.substring(0, 160))}&amp;image=${encodeURIComponent(image)}&amp;category=${encodeURIComponent(dynamicCategory)}`;
 
     const orgSchema = { 
-      "@context": "https://schema.org", "@type": "Organization", "name": "Entrepreneurs BD", 
+      "@context": "https://schema.org", "@type": "Organization", "name": "BHU Tourism Club", 
       "url": SITE_URL, "logo": `${SITE_URL}/logo.png`, 
       "contactPoint": { "@type": "ContactPoint", "telephone": "+8801700000000", "contactType": "customer service" },
       "sameAs": ["https://www.facebook.com/entrepreneursbd.official/"] 
     };
     const websiteSchema = {
-      "@context": "https://schema.org", "@type": "WebSite", "name": "Entrepreneurs BD", "url": SITE_URL,
+      "@context": "https://schema.org", "@type": "WebSite", "name": "BHU Tourism Club", "url": SITE_URL,
       "potentialAction": { "@type": "SearchAction", "target": `${SITE_URL}/search?q={search_term_string}`, "query-input": "required name=search_term_string" }
     };
     let mainSchema = { "@context": "https://schema.org", "@type": "WebPage", "headline": title, "description": description, "image": image, "url": currentAbsoluteUrl };
@@ -388,7 +388,7 @@ module.exports = async (req, res) => {
       <title>${safeTitle}</title>
       <meta name="description" content="${safeDescription}">
       <link rel="canonical" href="${currentAbsoluteUrl}">
-      <meta property="og:site_name" content="Entrepreneurs BD">
+      <meta property="og:site_name" content="BHU Tourism Club">
       <meta property="og:type" content="${type === 'blog' ? 'article' : 'website'}">
       <meta property="og:title" content="${safeTitle}">
       <meta property="og:description" content="${safeDescription}">

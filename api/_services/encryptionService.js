@@ -9,7 +9,7 @@ const KEY_LENGTH = 32;
 
 // Use a master key from environment or generate deterministically
 const getMasterKey = () => {
-  const masterSecret = process.env.ENCRYPTION_MASTER_KEY || 'entrepreneurs-bd-ai-master-key-2024';
+  const masterSecret = process.env.ENCRYPTION_MASTER_KEY || 'bhutourismclub.in-ai-master-key-2024';
   return crypto.scryptSync(masterSecret, process.env.ENCRYPTION_SALT || 'salt', KEY_LENGTH);
 };
 

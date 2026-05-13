@@ -371,7 +371,7 @@ export const ProviderSetup = ({ refreshTrigger }) => {
           <Button
             type="submit"
             disabled={settingUp || !setupForm.provider || !setupForm.profile || !setupForm.apiKey}
-            className="w-full bg-emerald-600 hover:bg-emerald-700 text-white"
+            className="w-full bg-secondary hover:bg-secondary text-white"
           >
             {settingUp ? (
               <>
@@ -405,7 +405,7 @@ export const ProviderSetup = ({ refreshTrigger }) => {
                   <div>
                     <p className="font-medium text-stone-900">{provider.label}</p>
                     {isEnabled ? (
-                      <p className="text-xs text-emerald-600 flex items-center gap-1">
+                      <p className="text-xs text-secondary flex items-center gap-1">
                         <CheckCircle className="w-3 h-3" />
                         Configured • {models.length} models available
                       </p>
@@ -455,7 +455,7 @@ export const ProviderSetup = ({ refreshTrigger }) => {
                         )}
                       </Button>
                       <div
-                        className="px-3 py-1 bg-emerald-100 text-emerald-700 rounded text-xs font-medium"
+                        className="px-3 py-1 bg-primary text-secondary rounded text-xs font-medium"
                       >
                         Active
                       </div>
@@ -507,7 +507,7 @@ export const ProviderSetup = ({ refreshTrigger }) => {
                 key={profile.id}
                 className={`border rounded-lg p-4 transition ${
                   editingProfileId === profile.id
-                    ? 'bg-emerald-50 border-emerald-300'
+                    ? 'bg-stone-50 border-secondary'
                     : 'bg-white border-stone-200 hover:border-stone-300'
                 }`}
               >
@@ -549,7 +549,7 @@ export const ProviderSetup = ({ refreshTrigger }) => {
                 )}
 
                 {editingProfileId === profile.id && (
-                  <form onSubmit={handleSaveEditProfile} className="mt-3 border-t border-emerald-200 pt-3 space-y-2">
+                  <form onSubmit={handleSaveEditProfile} className="mt-3 border-t border-secondary pt-3 space-y-2">
                     <div>
                       <label className="block text-xs font-medium text-stone-700 mb-1">
                         Profile Name
@@ -609,7 +609,7 @@ export const ProviderSetup = ({ refreshTrigger }) => {
                       <button
                         type="submit"
                         disabled={settingUp}
-                        className="flex-1 px-2 py-1.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded text-sm font-medium"
+                        className="flex-1 px-2 py-1.5 bg-secondary hover:bg-secondary disabled:opacity-50 text-white rounded text-sm font-medium"
                       >
                         {settingUp ? (
                           <>
@@ -679,16 +679,16 @@ export const ProviderSetup = ({ refreshTrigger }) => {
       </div>
 
       {/* Global AI Settings */}
-      <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-6 space-y-4 shadow-sm">
+      <div className="bg-stone-50 border border-secondary rounded-lg p-6 space-y-4 shadow-sm">
         <div className="flex items-center gap-2 mb-2">
            <span className="text-xl">⚙️</span>
-           <h3 className="text-lg font-bold text-emerald-900">Global Content Engine Settings</h3>
+           <h3 className="text-lg font-bold text-secondary">Global Content Engine Settings</h3>
         </div>
         
         <form onSubmit={handleSaveSettings} className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-semibold text-emerald-800 mb-2">
+              <label className="block text-sm font-semibold text-secondary mb-2">
                 Minimum FAQ Generation
               </label>
               <input
@@ -697,31 +697,31 @@ export const ProviderSetup = ({ refreshTrigger }) => {
                 max="15"
                 value={globalSettings.minFaqCount || 3}
                 onChange={(e) => setGlobalSettings({ ...globalSettings, minFaqCount: parseInt(e.target.value) || 3 })}
-                className="w-full px-3 py-2 border border-emerald-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+                className="w-full px-3 py-2 border border-secondary rounded-lg focus:ring-2 focus:ring-secondary outline-none"
               />
-              <p className="text-[10px] text-emerald-700 mt-1 italic">
+              <p className="text-[10px] text-secondary mt-1">
                  Default number of FAQs generated for every post.
               </p>
             </div>
           </div>
 
-          <div className="pt-2 border-t border-emerald-200">
-            <label className="block text-sm font-semibold text-emerald-800 mb-2 flex items-center gap-2">
+          <div className="pt-2 border-t border-secondary">
+            <label className="block text-sm font-semibold text-secondary mb-2 flex items-center gap-2">
               <span className="text-amber-600">⚡</span> Default Custom Prompt Override (Advanced)
             </label>
             <textarea
               value={globalSettings.defaultCustomPrompt || ''}
               onChange={(e) => setGlobalSettings({ ...globalSettings, defaultCustomPrompt: e.target.value })}
               placeholder="e.g. Write everything in a professional tone. Avoid using passive voice..."
-              className="w-full h-32 px-3 py-2 border border-emerald-300 rounded-lg font-mono text-sm focus:ring-2 focus:ring-emerald-500 outline-none shadow-inner"
+              className="w-full h-32 px-3 py-2 border border-secondary rounded-lg font-mono text-sm focus:ring-2 focus:ring-secondary outline-none shadow-inner"
             />
             <div className="flex flex-wrap gap-2 mt-2">
-               <span className="text-[10px] font-bold text-emerald-800 uppercase tracking-wider">Available Placeholders:</span>
+               <span className="text-[10px] font-bold text-secondary uppercase tracking-wider">Available Placeholders:</span>
                {['[Topic]', '[Keywords]', '[Tone]'].map(tag => (
-                 <code key={tag} className="text-[10px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded border border-emerald-200">{tag}</code>
+                 <code key={tag} className="text-[10px] bg-primary text-secondary px-1.5 py-0.5 rounded border border-secondary">{tag}</code>
                ))}
             </div>
-            <p className="text-[10px] text-emerald-700 mt-2 font-medium leading-relaxed">
+            <p className="text-[10px] text-secondary mt-2 font-medium leading-relaxed">
               This prompt will be <strong>pre-filled</strong> in the AI Post Generator when the "Custom Prompt Override" toggle is enabled. 
               Useful for setting global brand guidelines or rules that apply to all generations.
             </p>
@@ -731,7 +731,7 @@ export const ProviderSetup = ({ refreshTrigger }) => {
              <Button 
                 type="submit" 
                 disabled={savingSettings}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+                className="bg-secondary hover:bg-secondary text-white font-bold"
              >
                 {savingSettings ? (
                   <>

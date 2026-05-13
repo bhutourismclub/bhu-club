@@ -63,7 +63,7 @@ const MenuButton = ({ onClick, isActive, disabled, children, title }) => (
     size="sm"
     onClick={onClick}
     disabled={disabled}
-    className={`p-2 h-8 w-8 ${isActive ? 'bg-emerald-100 text-emerald-900' : 'text-stone-600 hover:bg-stone-100'}`}
+    className={`p-2 h-8 w-8 ${isActive ? 'bg-primary text-secondary' : 'text-stone-600 hover:bg-stone-100'}`}
     title={title}
   >
     {children}
@@ -150,7 +150,7 @@ const TipTapEditor = ({ content, onChange, placeholder = 'Start writing your con
       SafeLink.configure({
         openOnClick: false,
         HTMLAttributes: {
-          class: 'text-emerald-900 underline',
+          class: 'text-secondary underline',
         },
       }),
       Image.configure({
@@ -466,7 +466,7 @@ const TipTapEditor = ({ content, onChange, placeholder = 'Start writing your con
               href={editor.getAttributes('link').href || editor.getAttributes('link')['data-actual-href']} 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-emerald-700 hover:underline px-2 text-xs font-medium max-w-[150px] truncate"
+              className="text-secondary hover:underline px-2 text-xs font-medium max-w-[150px] truncate"
               title={editor.getAttributes('link').href || editor.getAttributes('link')['data-actual-href']}
             >
               {editor.getAttributes('link').href || editor.getAttributes('link')['data-actual-href']}
@@ -478,7 +478,7 @@ const TipTapEditor = ({ content, onChange, placeholder = 'Start writing your con
               onClick={() => window.open(editor.getAttributes('link').href || editor.getAttributes('link')['data-actual-href'], '_blank')} 
               title="Open in new tab"
             >
-              <ExternalLink size={14} className="text-emerald-600" />
+              <ExternalLink size={14} className="text-secondary" />
             </MenuButton>
 
             <MenuButton 
@@ -487,7 +487,7 @@ const TipTapEditor = ({ content, onChange, placeholder = 'Start writing your con
               }} 
               title="Edit Link"
             >
-              <Edit3 size={14} className="text-emerald-600" />
+              <Edit3 size={14} className="text-secondary" />
             </MenuButton>
 
             <MenuButton 
@@ -528,7 +528,7 @@ const TipTapEditor = ({ content, onChange, placeholder = 'Start writing your con
           />
           <DialogFooter>
             <Button variant="outline" onClick={() => setImageDialogOpen(false)}>Cancel</Button>
-            <Button onClick={addImage} className="bg-emerald-900 hover:bg-emerald-800">Add Image</Button>
+            <Button onClick={addImage} className="bg-secondary hover:bg-secondary">Add Image</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -547,7 +547,7 @@ const TipTapEditor = ({ content, onChange, placeholder = 'Start writing your con
           />
           <DialogFooter>
             <Button variant="outline" onClick={() => setYoutubeDialogOpen(false)}>Cancel</Button>
-            <Button onClick={addYoutubeVideo} className="bg-emerald-900 hover:bg-emerald-800">Add Video</Button>
+            <Button onClick={addYoutubeVideo} className="bg-secondary hover:bg-secondary">Add Video</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

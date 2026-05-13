@@ -41,7 +41,7 @@ export const AISettings = () => {
             <h1 className="text-3xl font-bold text-stone-900">AI Post Generator</h1>
             <Button
               onClick={() => setOpenGenerateDialog(true)}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white"
+              className="bg-secondary hover:bg-secondary text-white"
             >
               <Plus className="w-4 h-4 mr-2" />
               Generate New Post
@@ -55,13 +55,13 @@ export const AISettings = () => {
         {/* Main Tabs */}
         <Tabs defaultValue="providers" className="w-full">
           <TabsList className="grid w-full grid-cols-3 bg-stone-200">
-            <TabsTrigger value="providers" className="data-[state=active]:bg-emerald-600 data-[state=active]:text-white">
+            <TabsTrigger value="providers" className="data-[state=active]:bg-secondary data-[state=active]:text-white">
               🔑 Provider Profiles
             </TabsTrigger>
-            <TabsTrigger value="queue" className="data-[state=active]:bg-emerald-600 data-[state=active]:text-white">
+            <TabsTrigger value="queue" className="data-[state=active]:bg-secondary data-[state=active]:text-white">
               📝 Post Queue
             </TabsTrigger>
-            <TabsTrigger value="history" className="data-[state=active]:bg-emerald-600 data-[state=active]:text-white">
+            <TabsTrigger value="history" className="data-[state=active]:bg-secondary data-[state=active]:text-white">
               📊 History & Logs
             </TabsTrigger>
           </TabsList>
@@ -128,9 +128,9 @@ export const AISettings = () => {
             </p>
           </div>
 
-          <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-4">
-            <h3 className="font-semibold text-emerald-900 mb-2">🚀 Pro Tips</h3>
-            <ul className="text-sm text-emerald-800 space-y-1 list-disc list-inside">
+          <div className="bg-stone-50 border border-secondary rounded-lg p-4">
+            <h3 className="font-semibold text-secondary mb-2">🚀 Pro Tips</h3>
+            <ul className="text-sm text-secondary space-y-1 list-disc list-inside">
               <li>Use specific keywords for better results</li>
               <li>Adjust temperature for style variations</li>
               <li>Test each provider to pick your favorite</li>

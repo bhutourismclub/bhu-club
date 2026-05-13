@@ -87,8 +87,8 @@ const AdminReports = () => {
       ) : reports.length === 0 ? (
         <Card className="border-stone-200">
           <CardContent className="p-12 text-center">
-            <div className="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-4">
-              <CheckCircle className="w-8 h-8 text-emerald-600" />
+            <div className="w-16 h-16 bg-stone-50 rounded-full flex items-center justify-center mx-auto mb-4">
+              <CheckCircle className="w-8 h-8 text-secondary" />
             </div>
             <h3 className="text-lg font-semibold text-stone-900 mb-1">No Pending Reports</h3>
             <p className="text-stone-500 text-sm">Great job! All flags have been cleared.</p>
@@ -120,7 +120,7 @@ const AdminReports = () => {
                         <span className="text-sm font-semibold text-stone-900">{report.comment.name}</span>
                         {report.comment.is_admin && <Badge className="text-[9px] px-1 py-0">Admin</Badge>}
                       </div>
-                      <p className="text-stone-700 text-sm leading-relaxed italic border-l-4 border-stone-200 pl-4 py-1">
+                      <p className="text-stone-700 text-sm leading-relaxed border-l-4 border-stone-200 pl-4 py-1">
                         "{report.comment.content}"
                       </p>
                     </div>
@@ -158,7 +158,7 @@ const AdminReports = () => {
                   
                   {report.comment?.content_id && (
                     <Link to={`/${report.comment.content_type || 'blog'}/${report.comment.content_id}`} target="_blank">
-                      <Button size="sm" variant="ghost" className="text-emerald-800 hover:bg-emerald-50">
+                      <Button size="sm" variant="ghost" className="text-secondary hover:bg-stone-50">
                         View Context
                         <ExternalLink className="w-3.5 h-3.5 ml-2" />
                       </Button>

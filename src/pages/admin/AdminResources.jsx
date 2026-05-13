@@ -113,7 +113,7 @@ const AdminResources = () => {
           <p className="text-stone-500">Manage guides, templates, and tools</p>
         </div>
         <Link to="/admin/resources/new">
-          <Button className="bg-emerald-900 hover:bg-emerald-800">
+          <Button className="bg-secondary hover:bg-secondary">
             <Plus className="w-4 h-4 mr-2" />
             New Resource
           </Button>
@@ -162,7 +162,7 @@ const AdminResources = () => {
               <BookOpen className="w-16 h-16 text-stone-300 mx-auto mb-4" />
               <p className="text-lg text-stone-500">No resources found</p>
               <Link to="/admin/resources/new">
-                <Button className="mt-4 bg-emerald-900 hover:bg-emerald-800">
+                <Button className="mt-4 bg-secondary hover:bg-secondary">
                   Create your first resource
                 </Button>
               </Link>
@@ -187,8 +187,8 @@ const AdminResources = () => {
                     <TableRow key={resource.id}>
                       <TableCell>
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center">
-                            <Icon className="w-5 h-5 text-emerald-900" />
+                          <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                            <Icon className="w-5 h-5 text-secondary" />
                           </div>
                           <div>
                             <p className="font-medium text-stone-900">{resource.title}</p>

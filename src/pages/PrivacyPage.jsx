@@ -19,8 +19,8 @@ const PrivacyPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-stone-200 mb-6 shadow-sm">
-              <Shield className="w-4 h-4 text-emerald-900" />
-              <span className="text-sm font-medium text-emerald-900">Legal</span>
+              <Shield className="w-4 h-4 text-secondary" />
+              <span className="text-sm font-medium text-secondary">Legal</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 mb-6">
               Privacy Policy
@@ -38,13 +38,13 @@ const PrivacyPage = () => {
           <div className="max-w-3xl mx-auto prose prose-stone lg:prose-lg max-w-none">
             <h2 className="text-stone-900">Introduction</h2>
             <p className="text-stone-600">
-              entrepreneurs.bd ("we," "our," or "the platform") is committed to protecting your privacy.
+              bhutourism.club ("we," "our," or "the platform") is committed to protecting your privacy.
               This Privacy Policy explains how we handle information when you visit our website.
             </p>
 
             <h2 className="text-stone-900">Information We Collect</h2>
             <p className="text-stone-600">
-              As a static informational website, entrepreneurs.bd collects minimal information:
+              As a static informational website, bhutourism.club collects minimal information:
             </p>
             <ul className="text-stone-600">
               <li>
@@ -98,7 +98,7 @@ const PrivacyPage = () => {
             <h2 className="text-stone-900">Contact Us</h2>
             <p className="text-stone-600">
               If you have questions about this Privacy Policy, please contact us through our
-              <Link to="/contact" className="text-emerald-900 hover:text-emerald-700 font-medium"> contact page</Link>.
+              <Link to="/contact" className="text-secondary hover:text-secondary font-medium"> contact page</Link>.
             </p>
           </div>
         </div>
@@ -109,7 +109,7 @@ const PrivacyPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto">
             <Link to="/">
-              <Button variant="outline" className="border-emerald-900 text-emerald-900 hover:bg-emerald-50">
+              <Button variant="outline" className="border-secondary text-secondary hover:bg-stone-50">
                 <ArrowLeft className="mr-2 w-4 h-4" />
                 Back to Home
               </Button>

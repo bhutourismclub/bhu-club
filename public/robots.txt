@@ -10,5 +10,5 @@ Disallow: /verify-email
 Disallow: /api
 Disallow: /api/*
 
-Sitemap: https://entrepreneurs.bd/sitemap.xml
-Sitemap: https://entrepreneurs.bd/sitemap-news.xml
+Sitemap: https://bhutourismclub.in/sitemap.xml
+Sitemap: https://bhutourismclub.in/sitemap-news.xml

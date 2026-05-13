@@ -139,7 +139,7 @@ const LinkDialog = ({ open, onOpenChange, initialData, onApply, onUnlink }) => {
             </Dialog.Close>
             <button
               onClick={handleApply}
-              className="px-6 py-2 bg-emerald-900 text-white rounded-lg text-sm font-bold shadow-lg shadow-emerald-900/10 hover:bg-emerald-800 transform hover:-translate-y-0.5 active:translate-y-0 transition-all"
+              className="px-6 py-2 bg-secondary text-white rounded-lg text-sm font-bold shadow-lg shadow-secondary/10 hover:bg-secondary transform hover:-translate-y-0.5 active:translate-y-0 transition-all"
             >
               Apply Link
             </button>

@@ -99,7 +99,7 @@ const AuthorDetail = () => {
       <div className="min-h-screen flex items-center justify-center bg-stone-50">
         <div className="text-center">
           <h1 className="text-4xl font-bold text-stone-900 mb-4">Author Not Found</h1>
-          <Link to="/" className="text-emerald-900 hover:underline">Return to Home</Link>
+          <Link to="/" className="text-secondary hover:underline">Return to Home</Link>
         </div>
       </div>
     );
@@ -109,7 +109,7 @@ const AuthorDetail = () => {
     <div className="min-h-screen bg-stone-50 pt-24 pb-16">
       <SEO 
         title={`${author.name} | Author Profile`}
-        description={author.bio?.substring(0, 160) || `Read articles and contributions from ${author.name} on entrepreneurs.bd.`}
+        description={author.bio?.substring(0, 160) || `Read articles and contributions from ${author.name} on bhutourism.club.`}
         image={author.photo}
         type="profile"
       />
@@ -123,7 +123,7 @@ const AuthorDetail = () => {
               <img src={author.cover_image} className="w-full h-full object-cover" alt="" />
             ) : (
               <div className="w-full h-full relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-emerald-950 via-emerald-900/60 to-stone-950 opacity-90" />
+                <div className="absolute inset-0 bg-gradient-to-br from-emerald-950 via-secondary/60 to-stone-950 opacity-90" />
                 <div className="absolute inset-0 opacity-10" style={{ backgroundImage: `url("https://www.transparenttextures.com/patterns/carbon-fibre.png")` }} />
               </div>
             )}
@@ -144,7 +144,7 @@ const AuthorDetail = () => {
             <div className="pb-4 pt-2 md:pt-0 text-center md:text-left">
               <h1 className="text-2xl md:text-4xl font-bold text-white drop-shadow-lg">{author.name}</h1>
               <div className="flex flex-wrap items-center gap-4 mt-2">
-                <Badge className="bg-emerald-100 text-emerald-900 hover:bg-emerald-100 border-none px-3">
+                <Badge className="bg-primary text-secondary hover:bg-primary border-none px-3">
                   {author.designation || 'Official Author'}
                 </Badge>
                 {contents.length > 0 && (
@@ -165,7 +165,7 @@ const AuthorDetail = () => {
               <CardContent className="p-6">
                 <h3 className="text-sm font-bold text-stone-900 uppercase tracking-wider mb-4">About Author</h3>
                 <p className="text-stone-600 leading-relaxed text-sm">
-                  {author.bio || "Professional contributor to entrepreneurs.bd, focusing on the growth and development of the Bangladeshi startup ecosystem."}
+                  {author.bio || "Professional contributor to bhutourism.club, focusing on the growth and development of the Bangladeshi startup ecosystem."}
                 </p>
 
                 <div className="mt-8 space-y-4 pt-6 border-t border-stone-100">
@@ -176,7 +176,7 @@ const AuthorDetail = () => {
                         href={ensureAbsoluteUrl(author.website)} 
                         target={author.website_link_settings?.target || "_blank"} 
                         rel={author.website_link_settings?.rel || "noopener noreferrer"} 
-                        className="text-stone-600 hover:text-emerald-900 text-sm flex items-center gap-2 transition-colors"
+                        className="text-stone-600 hover:text-secondary text-sm flex items-center gap-2 transition-colors"
                       >
                         <Globe className="w-4 h-4" /> Website
                       </a>
@@ -197,7 +197,7 @@ const AuthorDetail = () => {
                       </a>
                     )}
                     {!author.website && !author.linkedin && !author.twitter && !author.facebook && (
-                      <p className="text-xs text-stone-400 italic">No social links provided.</p>
+                      <p className="text-xs text-stone-400">No social links provided.</p>
                     )}
                   </div>
                 </div>
@@ -225,7 +225,7 @@ const AuthorDetail = () => {
               ) : (
                 contents.map((item) => (
                   <Link key={item.id} to={item.link}>
-                    <Card className="border-stone-200 hover:border-emerald-500/30 hover:shadow-xl hover:shadow-emerald-900/5 transition-all duration-300 group mb-4 overflow-hidden">
+                    <Card className="border-stone-200 hover:border-secondary/30 hover:shadow-xl hover:shadow-secondary/5 transition-all duration-300 group mb-4 overflow-hidden">
                       <CardContent className="p-0">
                         <div className="flex flex-col md:flex-row">
                           {item.featured_image && (
@@ -255,12 +255,12 @@ const AuthorDetail = () => {
                                   </>
                                 )}
                               </div>
-                              <h3 className="text-lg font-bold text-stone-900 group-hover:text-emerald-900 transition-colors line-clamp-1">{item.title}</h3>
+                              <h3 className="text-lg font-bold text-stone-900 group-hover:text-secondary transition-colors line-clamp-1">{item.title}</h3>
                               <p className="text-sm text-stone-500 line-clamp-2 mt-2">
                                 {item.excerpt || item.details || item.short_description || (item.content ? item.content.replace(/<[^>]*>/g, '').substring(0, 160) + '...' : '')}
                               </p>
                             </div>
-                            <div className="mt-4 flex items-center text-xs font-bold text-emerald-900 group-hover:translate-x-1 transition-transform">
+                            <div className="mt-4 flex items-center text-xs font-bold text-secondary group-hover:translate-x-1 transition-transform">
                               READ MORE <ChevronRight className="w-3 h-3 ml-1" />
                             </div>
                           </div>

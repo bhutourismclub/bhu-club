@@ -19,8 +19,8 @@ const TermsPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-stone-200 mb-6 shadow-sm">
-              <Scale className="w-4 h-4 text-emerald-900" />
-              <span className="text-sm font-medium text-emerald-900">Legal</span>
+              <Scale className="w-4 h-4 text-secondary" />
+              <span className="text-sm font-medium text-secondary">Legal</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 mb-6">
               Terms of Service
@@ -39,22 +39,22 @@ const TermsPage = () => {
 
             <h2 className="text-stone-900">1. Agreement to Terms</h2>
             <p className="text-stone-600">
-              By accessing or using the entrepreneurs.bd website ("the Platform"), you agree to be bound by these
+              By accessing or using the bhutourism.club website ("the Platform"), you agree to be bound by these
               Terms of Service ("Terms"). If you do not agree to all of these Terms, you may not access or use
               the Platform. These Terms constitute a legally binding agreement between you ("User," "you," or "your")
-              and entrepreneurs.bd ("we," "us," or "our").
+              and bhutourism.club ("we," "us," or "our").
             </p>
 
             <h2 className="text-stone-900">2. Description of the Platform</h2>
             <p className="text-stone-600">
-              entrepreneurs.bd is Bangladesh's leading digital platform dedicated to empowering the entrepreneurial
+              bhutourism.club is Bangladesh's leading digital platform dedicated to empowering the entrepreneurial
               ecosystem. The Platform provides:
             </p>
             <ul className="text-stone-600">
               <li>
                 <strong className="text-stone-900">Editorial Content:</strong> Original articles, insights,
                 and analysis covering the Bangladeshi startup and business landscape, published under our
-                {' '}<Link to="/editorial" className="text-emerald-900 hover:text-emerald-700 font-medium">Editorial Principles</Link>.
+                {' '}<Link to="/editorial" className="text-secondary hover:text-secondary font-medium">Editorial Principles</Link>.
               </li>
               <li>
                 <strong className="text-stone-900">Entrepreneur Profiles:</strong> Curated profiles of founders,
@@ -114,7 +114,7 @@ const TermsPage = () => {
                 information is strictly prohibited.
               </li>
               <li>
-                <strong className="text-stone-900">Rights:</strong> By submitting content, you grant entrepreneurs.bd
+                <strong className="text-stone-900">Rights:</strong> By submitting content, you grant bhutourism.club
                 a non-exclusive, worldwide, royalty-free licence to use, reproduce, modify, publish, and display
                 the submitted content on the Platform and associated marketing channels.
               </li>
@@ -128,7 +128,7 @@ const TermsPage = () => {
             <p className="text-stone-600">
               All content on the Platform—including but not limited to text, articles, graphics, logos, icons,
               images, data compilations, software, and the overall design and layout—is the property of
-              entrepreneurs.bd or its content suppliers and is protected by applicable intellectual property laws.
+              bhutourism.club or its content suppliers and is protected by applicable intellectual property laws.
             </p>
             <p className="text-stone-600">
               You may not reproduce, distribute, modify, create derivative works from, publicly display,
@@ -155,7 +155,7 @@ const TermsPage = () => {
             <h2 className="text-stone-900">8. Third-Party Links & Services</h2>
             <p className="text-stone-600">
               The Platform may contain links to third-party websites, services, or resources that are not
-              owned or controlled by entrepreneurs.bd. We do not endorse and are not responsible for the
+              owned or controlled by bhutourism.club. We do not endorse and are not responsible for the
               content, privacy policies, or practices of any third-party sites. You access such links
               entirely at your own risk and should review the terms and privacy policies of any third-party
               site you visit.
@@ -165,7 +165,7 @@ const TermsPage = () => {
             <p className="text-stone-600">
               The Platform and all content are provided on an <strong className="text-stone-900">"as is"</strong> and
               {' '}<strong className="text-stone-900">"as available"</strong> basis, without warranties of any kind,
-              either express or implied. To the fullest extent permitted by law, entrepreneurs.bd disclaims
+              either express or implied. To the fullest extent permitted by law, bhutourism.club disclaims
               all warranties, including but not limited to implied warranties of merchantability, fitness
               for a particular purpose, and non-infringement.
             </p>
@@ -180,13 +180,13 @@ const TermsPage = () => {
             </ul>
             <p className="text-stone-600">
               Any reliance you place on information published on the Platform is strictly at your own risk.
-              Please refer to our <Link to="/disclaimer" className="text-emerald-900 hover:text-emerald-700 font-medium">Disclaimer</Link> for
+              Please refer to our <Link to="/disclaimer" className="text-secondary hover:text-secondary font-medium">Disclaimer</Link> for
               further details.
             </p>
 
             <h2 className="text-stone-900">10. Limitation of Liability</h2>
             <p className="text-stone-600">
-              To the maximum extent permitted by applicable law, entrepreneurs.bd, its directors, employees,
+              To the maximum extent permitted by applicable law, bhutourism.club, its directors, employees,
               partners, agents, and affiliates shall not be liable for any indirect, incidental, special,
               consequential, or punitive damages, including but not limited to loss of profits, data, business
               opportunities, or goodwill, arising out of or in connection with your use of, or inability to use,
@@ -194,12 +194,12 @@ const TermsPage = () => {
             </p>
             <p className="text-stone-600">
               In no event shall our total aggregate liability exceed the amount you have paid to
-              entrepreneurs.bd, if any, in the twelve (12) months preceding the event giving rise to the claim.
+              bhutourism.club, if any, in the twelve (12) months preceding the event giving rise to the claim.
             </p>
 
             <h2 className="text-stone-900">11. Indemnification</h2>
             <p className="text-stone-600">
-              You agree to indemnify, defend, and hold harmless entrepreneurs.bd and its officers, directors,
+              You agree to indemnify, defend, and hold harmless bhutourism.club and its officers, directors,
               employees, and agents from and against any claims, liabilities, damages, losses, and expenses
               (including reasonable legal fees) arising out of or in any way connected with your access to or
               use of the Platform, your violation of these Terms, or your infringement of any intellectual
@@ -240,17 +240,17 @@ const TermsPage = () => {
 
             <h2 className="text-stone-900">16. Entire Agreement</h2>
             <p className="text-stone-600">
-              These Terms, together with our <Link to="/privacy" className="text-emerald-900 hover:text-emerald-700 font-medium">Privacy Policy</Link> and
-              {' '}<Link to="/disclaimer" className="text-emerald-900 hover:text-emerald-700 font-medium">Disclaimer</Link>,
-              constitute the entire agreement between you and entrepreneurs.bd regarding your use of the Platform,
+              These Terms, together with our <Link to="/privacy" className="text-secondary hover:text-secondary font-medium">Privacy Policy</Link> and
+              {' '}<Link to="/disclaimer" className="text-secondary hover:text-secondary font-medium">Disclaimer</Link>,
+              constitute the entire agreement between you and bhutourism.club regarding your use of the Platform,
               superseding any prior agreements or communications.
             </p>
 
             <h2 className="text-stone-900">17. Contact Us</h2>
             <p className="text-stone-600">
               If you have any questions or concerns about these Terms of Service, please reach out to us through
-              our <Link to="/contact" className="text-emerald-900 hover:text-emerald-700 font-medium">contact page</Link> or
-              email us at <a href="mailto:hello@entrepreneurs.bd" className="text-emerald-900 hover:text-emerald-700 font-medium">hello@entrepreneurs.bd</a>.
+              our <Link to="/contact" className="text-secondary hover:text-secondary font-medium">contact page</Link> or
+              email us at <a href="mailto:hello@bhutourism.club" className="text-secondary hover:text-secondary font-medium">hello@bhutourism.club</a>.
             </p>
           </div>
         </div>
@@ -261,7 +261,7 @@ const TermsPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto">
             <Link to="/">
-              <Button variant="outline" className="border-emerald-900 text-emerald-900 hover:bg-emerald-50">
+              <Button variant="outline" className="border-secondary text-secondary hover:bg-stone-50">
                 <ArrowLeft className="mr-2 w-4 h-4" />
                 Back to Home
               </Button>

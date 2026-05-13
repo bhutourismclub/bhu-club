@@ -45,7 +45,7 @@
   font-weight: 800;
   margin: 0;
   flex: 1;
-  color: #064E3B; /* Primary Emerald Green */
+  color: #800000; /* BHU Maroon */
   letter-spacing: -0.025em;
   text-transform: uppercase;
   font-family: 'Manrope', sans-serif;
@@ -91,13 +91,13 @@
 }
 
 .publish-btn {
-  background: #064e3b;
+  background: #800000;
   color: white;
 }
 
 .publish-btn:hover {
-  background: #065f46;
-  box-shadow: 0 4px 12px rgba(6, 78, 59, 0.2);
+  background: #600000;
+  box-shadow: 0 4px 12px rgba(128, 0, 0, 0.2);
 }
 
 /* Main Editor */
@@ -546,12 +546,12 @@
 }
 
 .checkbox-root[data-state='checked'] {
-  background-color: #064E3B;
-  border-color: #064E3B;
+  background-color: #800000;
+  border-color: #800000;
 }
 
 .checkbox-root:focus {
-  box-shadow: 0 0 0 2px rgba(6, 78, 59, 0.2);
+  box-shadow: 0 0 0 2px rgba(128, 0, 0, 0.2);
 }
 
 .checkbox-indicator {

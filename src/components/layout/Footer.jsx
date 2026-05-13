@@ -1,157 +1,106 @@
 import { Link } from 'react-router-dom';
-import { Facebook, Twitter, Linkedin, Youtube, Mail, MapPin, Phone } from 'lucide-react';
+import { Facebook, Twitter, Linkedin, Youtube, Mail, MapPin, Phone, Instagram } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
-
-
   return (
-    <footer className="bg-stone-900 text-stone-300" data-testid="footer">
+    <footer className="bg-stone-950 text-stone-400 border-t border-white/5" data-testid="footer">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Footer Content */}
-        <div className="py-12 lg:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12">
+        <div className="py-16 lg:py-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-16">
           {/* Brand Column */}
           <div className="lg:col-span-2">
-            <Link to="/" className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 bg-emerald-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">e</span>
-              </div>
+            <Link to="/" className="flex items-center gap-3 mb-6 group">
+              <img src="/assets/images/logo.png" alt="BHU Tourism Club" className="w-12 h-12 object-contain group-hover:scale-105 transition-transform" />
               <div>
-                <span className="font-bold text-lg text-white">entrepreneurs</span>
-                <span className="text-emerald-500 font-bold">.bd</span>
+                <span className="font-bold text-xl text-white uppercase tracking-tight">BHU Tourism</span>
+                <span className="text-primary font-bold ml-1 uppercase">Club</span>
               </div>
             </Link>
-            <p className="text-stone-400 mb-6 max-w-sm">
-              Bangladesh's leading platform connecting entrepreneurs, startups, and businesses.
-              Empowering the next generation of innovators.
+            <p className="text-stone-400 mb-8 max-w-sm leading-relaxed">
+              “Empowering students through tourism, heritage, innovation, and leadership.”
             </p>
             <div className="flex gap-4">
-              <a 
-                href="https://www.facebook.com/entrepreneursbd.official/" 
-                className="w-10 h-10 bg-stone-800 hover:bg-emerald-900 rounded-lg flex items-center justify-center transition-colors" 
-                aria-label="Facebook" 
-                target="_blank" 
-                rel="nofollow noopener noreferrer"
-              >
-                <Facebook className="w-5 h-5" />
-              </a>
-              <a 
-                href="https://www.linkedin.com/company/entrepreneursbd/" 
-                className="w-10 h-10 bg-stone-800 hover:bg-emerald-900 rounded-lg flex items-center justify-center transition-colors" 
-                aria-label="LinkedIn" 
-                target="_blank" 
-                rel="nofollow noopener noreferrer"
-              >
-                <Linkedin className="w-5 h-5" />
-              </a>
+              {[
+                { icon: Facebook, href: '#', label: 'Facebook' },
+                { icon: Instagram, href: '#', label: 'Instagram' },
+                { icon: Twitter, href: '#', label: 'Twitter' },
+                { icon: Linkedin, href: '#', label: 'LinkedIn' }
+              ].map((social) => (
+                <a 
+                  key={social.label}
+                  href={social.href} 
+                  className="w-10 h-10 bg-stone-900 border border-white/5 hover:bg-primary hover:text-white rounded-lg flex items-center justify-center transition-all" 
+                  aria-label={social.label}
+                >
+                  <social.icon className="w-5 h-5" />
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Platform Column */}
+          {/* Quick Links Column */}
           <div>
-            <h4 className="font-semibold text-white mb-4">Platform</h4>
-            <ul className="space-y-3">
-              <li>
-                <Link to="/knowledge" className="text-stone-400 hover:text-emerald-500 transition-colors">
-                  Knowledge Hub
-                </Link>
-              </li>
-              <li>
-                <Link to="/blog" className="text-stone-400 hover:text-emerald-500 transition-colors">
-                  Blog
-                </Link>
-              </li>
-              <li>
-                <Link to="/entrepreneurs" className="text-stone-400 hover:text-emerald-500 transition-colors">
-                  Entrepreneurs
-                </Link>
-              </li>
-              <li>
-                <Link to="/directory" className="text-stone-400 hover:text-emerald-500 transition-colors">
-                  Directory
-                </Link>
-              </li>
+            <h4 className="font-bold text-white mb-6 uppercase tracking-wider text-sm">Quick Links</h4>
+            <ul className="space-y-4 text-sm">
+              <li><Link to="/about" className="hover:text-primary transition-colors">About Us</Link></li>
+              <li><Link to="/gallery" className="hover:text-primary transition-colors">Media Gallery</Link></li>
+              <li><Link to="/blog" className="hover:text-primary transition-colors">Tourism Blog</Link></li>
+              <li><Link to="/join" className="hover:text-primary transition-colors">Join the Club</Link></li>
+              <li><Link to="/contact" className="hover:text-primary transition-colors">Contact Us</Link></li>
             </ul>
           </div>
 
-          {/* Resources Column */}
+          {/* Programs Column */}
           <div>
-            <h4 className="font-semibold text-white mb-4">Resources</h4>
-            <ul className="space-y-3">
-              <li>
-                <Link to="/resources/guides" className="text-stone-400 hover:text-emerald-500 transition-colors">
-                  Practical Guides
-                </Link>
-              </li>
-              <li>
-                <Link to="/resources/faqs" className="text-stone-400 hover:text-emerald-500 transition-colors">
-                  FAQs
-                </Link>
-              </li>
-              <li>
-                <Link to="/resources/glossary" className="text-stone-400 hover:text-emerald-500 transition-colors">
-                  Glossary
-                </Link>
-              </li>
+            <h4 className="font-bold text-white mb-6 uppercase tracking-wider text-sm">Programs</h4>
+            <ul className="space-y-4 text-sm">
+              <li><Link to="/educational-tourism" className="hover:text-primary transition-colors">Educational Tours</Link></li>
+              <li><Link to="/heritage-tourism" className="hover:text-primary transition-colors">Heritage Walks</Link></li>
+              <li><Link to="/internships-placements" className="hover:text-primary transition-colors">Internships</Link></li>
+              <li><Link to="/events" className="hover:text-primary transition-colors">Events & Quizzes</Link></li>
+              <li><Link to="/innovation" className="hover:text-primary transition-colors">Startup Hub</Link></li>
             </ul>
           </div>
 
-          {/* Company Column */}
+          {/* Help Desk Column */}
           <div>
-            <h4 className="font-semibold text-white mb-4">Company</h4>
-            <ul className="space-y-3">
-              <li>
-                <Link to="/about" className="text-stone-400 hover:text-emerald-500 transition-colors">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link to="/editorial" className="text-stone-400 hover:text-emerald-500 transition-colors">
-                  Editorial Principles
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="text-stone-400 hover:text-emerald-500 transition-colors">
-                  Contact
-                </Link>
-              </li>
-              <li>
-                <Link to="/privacy" className="text-stone-400 hover:text-emerald-500 transition-colors">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link to="/terms" className="text-stone-400 hover:text-emerald-500 transition-colors">
-                  Terms of Service
-                </Link>
-              </li>
-              <li>
-                <Link to="/disclaimer" className="text-stone-400 hover:text-emerald-500 transition-colors">
-                  Disclaimer
-                </Link>
-              </li>
+            <h4 className="font-bold text-white mb-6 uppercase tracking-wider text-sm">Support</h4>
+            <ul className="space-y-4 text-sm">
+              <li><Link to="/contact" className="hover:text-primary transition-colors">Student Help Desk</Link></li>
+              <li><Link to="/contact" className="hover:text-primary transition-colors">Collaboration Inquiry</Link></li>
+              <li><Link to="/rgsc" className="hover:text-primary transition-colors">RGSC Development</Link></li>
+              <li><Link to="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
+              <li><Link to="/terms" className="hover:text-primary transition-colors">Terms of Service</Link></li>
             </ul>
           </div>
         </div>
 
         {/* Contact Bar */}
-        <div className="py-6 border-t border-stone-800 flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="flex flex-wrap justify-center gap-6 text-sm">
-            <a href="mailto:hello@entrepreneurs.bd" className="flex items-center gap-2 hover:text-emerald-500 transition-colors">
-              <Mail className="w-4 h-4" />
-              hello@entrepreneurs.bd
+        <div className="py-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="flex flex-wrap justify-center gap-8 text-sm">
+            <a href="mailto:tourismclub@bhu.ac.in" className="flex items-center gap-3 hover:text-primary transition-colors">
+              <div className="w-8 h-8 rounded-full bg-stone-900 flex items-center justify-center">
+                <Mail className="w-4 h-4 text-primary" />
+              </div>
+              tourismclub@bhu.ac.in
             </a>
-            <span className="flex items-center gap-2">
-              <MapPin className="w-4 h-4" />
-              Dhaka, Bangladesh
+            <span className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-full bg-stone-900 flex items-center justify-center">
+                <MapPin className="w-4 h-4 text-primary" />
+              </div>
+              Banaras Hindu University, Varanasi
             </span>
           </div>
         </div>
 
         {/* Copyright */}
-        <div className="py-6 border-t border-stone-800 text-center text-sm text-stone-500">
-          <p>© {currentYear} entrepreneurs.bd. All rights reserved. Made with ❤️ in Bangladesh</p>
+        <div className="py-8 border-t border-white/5 text-center text-xs text-stone-500">
+          <p>© {currentYear} BHU Tourism Club. Official Website of Banaras Hindu University. All rights reserved.</p>
+          <p className="mt-2 text-[10px] opacity-30 hover:opacity-100 transition-opacity">
+            Developed by <a href="https://www.ranti.dev/" className="hover:text-primary transition-colors">Rantideb</a>
+          </p>
         </div>
       </div>
     </footer>

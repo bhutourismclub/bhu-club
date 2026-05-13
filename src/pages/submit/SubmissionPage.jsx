@@ -38,7 +38,7 @@ const TURNSTILE_SITE_KEY = process.env.REACT_APP_TURNSTILE_SITE_KEY || '1x000000
 
 const SubmissionPage = () => {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState('entrepreneur');
+  const [activeTab, setActiveTab] = useState('member');
   const [loading, setLoading] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState('');
   const [metadata, setMetadata] = useState({ 
@@ -119,8 +119,8 @@ const SubmissionPage = () => {
 
     setLoading(true);
     try {
-      await publicAPI.submitEntrepreneur(pData, turnstileToken);
-      navigate('/submit/success', { state: { name: pData.name, type: 'entrepreneur' } });
+      await publicAPI.submitMember(pData, turnstileToken);
+      navigate('/submit/success', { state: { name: pData.name, type: 'member' } });
     } catch (err) {
       toast.error(err.message);
       setLoading(false);
@@ -146,7 +146,7 @@ const SubmissionPage = () => {
 
   const SectionTitle = ({ icon: Icon, title, subtitle }) => (
     <div className="flex items-center gap-4 mb-6 sm:mb-8">
-      <div className="w-10 h-10 sm:w-12 sm:h-12 bg-emerald-100 rounded-xl sm:rounded-2xl flex items-center justify-center text-emerald-700 shadow-sm shrink-0">
+      <div className="w-10 h-10 sm:w-12 sm:h-12 bg-primary rounded-xl sm:rounded-2xl flex items-center justify-center text-secondary shadow-sm shrink-0">
         <Icon size={20} className="sm:size-6" />
       </div>
       <div>
@@ -159,17 +159,17 @@ const SubmissionPage = () => {
   return (
     <div className="min-h-screen bg-stone-50 py-10 sm:py-16 px-4">
       <SEO 
-        title="Apply to be Listed - Entrepreneurs.bd" 
-        description="Share your journey or list your business in Bangladesh's premier entrepreneur directory."
+        title="Apply to be Listed - BHU Tourism Club" 
+        description="Share your journey or list your business in Bangladesh's premier member directory."
       />
 
       <div className="max-w-5xl mx-auto overflow-x-hidden">
         <div className="text-center mb-10 sm:mb-16">
-          <Badge className="bg-emerald-100 text-emerald-900 border-none mb-4 sm:mb-6 px-4 sm:px-6 py-2 uppercase tracking-[0.2em] text-[9px] sm:text-[10px] font-black shadow-sm">
+          <Badge className="bg-primary text-secondary border-none mb-4 sm:mb-6 px-4 sm:px-6 py-2 uppercase tracking-[0.2em] text-[9px] sm:text-[10px] font-black shadow-sm">
             Community Ecosystem
           </Badge>
           <h1 className="text-3xl sm:text-4xl lg:text-6xl font-black text-stone-900 mb-6 sm:mb-8 tracking-tight">
-            Apply to be <span className="text-emerald-900">Listed</span>
+            Apply to be <span className="text-secondary">Listed</span>
           </h1>
           <p className="text-base sm:text-xl text-stone-600 max-w-2xl mx-auto leading-relaxed font-medium">
             Join the most comprehensive directory of startups and visionaries in Bangladesh.
@@ -180,15 +180,15 @@ const SubmissionPage = () => {
           <div className="flex justify-center w-full">
             <TabsList className="bg-stone-200/50 p-1 rounded-xl sm:rounded-2xl h-auto flex gap-1 w-full max-w-lg border border-stone-200/50">
               <TabsTrigger 
-                value="entrepreneur" 
-                className="flex-1 rounded-lg sm:rounded-xl px-2 sm:px-10 py-3 sm:py-4 data-[state=active]:bg-white data-[state=active]:text-emerald-900 data-[state=active]:shadow-lg text-stone-500 font-bold text-xs sm:text-sm transition-all"
+                value="member" 
+                className="flex-1 rounded-lg sm:rounded-xl px-2 sm:px-10 py-3 sm:py-4 data-[state=active]:bg-white data-[state=active]:text-secondary data-[state=active]:shadow-lg text-stone-500 font-bold text-xs sm:text-sm transition-all"
               >
                 <User className="hidden sm:inline w-4 h-4 mr-2" />
                 Founder Spotlight
               </TabsTrigger>
               <TabsTrigger 
                 value="listing" 
-                className="flex-1 rounded-lg sm:rounded-xl px-2 sm:px-10 py-3 sm:py-4 data-[state=active]:bg-white data-[state=active]:text-emerald-900 data-[state=active]:shadow-lg text-stone-500 font-bold text-xs sm:text-sm transition-all"
+                className="flex-1 rounded-lg sm:rounded-xl px-2 sm:px-10 py-3 sm:py-4 data-[state=active]:bg-white data-[state=active]:text-secondary data-[state=active]:shadow-lg text-stone-500 font-bold text-xs sm:text-sm transition-all"
               >
                 <Building2 className="hidden sm:inline w-4 h-4 mr-2" />
                 Directory
@@ -196,14 +196,14 @@ const SubmissionPage = () => {
             </TabsList>
           </div>
 
-          <TabsContent value="entrepreneur" className="animate-in fade-in slide-in-from-bottom-8 duration-700 ease-out">
+          <TabsContent value="member" className="animate-in fade-in slide-in-from-bottom-8 duration-700 ease-out">
             <div className="grid lg:grid-cols-4 gap-8">
               {/* Sidebar Info */}
               <div className="hidden lg:block space-y-6">
-                <Card className="bg-emerald-900 text-white border-none rounded-[2.5rem] p-10 shadow-2xl shadow-emerald-900/40">
-                  <Rocket className="w-12 h-12 text-emerald-400 mb-8" />
+                <Card className="bg-secondary text-white border-none rounded-[2.5rem] p-10 shadow-2xl shadow-secondary/40">
+                  <Rocket className="w-12 h-12 text-secondary mb-8" />
                   <h2 className="text-3xl font-black mb-6">Forge Your Legend</h2>
-                  <p className="text-emerald-100/70 text-sm leading-relaxed mb-10 font-medium">
+                  <p className="text-primary/70 text-sm leading-relaxed mb-10 font-medium">
                     Your personal growth inspires thousands. Tell us the story behind the founder.
                   </p>
                   <div className="space-y-6">
@@ -212,9 +212,9 @@ const SubmissionPage = () => {
                       { icon: Users, text: 'Network Growth' },
                       { icon: Trophy, text: 'Investor Visibility' }
                     ].map((item, i) => (
-                      <div key={i} className="flex items-center gap-4 text-emerald-100/90 text-sm">
-                        <div className="w-8 h-8 rounded-full bg-emerald-800/50 flex items-center justify-center">
-                          <item.icon className="w-4 h-4 text-emerald-400" />
+                      <div key={i} className="flex items-center gap-4 text-primary/90 text-sm">
+                        <div className="w-8 h-8 rounded-full bg-secondary/50 flex items-center justify-center">
+                          <item.icon className="w-4 h-4 text-secondary" />
                         </div>
                         <span className="font-bold">{item.text}</span>
                       </div>
@@ -240,7 +240,7 @@ const SubmissionPage = () => {
                           <p className="text-[10px] text-stone-500 ml-1 mb-1 font-medium leading-tight">Your legal name or the name you are professionally known as.</p>
                           <Input 
                             placeholder="e.g. Nasir Uddin" 
-                            className="bg-stone-50 border-stone-200 h-12 sm:h-14 rounded-xl focus:ring-emerald-500"
+                            className="bg-stone-50 border-stone-200 h-12 sm:h-14 rounded-xl focus:ring-secondary"
                             value={pData.name}
                             onChange={(e) => setPData({...pData, name: e.target.value})}
                             required
@@ -321,7 +321,7 @@ const SubmissionPage = () => {
                         <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Short Bio (Max 400 chars)</label>
                         <p className="text-[10px] text-stone-500 ml-1 mb-1 font-medium leading-tight">A punchy, concise summary of who you are and your top achievements. This will appear on preview cards.</p>
                         <textarea 
-                          className="w-full bg-stone-50 border border-stone-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:outline-none transition-all min-h-[100px] p-4 text-sm"
+                          className="w-full bg-stone-50 border border-stone-200 rounded-xl focus:ring-2 focus:ring-secondary/20 focus:border-secondary focus:outline-none transition-all min-h-[100px] p-4 text-sm"
                           placeholder="A quick summary for list views..."
                           value={pData.excerpt}
                           onChange={(e) => {
@@ -336,7 +336,7 @@ const SubmissionPage = () => {
                       <div className="space-y-6">
                         <div className="flex flex-col gap-1 mb-2">
                           <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Detailed Journey (Content)</label>
-                          <p className="text-xs text-stone-500 ml-1">Share the full story of your entrepreneurial journey. Mention early struggles, major milestones, key pivots, and what drives you. Use headings (H2, H3) to structure your story.</p>
+                          <p className="text-xs text-stone-500 ml-1">Share the full story of your memberial journey. Mention early struggles, major milestones, key pivots, and what drives you. Use headings (H2, H3) to structure your story.</p>
                         </div>
                         <PublicRichEditor 
                           value={pData.content}
@@ -447,7 +447,7 @@ const SubmissionPage = () => {
                     <Button 
                       type="submit" 
                       disabled={loading || !turnstileToken}
-                      className="w-full max-w-md bg-emerald-900 hover:bg-emerald-800 text-white h-14 sm:h-16 rounded-xl sm:rounded-2xl font-black text-base sm:text-lg transition-all shadow-xl shadow-emerald-900/40 hover:scale-[1.01] active:scale-95 flex items-center justify-center gap-3"
+                      className="w-full max-w-md bg-secondary hover:bg-secondary text-white h-14 sm:h-16 rounded-xl sm:rounded-2xl font-black text-base sm:text-lg transition-all shadow-xl shadow-secondary/40 hover:scale-[1.01] active:scale-95 flex items-center justify-center gap-3"
                     >
                       {loading ? <><Loader2 className="w-6 h-6 animate-spin" /> Submitting...</> : <>Submit Application <ArrowRight size={20} /></>}
                     </Button>
@@ -462,9 +462,9 @@ const SubmissionPage = () => {
               {/* Sidebar Info */}
               <div className="hidden lg:block space-y-6">
                 <Card className="bg-[#121c17] text-white border-none rounded-[2.5rem] p-10 shadow-2xl shadow-stone-900/40">
-                  <Building2 className="w-12 h-12 text-emerald-400 mb-8" />
+                  <Building2 className="w-12 h-12 text-secondary mb-8" />
                   <h2 className="text-3xl font-black mb-6">Scale Higher</h2>
-                  <p className="text-emerald-100/70 text-sm leading-relaxed mb-10 font-medium">
+                  <p className="text-primary/70 text-sm leading-relaxed mb-10 font-medium">
                     List your company in Bangladesh&apos;s digital phonebook for the new generation.
                   </p>
                   <div className="space-y-6">
@@ -473,9 +473,9 @@ const SubmissionPage = () => {
                       { icon: CheckCircle, text: 'Verified Status' },
                       { icon: Mail, text: 'Direct Leads' }
                     ].map((item, i) => (
-                      <div key={i} className="flex items-center gap-4 text-emerald-100/90 text-sm">
+                      <div key={i} className="flex items-center gap-4 text-primary/90 text-sm">
                         <div className="w-8 h-8 rounded-full bg-stone-800/50 flex items-center justify-center">
-                          <item.icon className="w-4 h-4 text-emerald-400" />
+                          <item.icon className="w-4 h-4 text-secondary" />
                         </div>
                         <span className="font-bold">{item.text}</span>
                       </div>
@@ -557,7 +557,7 @@ const SubmissionPage = () => {
                          <div className="space-y-3">
                           <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">City</label>
                           <select 
-                            className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 h-12 sm:h-14 text-sm font-medium focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:outline-none transition-all cursor-pointer"
+                            className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 h-12 sm:h-14 text-sm font-medium focus:ring-2 focus:ring-secondary/20 focus:border-secondary focus:outline-none transition-all cursor-pointer"
                             value={lData.city}
                             onChange={(e) => setLData({...lData, city: e.target.value})}
                           >
@@ -568,7 +568,7 @@ const SubmissionPage = () => {
                         <div className="space-y-3">
                           <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Listing Type</label>
                           <select 
-                            className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 h-12 sm:h-14 text-sm font-medium focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:outline-none transition-all cursor-pointer"
+                            className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 h-12 sm:h-14 text-sm font-medium focus:ring-2 focus:ring-secondary/20 focus:border-secondary focus:outline-none transition-all cursor-pointer"
                             value={lData.listing_type}
                             onChange={(e) => setLData({...lData, listing_type: e.target.value})}
                           >
@@ -582,7 +582,7 @@ const SubmissionPage = () => {
                          <div className="space-y-3">
                           <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Employee Size</label>
                           <select 
-                            className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 h-12 sm:h-14 text-sm font-medium focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:outline-none transition-all cursor-pointer"
+                            className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 h-12 sm:h-14 text-sm font-medium focus:ring-2 focus:ring-secondary/20 focus:border-secondary focus:outline-none transition-all cursor-pointer"
                             value={lData.employee_size}
                             onChange={(e) => setLData({...lData, employee_size: e.target.value})}
                           >
@@ -664,7 +664,7 @@ const SubmissionPage = () => {
                         <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Short Pitch (Excerpt)</label>
                         <p className="text-[10px] text-stone-500 ml-1 mb-1 font-medium leading-tight">A powerful 1-2 sentence pitch describing exactly what your business does and its core value proposition. Shown on directory cards.</p>
                         <textarea 
-                          className="w-full bg-stone-50 border border-stone-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:outline-none transition-all min-h-[100px] p-4 text-sm"
+                          className="w-full bg-stone-50 border border-stone-200 rounded-xl focus:ring-2 focus:ring-secondary/20 focus:border-secondary focus:outline-none transition-all min-h-[100px] p-4 text-sm"
                           placeholder="A quick 1-2 sentence pitch..."
                           value={lData.excerpt}
                           onChange={(e) => setLData({...lData, excerpt: e.target.value})}
@@ -795,7 +795,7 @@ const SubmissionPage = () => {
                     <Button 
                       type="submit" 
                       disabled={loading || !turnstileToken}
-                      className="w-full max-w-md bg-emerald-900 hover:bg-emerald-800 text-white h-14 sm:h-16 rounded-xl sm:rounded-2xl font-black text-base sm:text-lg transition-all shadow-xl shadow-emerald-900/40 hover:scale-[1.01] active:scale-95 flex items-center justify-center gap-3"
+                      className="w-full max-w-md bg-secondary hover:bg-secondary text-white h-14 sm:h-16 rounded-xl sm:rounded-2xl font-black text-base sm:text-lg transition-all shadow-xl shadow-secondary/40 hover:scale-[1.01] active:scale-95 flex items-center justify-center gap-3"
                     >
                       {loading ? <><Loader2 className="w-6 h-6 animate-spin" /> Submitting...</> : <>Submit Listing <ArrowRight size={20} /></>}
                     </Button>

@@ -123,13 +123,13 @@ const ResourceList = () => {
     <div className="bg-stone-50 min-h-screen" data-testid="resources-page">
       <SEO pageKey="resources" />
       {/* Header */}
-      <div className="bg-emerald-900 py-16">
+      <div className="bg-secondary py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Badge className="bg-emerald-800 text-emerald-100 mb-4">Resources</Badge>
+          <Badge className="bg-secondary text-primary mb-4">Resources</Badge>
           <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">
             Resources & Tools
           </h1>
-          <p className="text-lg text-emerald-100 max-w-2xl">
+          <p className="text-lg text-primary max-w-2xl">
             Free guides, templates, checklists, and tools to help you build and grow your business.
           </p>
         </div>
@@ -139,14 +139,14 @@ const ResourceList = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <Tabs value={resourceType || 'all'} onValueChange={(v) => updateFilters('type', v)}>
           <TabsList className="bg-white border border-stone-200">
-            <TabsTrigger value="all" className="data-[state=active]:bg-emerald-900 data-[state=active]:text-white">
+            <TabsTrigger value="all" className="data-[state=active]:bg-secondary data-[state=active]:text-white">
               All
             </TabsTrigger>
             {resourceTypes.map((type) => (
               <TabsTrigger
                 key={type.value}
                 value={type.value}
-                className="data-[state=active]:bg-emerald-900 data-[state=active]:text-white"
+                className="data-[state=active]:bg-secondary data-[state=active]:text-white"
               >
                 <type.icon className="w-4 h-4 mr-2" />
                 {type.label}
@@ -220,7 +220,7 @@ const ResourceList = () => {
               return (
                 <Card
                   key={resource.id}
-                  className="h-full border-stone-200 hover:border-emerald-900/20 hover:shadow-lg transition-all duration-200"
+                  className="h-full border-stone-200 hover:border-secondary/20 hover:shadow-lg transition-all duration-200"
                 >
                   <CardContent className="p-6">
                     <div className="aspect-video bg-stone-100 rounded-xl overflow-hidden mb-6 group/img relative">
@@ -231,10 +231,10 @@ const ResourceList = () => {
                           className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500"
                         />
                       ) : (
-                        <div className="w-full h-full bg-emerald-900 flex items-center justify-center p-4">
+                        <div className="w-full h-full bg-secondary flex items-center justify-center p-4">
                            <div className="text-center">
-                              <Icon className="w-10 h-10 text-emerald-100/20 mx-auto mb-2" />
-                              <span className="text-[10px] text-emerald-100/40 uppercase tracking-widest font-bold">Entrepreneurs BD</span>
+                              <Icon className="w-10 h-10 text-primary/20 mx-auto mb-2" />
+                              <span className="text-[10px] text-primary/40 uppercase tracking-widest font-bold">BHU Tourism Club</span>
                            </div>
                         </div>
                       )}
@@ -287,7 +287,7 @@ const ResourceList = () => {
                       ) : (
                         <Button
                           size="sm"
-                          className="bg-emerald-900 hover:bg-emerald-800"
+                          className="bg-secondary hover:bg-secondary"
                           onClick={() => handleDownload(resource)}
                           disabled={resource.is_premium}
                         >

@@ -157,7 +157,7 @@ const AdminSubmissions = () => {
                         <Button 
                           size="sm"
                           onClick={() => handleApprove('profile', p.id)}
-                          className="bg-emerald-600 hover:bg-emerald-700 text-white"
+                          className="bg-secondary hover:bg-secondary text-white"
                         >
                           <CheckCircle className="w-4 h-4 mr-1" /> Approve
                         </Button>
@@ -221,7 +221,7 @@ const AdminSubmissions = () => {
                         <Button 
                           size="sm"
                           onClick={() => handleApprove('listing', l.id)}
-                          className="bg-emerald-600 hover:bg-emerald-700 text-white"
+                          className="bg-secondary hover:bg-secondary text-white"
                         >
                           <CheckCircle className="w-4 h-4 mr-1" /> Approve
                         </Button>

@@ -19,8 +19,8 @@ const DisclaimerPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-stone-200 mb-6 shadow-sm">
-              <AlertCircle className="w-4 h-4 text-emerald-900" />
-              <span className="text-sm font-medium text-emerald-900">Legal</span>
+              <AlertCircle className="w-4 h-4 text-secondary" />
+              <span className="text-sm font-medium text-secondary">Legal</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 mb-6">
               Disclaimer
@@ -38,7 +38,7 @@ const DisclaimerPage = () => {
           <div className="max-w-3xl mx-auto prose prose-stone lg:prose-lg max-w-none">
             <h2 className="text-stone-900">General Disclaimer</h2>
             <p className="text-stone-600">
-              The information provided on entrepreneurs.bd is for general educational and informational
+              The information provided on bhutourism.club is for general educational and informational
               purposes only. It is not intended to be and should not be considered as professional
               business, financial, legal, or investment advice.
             </p>
@@ -71,7 +71,7 @@ const DisclaimerPage = () => {
             <h2 className="text-stone-900">No Professional Relationship</h2>
             <p className="text-stone-600">
               Use of this website does not create any professional relationship between you and
-              entrepreneurs.bd or its founder. For specific business, legal, financial, or tax
+              bhutourism.club or its founder. For specific business, legal, financial, or tax
               advice, please consult qualified professionals who can assess your individual circumstances.
             </p>
 
@@ -99,7 +99,7 @@ const DisclaimerPage = () => {
 
             <h2 className="text-stone-900">Limitation of Liability</h2>
             <p className="text-stone-600">
-              In no event shall entrepreneurs.bd, its founder, or any contributors be liable for
+              In no event shall bhutourism.club, its founder, or any contributors be liable for
               any direct, indirect, incidental, special, consequential, or punitive damages arising
               out of or related to your use of or inability to use this website or its content.
             </p>
@@ -113,7 +113,7 @@ const DisclaimerPage = () => {
             <h2 className="text-stone-900">Contact</h2>
             <p className="text-stone-600">
               If you have questions about this disclaimer, please contact us through our
-              <Link to="/contact" className="text-emerald-900 hover:text-emerald-700 font-medium"> contact page</Link>.
+              <Link to="/contact" className="text-secondary hover:text-secondary font-medium"> contact page</Link>.
             </p>
           </div>
         </div>
@@ -124,7 +124,7 @@ const DisclaimerPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto">
             <Link to="/">
-              <Button variant="outline" className="border-emerald-900 text-emerald-900 hover:bg-emerald-50">
+              <Button variant="outline" className="border-secondary text-secondary hover:bg-stone-50">
                 <ArrowLeft className="mr-2 w-4 h-4" />
                 Back to Home
               </Button>

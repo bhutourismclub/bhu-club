@@ -111,7 +111,7 @@ const AdminPosts = () => {
             <RefreshCw className={`w-4 h-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
             Refresh
           </Button>
-          <Button asChild className="bg-emerald-900 group">
+          <Button asChild className="bg-secondary group">
             <Link to="/admin/content-editor?type=blog">
               <Plus className="w-4 h-4 mr-2 group-hover:rotate-90 transition-transform" />
               Add New Post
@@ -149,7 +149,7 @@ const AdminPosts = () => {
               <FileText className="w-16 h-16 text-stone-300 mx-auto mb-4" />
               <p className="text-lg text-stone-500">No posts found</p>
               <Link to="/admin/content-editor?type=blog">
-                <Button className="mt-4 bg-emerald-900 hover:bg-emerald-800">
+                <Button className="mt-4 bg-secondary hover:bg-secondary">
                   Create your first post
                 </Button>
               </Link>

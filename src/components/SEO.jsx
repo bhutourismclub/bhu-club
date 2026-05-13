@@ -17,7 +17,7 @@ export const SEO = ({
     const defaultConfig = SEO_CONFIG.default;
 
     const baseTitle = title || staticConfig.title || defaultConfig.title;
-    const brandedTitle = baseTitle.includes('Entrepreneurs BD') ? baseTitle : `${baseTitle} | Entrepreneurs BD`;
+    const brandedTitle = baseTitle.includes('BHU Tourism Club') ? baseTitle : `${baseTitle} | BHU Tourism Club`;
 
     const descriptionText = (description || staticConfig.description || defaultConfig.description || '').replace(/<[^>]*>/g, '').substring(0, 160);
     
@@ -34,7 +34,7 @@ export const SEO = ({
         keywords: props.keywords || staticConfig.keywords || defaultConfig.keywords || [],
     };
 
-    const siteUrl = typeof window !== 'undefined' ? window.location.origin : 'https://entrepreneurs.bd';
+    const siteUrl = typeof window !== 'undefined' ? window.location.origin : 'https://bhutourism.club';
     const fullImageUrl = metaTags.image?.startsWith('http') ? metaTags.image : `${siteUrl}${metaTags.image}`;
     // Senior Engineer Fix: Never include query params (like UTM tags) in canonical URLs to prevent SEO duplication penalties
     const currentUrl = typeof window !== 'undefined' ? `${window.location.origin}${window.location.pathname}` : '';
@@ -43,15 +43,15 @@ export const SEO = ({
     const orgSchema = {
         "@context": "https://schema.org",
         "@type": "Organization",
-        "name": "Entrepreneurs BD",
-        "alternateName": "Entrepreneurs Bangladesh",
+        "name": "BHU Tourism Club",
         "url": siteUrl,
         "logo": `${siteUrl}/logo.png`,
         "foundingDate": "2024",
-        "knowsAbout": ["Startup Ecosystem", "Entrepreneurship", "Bangladesh Business"],
+        "knowsAbout": ["Educational Tourism", "Heritage & Culture", "Startup Ecosystem"],
         "sameAs": [
-            "https://www.facebook.com/entrepreneursbd.official/",
-            "https://www.linkedin.com/company/entrepreneursbd/"
+            "https://facebook.com/bhutourismclub",
+            "https://instagram.com/bhutourismclub",
+            "https://linkedin.com/company/bhutourismclub"
         ]
     };
 
@@ -59,7 +59,7 @@ export const SEO = ({
     const websiteSchema = {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "Entrepreneurs BD",
+        "name": "BHU Tourism Club",
         "url": siteUrl,
         "potentialAction": {
             "@type": "SearchAction",
@@ -102,7 +102,7 @@ export const SEO = ({
             "@type": "BlogPosting",
             "headline": metaTags.title,
             "image": fullImageUrl,
-            "author": { "@type": "Person", "name": author || "Entrepreneurs BD Staff" },
+            "author": { "@type": "Person", "name": author || "BHU Tourism Club Staff" },
             "publisher": orgSchema,
             "datePublished": publishedTime || new Date().toISOString(),
             "mainEntityOfPage": { "@type": "WebPage", "@id": currentUrl }
@@ -168,15 +168,15 @@ export const SEO = ({
             <link rel="preconnect" href="https://firebasestorage.googleapis.com" crossOrigin="anonymous" />
             
             <link rel="canonical" href={currentUrl} />
-            <link rel="alternate" hreflang="en-bd" href={currentUrl} />
+            <link rel="alternate" hreflang="en-in" href={currentUrl} />
 
             <meta property="og:type" content={type === 'article' || type === 'blog' ? 'article' : 'website'} />
             <meta property="og:title" content={metaTags.title} />
             <meta property="og:description" content={metaTags.description} />
             <meta property="og:image" content={fullImageUrl} />
             <meta property="og:url" content={currentUrl} />
-            <meta property="og:site_name" content="Entrepreneurs BD" />
-            <meta property="og:locale" content="en_BD" />
+            <meta property="og:site_name" content="BHU Tourism Club" />
+            <meta property="og:locale" content="en_IN" />
 
             {(type === 'article' || type === 'blog') && publishedTime && (
                 <meta property="article:published_time" content={publishedTime} />
@@ -185,12 +185,12 @@ export const SEO = ({
                 <meta property="article:section" content={props.category || "Insights"} />
             )}
 
-            <meta name="geo.region" content="BD-13" />
-            <meta name="geo.placename" content="Dhaka" />
+            <meta name="geo.region" content="IN-UP" />
+            <meta name="geo.placename" content="Varanasi" />
 
             <meta name="twitter:card" content="summary_large_image" />
-            <meta name="twitter:site" content="@EntrepreneursBD" />
-            <meta name="twitter:creator" content="@EntrepreneursBD" />
+            <meta name="twitter:site" content="@BHUTourismClub" />
+            <meta name="twitter:creator" content="@BHUTourismClub" />
             <meta name="twitter:title" content={metaTags.title} />
             <meta name="twitter:description" content={metaTags.description} />
             <meta name="twitter:image" content={fullImageUrl} />

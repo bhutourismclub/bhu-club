@@ -140,7 +140,7 @@ const PostEditor = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-16">
-        <Loader2 className="w-8 h-8 animate-spin text-emerald-900" />
+        <Loader2 className="w-8 h-8 animate-spin text-secondary" />
       </div>
     );
   }
@@ -169,7 +169,7 @@ const PostEditor = () => {
             Save Draft
           </Button>
           <Button
-            className="bg-emerald-900 hover:bg-emerald-800"
+            className="bg-secondary hover:bg-secondary"
             onClick={() => handleSave('published')}
             disabled={saving}
             data-testid="publish-post-btn"

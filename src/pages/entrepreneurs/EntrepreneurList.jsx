@@ -99,13 +99,13 @@ const EntrepreneurList = () => {
         ]}
       />
       {/* Header */}
-      <div className="bg-emerald-900 py-16">
+      <div className="bg-secondary py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Badge className="bg-emerald-800 text-emerald-100 mb-4">Community</Badge>
+          <Badge className="bg-secondary text-primary mb-4">Community</Badge>
           <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">
             Entrepreneurs
           </h1>
-          <p className="text-lg text-emerald-100 max-w-2xl">
+          <p className="text-lg text-primary max-w-2xl">
             Connect with Bangladesh's most innovative founders and business leaders.
             Find mentors, partners, and collaborators.
           </p>
@@ -212,14 +212,14 @@ const EntrepreneurList = () => {
 
 const ProfileCard = ({ profile, featured }) => (
   <Link to={`/entrepreneurs/${profile.slug}`}>
-    <Card className={`h-full border-stone-200 hover:border-emerald-900/20 hover:shadow-lg transition-all duration-200 rounded-2xl ${featured ? 'ring-2 ring-yellow-200' : ''}`}>
+    <Card className={`h-full border-stone-200 hover:border-secondary/20 hover:shadow-lg transition-all duration-200 rounded-2xl ${featured ? 'ring-2 ring-yellow-200' : ''}`}>
       <CardContent className="p-6">
         <div className="text-center">
-          <div className="w-20 h-20 bg-emerald-100 rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+          <div className="w-20 h-20 bg-primary rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
             {(profile.featured_image || profile.photo) ? (
               <img src={profile.featured_image || profile.photo} alt={profile.name} className="w-full h-full object-cover" />
             ) : (
-              <span className="text-2xl font-bold text-emerald-900">
+              <span className="text-2xl font-bold text-secondary">
                 {profile.name?.charAt(0)}
               </span>
             )}
@@ -250,7 +250,7 @@ const ProfileCard = ({ profile, featured }) => (
           )}
 
           {profile.startup_stage && (
-            <Badge className="bg-emerald-100 text-emerald-900 text-xs ml-2">
+            <Badge className="bg-primary text-secondary text-xs ml-2">
               {profile.startup_stage}
             </Badge>
           )}
@@ -263,13 +263,13 @@ const ProfileCard = ({ profile, featured }) => (
 
           <div className="flex justify-center gap-3 mt-4">
             {(profile.company_page_url || profile.website) && (
-              <Globe className="w-4 h-4 text-stone-400 hover:text-emerald-900" />
+              <Globe className="w-4 h-4 text-stone-400 hover:text-secondary" />
             )}
             {profile.linkedin && (
-              <Linkedin className="w-4 h-4 text-stone-400 hover:text-emerald-900" />
+              <Linkedin className="w-4 h-4 text-stone-400 hover:text-secondary" />
             )}
             {profile.twitter && (
-              <Twitter className="w-4 h-4 text-stone-400 hover:text-emerald-900" />
+              <Twitter className="w-4 h-4 text-stone-400 hover:text-secondary" />
             )}
           </div>
         </div>

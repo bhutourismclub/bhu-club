@@ -89,7 +89,7 @@ const AdminPages = () => {
           <p className="text-stone-500">Manage static pages</p>
         </div>
         <Link to="/admin/pages/new">
-          <Button className="bg-emerald-900 hover:bg-emerald-800">
+          <Button className="bg-secondary hover:bg-secondary">
             <Plus className="w-4 h-4 mr-2" />
             New Page
           </Button>
@@ -125,7 +125,7 @@ const AdminPages = () => {
               <FileText className="w-16 h-16 text-stone-300 mx-auto mb-4" />
               <p className="text-lg text-stone-500">No pages found</p>
               <Link to="/admin/pages/new">
-                <Button className="mt-4 bg-emerald-900 hover:bg-emerald-800">
+                <Button className="mt-4 bg-secondary hover:bg-secondary">
                   Create your first page
                 </Button>
               </Link>

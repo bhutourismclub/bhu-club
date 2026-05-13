@@ -67,7 +67,7 @@ export const GenerationHistory = () => {
   const getActionBadgeColor = (action) => {
     switch (action) {
       case 'generation':
-        return 'bg-emerald-100 text-emerald-800';
+        return 'bg-primary text-secondary';
       case 'publish':
         return 'bg-blue-100 text-blue-800';
       case 'error':
@@ -80,7 +80,7 @@ export const GenerationHistory = () => {
   const getStatusIcon = (status) => {
     switch (status) {
       case 'success':
-        return <CheckCircle className="w-4 h-4 text-emerald-600" />;
+        return <CheckCircle className="w-4 h-4 text-secondary" />;
       case 'error':
         return <AlertCircle className="w-4 h-4 text-red-600" />;
       default:
@@ -156,13 +156,13 @@ export const GenerationHistory = () => {
       {/* Statistics Cards */}
       {stats && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-200 rounded-lg p-4">
+          <div className="bg-gradient-to-br from-stone-50 to-primary border border-secondary rounded-lg p-4">
             <div className="flex items-center justify-between mb-2">
               <div className="text-2xl">📈</div>
-              <TrendingUp className="w-4 h-4 text-emerald-600" />
+              <TrendingUp className="w-4 h-4 text-secondary" />
             </div>
-            <div className="text-sm text-emerald-700 font-medium">Total Generated</div>
-            <div className="text-3xl font-bold text-emerald-900">{stats.totalGenerated || 0}</div>
+            <div className="text-sm text-secondary font-medium">Total Generated</div>
+            <div className="text-3xl font-bold text-secondary">{stats.totalGenerated || 0}</div>
           </div>
 
           <div className="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-lg p-4">
@@ -228,7 +228,7 @@ export const GenerationHistory = () => {
             size="sm"
             onClick={() => handleFilter('all')}
             disabled={filtering}
-            className={filterType === 'all' ? 'bg-emerald-600' : ''}
+            className={filterType === 'all' ? 'bg-secondary' : ''}
           >
             All
           </Button>
@@ -237,7 +237,7 @@ export const GenerationHistory = () => {
             size="sm"
             onClick={() => handleFilter('generation')}
             disabled={filtering}
-            className={filterType === 'generation' ? 'bg-emerald-600' : ''}
+            className={filterType === 'generation' ? 'bg-secondary' : ''}
           >
             Generations
           </Button>
@@ -246,7 +246,7 @@ export const GenerationHistory = () => {
             size="sm"
             onClick={() => handleFilter('publish')}
             disabled={filtering}
-            className={filterType === 'publish' ? 'bg-emerald-600' : ''}
+            className={filterType === 'publish' ? 'bg-secondary' : ''}
           >
             Published
           </Button>

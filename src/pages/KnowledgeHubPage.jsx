@@ -52,8 +52,8 @@ const KnowledgeHubPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-stone-200 mb-6 shadow-sm">
-              <BookOpen className="w-4 h-4 text-emerald-900" />
-              <span className="text-sm font-medium text-emerald-900">Entrepreneurs Hub Resources</span>
+              <BookOpen className="w-4 h-4 text-secondary" />
+              <span className="text-sm font-medium text-secondary">Entrepreneurs Hub Resources</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 mb-6">
               Business Knowledge Hub
@@ -78,10 +78,10 @@ const KnowledgeHubPage = () => {
                   className="group hover:scale-105 transition-transform duration-300 border-stone-200 bg-white h-full shadow-sm hover:shadow-xl"
                 >
                   <CardHeader className="pb-4">
-                    <div className="w-14 h-14 rounded-xl bg-emerald-50 flex items-center justify-center mb-4 group-hover:bg-emerald-900 transition-colors">
-                      <IconComponent className="w-7 h-7 text-emerald-900 group-hover:text-white transition-colors" />
+                    <div className="w-14 h-14 rounded-xl bg-stone-50 flex items-center justify-center mb-4 group-hover:bg-secondary transition-colors">
+                      <IconComponent className="w-7 h-7 text-secondary group-hover:text-white transition-colors" />
                     </div>
-                    <CardTitle className="text-xl text-stone-900 group-hover:text-emerald-900 transition-colors">
+                    <CardTitle className="text-xl text-stone-900 group-hover:text-secondary transition-colors">
                       <Link to={`/knowledge/${pillar.id}`}>
                         {pillar.title}
                       </Link>
@@ -100,7 +100,7 @@ const KnowledgeHubPage = () => {
                       </span>
                       <Link
                         to={`/knowledge/${pillar.id}`}
-                        className="inline-flex items-center text-sm font-medium text-emerald-900 hover:text-emerald-700 transition-colors"
+                        className="inline-flex items-center text-sm font-medium text-secondary hover:text-secondary transition-colors"
                       >
                         Read Article
                         <ArrowRight className="ml-1 h-4 w-4" />
@@ -128,7 +128,7 @@ const KnowledgeHubPage = () => {
                       {article.featured_image && (
                         <img src={article.featured_image} alt={article.title} className="w-full h-40 object-cover rounded-lg mb-4" />
                       )}
-                      <CardTitle className="text-xl text-stone-900 group-hover:text-emerald-900 transition-colors">
+                      <CardTitle className="text-xl text-stone-900 group-hover:text-secondary transition-colors">
                         <Link to={`/knowledge/${article.slug}`}>{article.title}</Link>
                       </CardTitle>
                       <CardDescription className="text-stone-500">
@@ -140,7 +140,7 @@ const KnowledgeHubPage = () => {
                         <span className="text-xs text-stone-400">Article</span>
                         <Link
                           to={`/knowledge/${article.slug}`}
-                          className="inline-flex items-center text-sm font-medium text-emerald-900 hover:text-emerald-700 transition-colors"
+                          className="inline-flex items-center text-sm font-medium text-secondary hover:text-secondary transition-colors"
                         >
                           Read Article
                           <ArrowRight className="ml-1 h-4 w-4" />
@@ -156,14 +156,14 @@ const KnowledgeHubPage = () => {
       </section>
 
       {/* Learning Path Suggestion */}
-      <section className="py-20 bg-emerald-900">
+      <section className="py-20 bg-secondary">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
                 Start Your Entrepreneur Journey
               </h2>
-              <p className="text-emerald-100">
+              <p className="text-primary">
                 New to entrepreneurship? Follow this recommended path to build your foundation
               </p>
             </div>
@@ -178,14 +178,14 @@ const KnowledgeHubPage = () => {
                 <Link
                   key={step.num}
                   to={step.href}
-                  className="group p-4 rounded-xl bg-emerald-800/50 border border-emerald-700/50 hover:bg-emerald-800 transition-colors"
+                  className="group p-4 rounded-xl bg-secondary/50 border border-secondary/50 hover:bg-secondary transition-colors"
                 >
                   <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center flex-shrink-0">
-                      <span className="text-emerald-900 font-bold text-sm">{step.num}</span>
+                    <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center flex-shrink-0">
+                      <span className="text-secondary font-bold text-sm">{step.num}</span>
                     </div>
                     <div>
-                      <p className="text-emerald-50 font-medium text-sm group-hover:text-white transition-colors">
+                      <p className="text-stone-50 font-medium text-sm group-hover:text-white transition-colors">
                         {step.title}
                       </p>
                     </div>
@@ -210,7 +210,7 @@ const KnowledgeHubPage = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link to="/resources/guides">
                 <Button
-                  className="bg-emerald-900 hover:bg-emerald-800 text-white min-w-[180px]"
+                  className="bg-secondary hover:bg-secondary text-white min-w-[180px]"
                 >
                   View Practical Guides
                 </Button>
@@ -218,7 +218,7 @@ const KnowledgeHubPage = () => {
               <Link to="/resources/faqs">
                 <Button
                   variant="outline"
-                  className="border-emerald-900 text-emerald-900 hover:bg-emerald-50 min-w-[180px]"
+                  className="border-secondary text-secondary hover:bg-stone-50 min-w-[180px]"
                 >
                   Browse FAQs
                 </Button>

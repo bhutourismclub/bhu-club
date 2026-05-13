@@ -73,7 +73,7 @@ const KnowledgeArticlesTab = ({ navigate }) => {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle>Knowledge Articles</CardTitle>
-        <Button className="bg-emerald-900 hover:bg-emerald-800" onClick={() => navigate('/admin/content-editor?type=knowledge')}>
+        <Button className="bg-secondary hover:bg-secondary" onClick={() => navigate('/admin/content-editor?type=knowledge')}>
           <Plus className="w-4 h-4 mr-2" /> New Article
         </Button>
       </CardHeader>
@@ -198,7 +198,7 @@ const GuidesTab = () => {
             ))}
           </div>
           <div className="flex gap-2">
-            <Button onClick={handleSave} disabled={saving} className="bg-emerald-900 hover:bg-emerald-800">
+            <Button onClick={handleSave} disabled={saving} className="bg-secondary hover:bg-secondary">
               {saving ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Save className="w-4 h-4 mr-2" />}
               {editId ? 'Update' : 'Create'} Guide
             </Button>
@@ -318,7 +318,7 @@ const FAQsTab = () => {
             ))}
           </div>
           <div className="flex gap-2">
-            <Button onClick={handleSave} disabled={saving} className="bg-emerald-900 hover:bg-emerald-800">
+            <Button onClick={handleSave} disabled={saving} className="bg-secondary hover:bg-secondary">
               {saving ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Save className="w-4 h-4 mr-2" />}
               {editId ? 'Update' : 'Create'}
             </Button>
@@ -415,7 +415,7 @@ const GlossaryTab = () => {
             <textarea value={form.definition} onChange={(e) => setForm(f => ({ ...f, definition: e.target.value }))} placeholder="Clear, concise definition..." className="w-full p-2 border rounded text-sm" rows={3} />
           </div>
           <div className="flex gap-2">
-            <Button onClick={handleSave} disabled={saving} className="bg-emerald-900 hover:bg-emerald-800">
+            <Button onClick={handleSave} disabled={saving} className="bg-secondary hover:bg-secondary">
               {saving ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Save className="w-4 h-4 mr-2" />}
               {editId ? 'Update' : 'Add'} Term
             </Button>

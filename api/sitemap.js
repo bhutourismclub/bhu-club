@@ -3,7 +3,7 @@ const axios = require('axios');
 // --- CONFIG ---
 const PROJECT_ID = process.env.REACT_APP_FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID || process.env.FIREBASE_PROJECT_ID;
 const API_KEY = process.env.REACT_APP_FIREBASE_API_KEY || process.env.VITE_FIREBASE_API_KEY || process.env.FIREBASE_API_KEY;
-const SITE_URL = 'https://entrepreneurs.bd';
+const SITE_URL = 'https://bhutourismclub.in';
 
 // Define all static routes
 const staticRoutes = [

@@ -39,8 +39,8 @@ const GuidesPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-stone-200 mb-6 shadow-sm">
-              <BookOpen className="w-4 h-4 text-emerald-900" />
-              <span className="text-sm font-medium text-emerald-900">Practical Resources</span>
+              <BookOpen className="w-4 h-4 text-secondary" />
+              <span className="text-sm font-medium text-secondary">Practical Resources</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 mb-6">
               Practical Guides
@@ -62,8 +62,8 @@ const GuidesPage = () => {
               <Card key={guide.id} className="border-stone-200 overflow-hidden shadow-md">
                 <CardHeader className="bg-stone-50 border-b border-stone-200">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-emerald-900 flex items-center justify-center">
-                      <BookOpen className="w-6 h-6 text-emerald-100" />
+                    <div className="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center">
+                      <BookOpen className="w-6 h-6 text-primary" />
                     </div>
                     <div>
                       <CardTitle className="text-xl text-stone-900">
@@ -80,8 +80,8 @@ const GuidesPage = () => {
                     {(Array.isArray(guide.content) ? guide.content : []).map((section, sectionIndex) => (
                       <div key={sectionIndex} className="flex gap-4">
                         <div className="flex-shrink-0">
-                          <div className="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center">
-                            <span className="text-emerald-900 font-bold text-sm">
+                          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+                            <span className="text-secondary font-bold text-sm">
                               {sectionIndex + 1}
                             </span>
                           </div>
@@ -130,14 +130,14 @@ const GuidesPage = () => {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link to="/knowledge">
-                <Button className="bg-emerald-900 hover:bg-emerald-800 text-white min-w-[160px]">
+                <Button className="bg-secondary hover:bg-secondary text-white min-w-[160px]">
                   Knowledge Hub
                 </Button>
               </Link>
               <Link to="/resources/faqs">
                 <Button
                   variant="outline"
-                  className="border-emerald-900 text-emerald-900 hover:bg-emerald-50 min-w-[160px]"
+                  className="border-secondary text-secondary hover:bg-stone-50 min-w-[160px]"
                 >
                   Browse FAQs
                 </Button>

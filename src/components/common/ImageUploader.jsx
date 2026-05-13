@@ -593,7 +593,7 @@ const ImageUploader = ({
               <button 
                 onClick={syncGallery}
                 disabled={mediaLoading}
-                className="p-1.5 hover:bg-stone-100 rounded-lg text-stone-400 hover:text-emerald-600 transition-colors disabled:opacity-50 flex items-center gap-2"
+                className="p-1.5 hover:bg-stone-100 rounded-lg text-stone-400 hover:text-secondary transition-colors disabled:opacity-50 flex items-center gap-2"
                 title="Sync images from content"
               >
                 <span className="text-[10px] font-bold">Resync Bucket</span>
@@ -628,13 +628,13 @@ const ImageUploader = ({
                 <div className="flex flex-col gap-2 mt-4">
                   <button 
                     onClick={() => setActiveTab('upload')}
-                    className="text-xs text-emerald-600 font-bold hover:underline"
+                    className="text-xs text-secondary font-bold hover:underline"
                   >
                     Upload your first image
                   </button>
                   <button 
                     onClick={syncGallery}
-                    className="text-xs text-stone-400 hover:text-emerald-600 transition-colors"
+                    className="text-xs text-stone-400 hover:text-secondary transition-colors"
                   >
                     or Sync Existing Post Images
                   </button>
@@ -662,7 +662,7 @@ const ImageUploader = ({
                           setActiveTab('upload');
                         }}
                         className={`aspect-square rounded-lg overflow-hidden border-2 cursor-pointer transition-all hover:scale-[1.05] active:scale-95 group relative ${
-                          previewUrl === item.url ? 'border-emerald-600 shadow-md ring-2 ring-emerald-100' : 'border-transparent hover:border-stone-200'
+                          previewUrl === item.url ? 'border-secondary shadow-md ring-2 ring-primary' : 'border-transparent hover:border-stone-200'
                         }`}
                       >
                         <img 
@@ -694,7 +694,7 @@ const ImageUploader = ({
                       variant="outline" 
                       size="sm" 
                       onClick={() => setVisibleCount(prev => prev + 15)}
-                      className="text-xs text-stone-500 border-stone-200 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200"
+                      className="text-xs text-stone-500 border-stone-200 hover:bg-stone-50 hover:text-secondary hover:border-secondary"
                     >
                       Load More Images
                     </Button>
@@ -716,7 +716,7 @@ const ImageUploader = ({
               <Button 
                 type="button"
                 onClick={handleUseImage}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold"
+                className="bg-secondary hover:bg-secondary text-white font-semibold"
               >
                 Apply
               </Button>
@@ -728,7 +728,7 @@ const ImageUploader = ({
                     type="checkbox"
                     checked={optimizeBeforeInsert}
                     onChange={(e) => setOptimizeBeforeInsert(e.target.checked)}
-                    className="form-checkbox h-4 w-4 text-emerald-600"
+                    className="form-checkbox h-4 w-4 text-secondary"
                   />
                   Optimize image before insert
                 </label>
@@ -788,7 +788,7 @@ const ImageUploader = ({
                         type="checkbox"
                         checked={crop}
                         onChange={(e) => setCrop(e.target.checked)}
-                        className="form-checkbox h-4 w-4 text-emerald-600"
+                        className="form-checkbox h-4 w-4 text-secondary"
                       />
                       Crop to size
                     </label>
@@ -799,7 +799,7 @@ const ImageUploader = ({
                     type="button"
                     onClick={handlePreviewOptimize}
                     disabled={isOptimizingPreview || !previewUrl}
-                    className="text-xs bg-emerald-600 hover:bg-emerald-700 text-white"
+                    className="text-xs bg-secondary hover:bg-secondary text-white"
                   >
                     {isOptimizingPreview ? 'Optimizing...' : 'Optimize preview'}
                   </Button>
@@ -830,8 +830,8 @@ const ImageUploader = ({
             <div 
               className={`border-2 border-dashed rounded-xl p-8 text-center transition-all group cursor-pointer ${
                 isDragging 
-                  ? 'border-emerald-500 bg-emerald-50/30 scale-[1.02]' 
-                  : 'border-stone-200 hover:border-emerald-600/50 hover:bg-emerald-50/10'
+                  ? 'border-secondary bg-stone-50/30 scale-[1.02]' 
+                  : 'border-stone-200 hover:border-secondary/50 hover:bg-stone-50/10'
               }`}
               onClick={() => fileInputRef.current?.click()}
               onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); setIsDragging(true); }}
@@ -862,9 +862,9 @@ const ImageUploader = ({
               />
               <div className="flex flex-col items-center">
                 <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-3 transition-transform ${
-                  isDragging ? 'bg-emerald-100 scale-110' : 'bg-stone-50 group-hover:scale-110'
+                  isDragging ? 'bg-primary scale-110' : 'bg-stone-50 group-hover:scale-110'
                 }`}>
-                  <Upload className={`w-6 h-6 ${isDragging ? 'text-emerald-600' : 'text-stone-400 group-hover:text-emerald-600'}`} />
+                  <Upload className={`w-6 h-6 ${isDragging ? 'text-secondary' : 'text-stone-400 group-hover:text-secondary'}`} />
                 </div>
                 <p className="text-sm font-medium text-stone-600">
                   {isDragging ? 'Drop your image here!' : 'Drop image or click to browse'}
@@ -910,7 +910,7 @@ const ImageUploader = ({
                     type="checkbox"
                     checked={optimizeBeforeInsert}
                     onChange={(e) => setOptimizeBeforeInsert(e.target.checked)}
-                    className="form-checkbox h-4 w-4 text-emerald-600"
+                    className="form-checkbox h-4 w-4 text-secondary"
                   />
                   Optimize before insert
                 </label>
@@ -970,7 +970,7 @@ const ImageUploader = ({
                         type="checkbox"
                         checked={crop}
                         onChange={(e) => setCrop(e.target.checked)}
-                        className="form-checkbox h-4 w-4 text-emerald-600"
+                        className="form-checkbox h-4 w-4 text-secondary"
                       />
                       Crop to size
                     </label>
@@ -981,7 +981,7 @@ const ImageUploader = ({
                     type="button"
                     onClick={handlePreviewOptimize}
                     disabled={isOptimizingPreview || !previewUrl}
-                    className="text-xs bg-emerald-600 hover:bg-emerald-700 text-white"
+                    className="text-xs bg-secondary hover:bg-secondary text-white"
                   >
                     {isOptimizingPreview ? 'Optimizing...' : 'Optimize preview'}
                   </Button>
@@ -1035,7 +1035,7 @@ const ImageUploader = ({
               <Button 
                 type="button"
                 onClick={handleUseImage} 
-                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-6 shadow-lg transition-all active:scale-[0.98]"
+                className="w-full bg-secondary hover:bg-secondary text-white font-bold py-6 shadow-lg transition-all active:scale-[0.98]"
               >
                 Insert This Image
               </Button>

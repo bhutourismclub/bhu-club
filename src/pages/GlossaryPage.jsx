@@ -59,8 +59,8 @@ const GlossaryPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-stone-200 mb-6 shadow-sm">
-              <BookOpen className="w-4 h-4 text-emerald-900" />
-              <span className="text-sm font-medium text-emerald-900">Reference</span>
+              <BookOpen className="w-4 h-4 text-secondary" />
+              <span className="text-sm font-medium text-secondary">Reference</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 mb-6">
               Entrepreneurship Glossary
@@ -78,7 +78,7 @@ const GlossaryPage = () => {
                 placeholder="Search terms..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-12 h-12 border-stone-200 focus:border-emerald-500 focus:ring-emerald-500 bg-white"
+                className="pl-12 h-12 border-stone-200 focus:border-secondary focus:ring-secondary bg-white"
               />
             </div>
           </div>
@@ -93,7 +93,7 @@ const GlossaryPage = () => {
               <a
                 key={letter}
                 href={`#letter-${letter}`}
-                className="w-8 h-8 rounded-lg bg-stone-100 hover:bg-emerald-100 hover:text-emerald-900 flex items-center justify-center text-sm font-medium text-stone-600 transition-colors"
+                className="w-8 h-8 rounded-lg bg-stone-100 hover:bg-primary hover:text-secondary flex items-center justify-center text-sm font-medium text-stone-600 transition-colors"
               >
                 {letter}
               </a>
@@ -117,7 +117,7 @@ const GlossaryPage = () => {
               <div className="space-y-12">
                 {sortedLetters.map((letter) => (
                   <div key={letter} id={`letter-${letter}`} className="scroll-mt-40">
-                    <h2 className="text-3xl font-bold text-emerald-900 mb-6 pb-2 border-b border-stone-200">
+                    <h2 className="text-3xl font-bold text-secondary mb-6 pb-2 border-b border-stone-200">
                       {letter}
                     </h2>
                     <dl className="space-y-6">
@@ -126,7 +126,7 @@ const GlossaryPage = () => {
                           <dt className="text-lg font-semibold text-stone-900 mb-2">
                             {item.term || 'Untitled'}
                           </dt>
-                          <dd className="text-stone-600 leading-relaxed pl-4 border-l-2 border-emerald-200 group-hover:border-emerald-500 transition-colors">
+                          <dd className="text-stone-600 leading-relaxed pl-4 border-l-2 border-secondary group-hover:border-secondary transition-colors">
                             {item.definition || 'No definition available.'}
                           </dd>
                         </div>
@@ -152,7 +152,7 @@ const GlossaryPage = () => {
             </p>
             <Button
               asChild
-              className="bg-emerald-900 hover:bg-emerald-800 text-white"
+              className="bg-secondary hover:bg-secondary text-white"
             >
               <Link to="/knowledge">
                 Explore Knowledge Hub

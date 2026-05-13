@@ -50,8 +50,8 @@ const FAQsPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-stone-200 mb-6 shadow-sm">
-              <HelpCircle className="w-4 h-4 text-emerald-900" />
-              <span className="text-sm font-medium text-emerald-900">Common Questions</span>
+              <HelpCircle className="w-4 h-4 text-secondary" />
+              <span className="text-sm font-medium text-secondary">Common Questions</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 mb-6">
               Frequently Asked Questions
@@ -80,7 +80,7 @@ const FAQsPage = () => {
                       value={`${categoryIndex}-${faqIndex}`}
                       className="border-b border-stone-200"
                     >
-                      <AccordionTrigger className="text-left text-stone-900 hover:text-emerald-900 hover:no-underline py-4 text-base font-medium">
+                      <AccordionTrigger className="text-left text-stone-900 hover:text-secondary hover:no-underline py-4 text-base font-medium">
                         {faq.q || 'Question unavailable'}
                       </AccordionTrigger>
                       <AccordionContent className="text-stone-600 pb-4 leading-relaxed">
@@ -108,14 +108,14 @@ const FAQsPage = () => {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link to="/contact">
-                <Button className="bg-emerald-900 hover:bg-emerald-800 text-white min-w-[160px]">
+                <Button className="bg-secondary hover:bg-secondary text-white min-w-[160px]">
                   Contact Us
                 </Button>
               </Link>
               <Link to="/knowledge">
                 <Button
                   variant="outline"
-                  className="border-emerald-900 text-emerald-900 hover:bg-emerald-50 min-w-[160px]"
+                  className="border-secondary text-secondary hover:bg-stone-50 min-w-[160px]"
                 >
                   Explore Knowledge Hub
                 </Button>

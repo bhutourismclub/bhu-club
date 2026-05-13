@@ -42,35 +42,44 @@ const Header = () => {
   };
 
   const navLinks = [
-    { href: '/blog', label: 'Blog', icon: FileText },
-    { href: '/entrepreneurs', label: 'Entrepreneurs', icon: Users },
-    { href: '/directory', label: 'Directory', icon: Building2 },
-    { href: '/knowledge', label: 'Knowledge Hub', icon: Library },
+    { href: '/', label: 'Home', icon: LayoutDashboard },
+    { href: '/about', label: 'About Us', icon: Users },
     {
-      label: 'Tools & Guides',
+      label: 'Tourism Programs',
       icon: BookOpen,
       children: [
-        { href: '/resources/guides', label: 'Guides', icon: BookOpen },
-        { href: '/resources/faqs', label: 'FAQs', icon: MessageCircle },
-        { href: '/resources/glossary', label: 'Glossary', icon: FileText },
+        { href: '/educational-tourism', label: 'Educational Tourism', icon: BookOpen },
+        { href: '/heritage-tourism', label: 'Heritage & Culture', icon: Library },
+        { href: '/rgsc', label: 'RGSC Development', icon: Building2 },
       ]
     },
+    { href: '/internships-placements', label: 'Careers', icon: Users },
+    {
+      label: 'Engagement',
+      icon: Lightbulb,
+      children: [
+        { href: '/events', label: 'Events & Competitions', icon: FileText },
+        { href: '/innovation', label: 'Startup & Innovation', icon: Lightbulb },
+        { href: '/inclusive-tourism', label: 'Inclusive Tourism', icon: Users },
+      ]
+    },
+    { href: '/gallery', label: 'Gallery', icon: FileText },
+    { href: '/blog', label: 'Blog', icon: FileText },
+    { href: '/contact', label: 'Contact', icon: Mail },
   ];
 
-  const isActive = (path) => location.pathname.startsWith(path);
+  const isActive = (path) => location.pathname === path;
 
   return (
     <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-stone-200/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group" data-testid="header-logo">
-            <div className="w-10 h-10 bg-emerald-900 rounded-lg flex items-center justify-center group-hover:bg-emerald-800 transition-colors">
-              <span className="text-white font-bold text-xl">e</span>
-            </div>
+          <Link to="/" className="flex items-center gap-3 group" data-testid="header-logo">
+            <img src="/assets/images/logo.png" alt="BHU Tourism Club" className="w-10 h-10 object-contain group-hover:scale-105 transition-transform" />
             <div className="hidden sm:block">
-              <span className="font-bold text-lg text-stone-900">entrepreneurs</span>
-              <span className="text-emerald-900 font-bold">.bd</span>
+              <span className="font-bold text-lg text-stone-900 uppercase tracking-tight">BHU Tourism</span>
+              <span className="text-primary font-bold ml-1 uppercase">Club</span>
             </div>
           </Link>
 
@@ -84,8 +93,8 @@ const Header = () => {
                       <Button
                         variant="ghost"
                         className={`px-4 py-2 text-sm font-medium transition-colors ${link.children.some(child => isActive(child.href))
-                            ? 'bg-emerald-50 text-emerald-900'
-                            : 'text-stone-600 hover:text-emerald-900 hover:bg-emerald-50'
+                            ? 'bg-stone-50 text-secondary'
+                            : 'text-stone-600 hover:text-secondary hover:bg-stone-50'
                           }`}
                       >
                         <span className="flex items-center gap-1">
@@ -113,8 +122,8 @@ const Header = () => {
                   to={link.href}
                   data-testid={`nav-${link.label.toLowerCase().replace(' ', '-')}`}
                   className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${isActive(link.href)
-                      ? 'bg-emerald-50 text-emerald-900'
-                      : 'text-stone-600 hover:text-emerald-900 hover:bg-emerald-50'
+                      ? 'bg-stone-50 text-secondary'
+                      : 'text-stone-600 hover:text-secondary hover:bg-stone-50'
                     }`}
                 >
                   {link.label}
@@ -125,10 +134,10 @@ const Header = () => {
 
           {/* Right side */}
           <div className="flex items-center gap-3">
-            <Link to="/submit" className="hidden lg:block">
-              <Button variant="outline" className="border-emerald-900/20 text-emerald-900 hover:bg-emerald-50 gap-2">
+            <Link to="/join" className="hidden lg:block">
+              <Button variant="outline" className="border-primary/20 text-primary hover:bg-primary/5 gap-2">
                 <Plus className="w-4 h-4" />
-                Get Listed
+                Join Club
               </Button>
             </Link>
 
@@ -136,7 +145,7 @@ const Header = () => {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="flex items-center gap-2" data-testid="user-menu-trigger">
-                    <div className="w-8 h-8 bg-emerald-900 rounded-full flex items-center justify-center">
+                    <div className="w-8 h-8 bg-secondary rounded-full flex items-center justify-center">
                       <span className="text-white text-sm font-medium">
                         {user?.name?.charAt(0).toUpperCase()}
                       </span>
@@ -185,7 +194,7 @@ const Header = () => {
                   </Button>
                 </Link>
                 <Link to="/register">
-                  <Button className="bg-emerald-900 text-white hover:bg-emerald-800">
+                  <Button className="bg-secondary text-white hover:bg-secondary">
                     Get Started
                   </Button>
                 </Link>
@@ -234,8 +243,8 @@ const Header = () => {
                               setExpandedMenu(null);
                             }}
                             className={`flex items-center gap-3 px-4 py-2 rounded-md text-sm font-medium transition-colors ${isActive(child.href)
-                                ? 'text-emerald-900 bg-emerald-50'
-                                : 'text-stone-600 hover:text-emerald-900'
+                                ? 'text-secondary bg-stone-50'
+                                : 'text-stone-600 hover:text-secondary'
                               }`}
                           >
                             {child.label}
@@ -252,7 +261,7 @@ const Header = () => {
                   to={link.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center gap-3 px-4 py-3 rounded-md text-sm font-medium transition-colors ${isActive(link.href)
-                      ? 'bg-emerald-50 text-emerald-900'
+                      ? 'bg-stone-50 text-secondary'
                       : 'text-stone-600 hover:bg-stone-50'
                     }`}
                 >
@@ -263,12 +272,12 @@ const Header = () => {
             })}
             <div className="pt-4 border-t border-stone-100">
               <Link
-                to="/submit"
+                to="/join"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-3 px-4 py-3 rounded-md text-sm font-semibold bg-emerald-900 text-white"
+                className="flex items-center gap-3 px-4 py-3 rounded-md text-sm font-semibold bg-primary text-white"
               >
                 <Plus className="w-5 h-5" />
-                Get Listed
+                Join Club
               </Link>
             </div>
           </nav>

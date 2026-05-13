@@ -1,7 +1,7 @@
-// Mock data for entrepreneurs.bd static website
+// Mock data for bhutourism.club static website
 
 export const siteConfig = {
-  name: "entrepreneurs.bd",
+  name: "bhutourism.club",
   tagline: "Your Trusted Entrepreneurs Hub",
   description: "A trusted entrepreneurs hub offering educational resources, practical insights, business guides, and thought leadership for entrepreneurs in Bangladesh and globally.",
   founder: {
@@ -13,7 +13,7 @@ export const siteConfig = {
     facebook: "https://www.facebook.com/heyshaddam"
   },
   contact: {
-    email: "contact@entrepreneurs.bd",
+    email: "contact@bhutourism.club",
     location: "Dhaka, Bangladesh"
   }
 };
@@ -538,7 +538,7 @@ export const guides = [
 ];
 
 export const editorialPrinciples = {
-  mission: "entrepreneurs.bd is committed to providing accurate, practical, and trustworthy information about entrepreneurship. Our content aims to educate and inform rather than promote or persuade.",
+  mission: "bhutourism.club is committed to providing accurate, practical, and trustworthy information about entrepreneurship. Our content aims to educate and inform rather than promote or persuade.",
   principles: [
     {
       title: "Accuracy and Honesty",

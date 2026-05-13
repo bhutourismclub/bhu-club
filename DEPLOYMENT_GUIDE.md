@@ -32,7 +32,7 @@ Example: "1234567890123456789012345678901"
 #### Frontend API Base
 ```
 REACT_APP_AI_API_BASE
-Value: https://entrepreneurs.bd/api/ai
+Value: https://bhutourismclub.in/api/ai
 ```
 
 #### Frontend Environment
@@ -143,7 +143,7 @@ All user-provided API keys are:
 ## 🧪 Testing After Deployment
 
 ### 1. Test Provider Setup
-1. Go to https://entrepreneurs.bd/admin/ai-settings
+1. Go to https://bhutourismclub.in/admin/ai-settings
 2. Click "Providers" tab
 3. Enter OpenAI API key (or Gemini/Claude)
 4. Click "Save Provider"

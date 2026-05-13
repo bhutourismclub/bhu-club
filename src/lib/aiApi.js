@@ -6,11 +6,11 @@ import { auth } from './firebase';
  * Makes HTTP requests to backend Express server with Firebase auth
  * 
  * Environment Variables:
- * - REACT_APP_AI_API_BASE: Backend API base URL (default: https://entrepreneurs.bd/api/ai)
+ * - REACT_APP_AI_API_BASE: Backend API base URL (default: https://bhutourism.club/api/ai)
  */
 
 // Base API URL - configurable via environment variable
-// Production: https://entrepreneurs.bd/api/ai (serverless functions on Vercel)
+// Production: https://bhutourism.club/api/ai (serverless functions on Vercel)
 // Can override with REACT_APP_AI_API_BASE environment variable
 const API_BASE = process.env.REACT_APP_AI_API_BASE || '/api/ai';
 

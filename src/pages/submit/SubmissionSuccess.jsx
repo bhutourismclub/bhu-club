@@ -29,17 +29,17 @@ const SubmissionSuccess = () => {
       
       <div className="max-w-2xl mx-auto text-center">
         <div className="mb-8 flex justify-center">
-          <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center animate-bounce-subtle">
-            <CheckCircle2 className="w-12 h-12 text-emerald-900" />
+          <div className="w-20 h-20 bg-primary rounded-full flex items-center justify-center animate-bounce-subtle">
+            <CheckCircle2 className="w-12 h-12 text-secondary" />
           </div>
         </div>
 
-        <Badge className="bg-emerald-100 text-emerald-900 mb-6 px-4 py-1.5">
+        <Badge className="bg-primary text-secondary mb-6 px-4 py-1.5">
           Submission Received
         </Badge>
         
         <h1 className="text-4xl font-bold text-stone-900 mb-6">
-          Thank you, <span className="text-emerald-900">{name}</span>!
+          Thank you, <span className="text-secondary">{name}</span>!
         </h1>
 
         <Card className="border-stone-200 shadow-xl overflow-hidden mb-12">
@@ -74,21 +74,21 @@ const SubmissionSuccess = () => {
               )}
             </p>
 
-            <div className="bg-emerald-50 rounded-xl p-6 border border-emerald-100 text-left">
-              <h3 className="font-semibold text-emerald-900 mb-2 flex items-center gap-2">
+            <div className="bg-stone-50 rounded-xl p-6 border border-primary text-left">
+              <h3 className="font-semibold text-secondary mb-2 flex items-center gap-2">
                 What happens next?
               </h3>
-              <ul className="space-y-3 text-sm text-emerald-800">
+              <ul className="space-y-3 text-sm text-secondary">
                 <li className="flex gap-3">
-                  <span className="bg-emerald-200 text-emerald-900 w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0">1</span>
+                  <span className="bg-secondary text-secondary w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0">1</span>
                     Our editorial team will review your submission for accuracy and formatting.
                 </li>
                 <li className="flex gap-3">
-                  <span className="bg-emerald-200 text-emerald-900 w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0">2</span>
+                  <span className="bg-secondary text-secondary w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0">2</span>
                     If we need any clarifications, we&apos;ll reach out via the email you provided.
                 </li>
                 <li className="flex gap-3">
-                  <span className="bg-emerald-200 text-emerald-900 w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0">3</span>
+                  <span className="bg-secondary text-secondary w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0">3</span>
                     Once approved, your profile will be live and shared across our network!
                 </li>
               </ul>
@@ -98,12 +98,12 @@ const SubmissionSuccess = () => {
 
         <div className="flex flex-wrap justify-center gap-4">
           <Link to="/">
-            <Button variant="ghost" className="text-stone-600 hover:text-emerald-900">
+            <Button variant="ghost" className="text-stone-600 hover:text-secondary">
               Back to Home
             </Button>
           </Link>
           <Link to="/blog">
-            <Button className="bg-emerald-900 text-white hover:bg-emerald-800 px-8">
+            <Button className="bg-secondary text-white hover:bg-secondary px-8">
               Read Latest Insights
               <ArrowRight className="ml-2 w-4 h-4" />
             </Button>

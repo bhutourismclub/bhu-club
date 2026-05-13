@@ -385,7 +385,7 @@ const ContentEditorPanel = () => {
     SafeLink.configure({
       openOnClick: false,
       HTMLAttributes: {
-        class: 'text-emerald-600 underline hover:text-emerald-700 transition-colors',
+        class: 'text-secondary underline hover:text-secondary transition-colors',
       },
     }),
     Image.extend({
@@ -427,7 +427,7 @@ const ContentEditorPanel = () => {
     }),
     TableHeader.configure({
       HTMLAttributes: {
-        class: 'bg-emerald-50/80 border border-stone-200 px-4 py-3 text-left text-sm font-bold text-emerald-900 border-b-2',
+        class: 'bg-stone-50/80 border border-stone-200 px-4 py-3 text-left text-sm font-bold text-secondary border-b-2',
       },
     }),
     TableCell.configure({
@@ -828,7 +828,7 @@ const ContentEditorPanel = () => {
             setQuickAddValue('');
             setShowQuickAdd(prev => ({ ...prev, [taxType]: !prev[taxType] }));
           }}
-          className="text-[10px] font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1 uppercase tracking-tight"
+          className="text-[10px] font-bold text-secondary hover:text-secondary flex items-center gap-1 uppercase tracking-tight"
         >
           {showQuickAdd[taxType] ? <><X className="w-3 h-3" /> Cancel</> : <><Plus className="w-3 h-3" /> New {label}</>}
         </button>
@@ -847,7 +847,7 @@ const ContentEditorPanel = () => {
           <Button 
             type="button" 
             onClick={() => handleQuickAdd(taxType)}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white"
+            className="bg-secondary hover:bg-secondary text-white"
           >
             <Check className="w-4 h-4" />
           </Button>
@@ -1113,7 +1113,7 @@ const ContentEditorPanel = () => {
             {itemId && (
               <Badge className={
                 status === 'published' 
-                  ? 'bg-emerald-100 text-emerald-700 border-emerald-200' 
+                  ? 'bg-primary text-secondary border-secondary' 
                   : 'bg-amber-100 text-amber-700 border-amber-200'
               }>
                 {status === 'published' ? 'Live' : 'Draft'}
@@ -1144,14 +1144,14 @@ const ContentEditorPanel = () => {
       <div className="p-6">
       
       {isDirty && (
-        <div className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-2xl p-4 mb-8 flex items-center justify-between shadow-xl shadow-emerald-100 border border-emerald-500/20 animate-in fade-in slide-in-from-top-6 duration-500">
+        <div className="bg-gradient-to-r from-secondary to-teal-600 text-white rounded-2xl p-4 mb-8 flex items-center justify-between shadow-xl shadow-primary border border-secondary/20 animate-in fade-in slide-in-from-top-6 duration-500">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-md">
               <Sparkles className="w-5 h-5 text-white animate-pulse" />
             </div>
             <div>
               <p className="font-bold text-sm leading-tight">Unsaved Draft Progress</p>
-              <p className="text-[11px] text-emerald-100 opacity-90">Changes detected. Save as draft to prevent data loss.</p>
+              <p className="text-[11px] text-primary opacity-90">Changes detected. Save as draft to prevent data loss.</p>
             </div>
           </div>
           <div className="flex gap-2">
@@ -1166,7 +1166,7 @@ const ContentEditorPanel = () => {
             <Button 
               size="sm" 
               onClick={() => handleSave()} 
-              className="text-xs h-9 bg-white text-emerald-700 hover:bg-emerald-50 border-0 font-bold px-5"
+              className="text-xs h-9 bg-white text-secondary hover:bg-stone-50 border-0 font-bold px-5"
             >
               Save Draft Now
             </Button>
@@ -1176,10 +1176,10 @@ const ContentEditorPanel = () => {
 
       {/* Branded Navigation Blocker Dialog */}
       <Dialog open={blocker.state === 'blocked'} onOpenChange={() => blocker.reset()}>
-        <DialogContent className="sm:max-w-[425px] border-emerald-100 rounded-3xl p-8">
+        <DialogContent className="sm:max-w-[425px] border-primary rounded-3xl p-8">
           <div className="flex flex-col items-center text-center space-y-4">
-            <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-2">
-              <ShieldCheck className="w-8 h-8 text-emerald-600" />
+            <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-2">
+              <ShieldCheck className="w-8 h-8 text-secondary" />
             </div>
             <DialogHeader>
               <DialogTitle className="text-2xl font-black text-stone-900 tracking-tight">Unsaved Progress!</DialogTitle>
@@ -1196,7 +1196,7 @@ const ContentEditorPanel = () => {
                 Leave anyway
               </Button>
               <Button 
-                className="flex-1 rounded-xl h-12 bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-200"
+                className="flex-1 rounded-xl h-12 bg-secondary hover:bg-secondary text-white shadow-lg shadow-secondary"
                 onClick={async () => {
                   await handleSave();
                   // Reset dirty state will automatically close the dialog via blocker state
@@ -1342,7 +1342,7 @@ const ContentEditorPanel = () => {
                        placeholder="Select Industry"
                      />
                      {submittedIndustry && (
-                       <p className="text-[10px] text-emerald-600 font-bold px-1 uppercase leading-tight mt-1">
+                       <p className="text-[10px] text-secondary font-bold px-1 uppercase leading-tight mt-1">
                          User Submitted: {submittedIndustry}
                        </p>
                      )}
@@ -1355,7 +1355,7 @@ const ContentEditorPanel = () => {
                        placeholder="Select City"
                      />
                      {submittedCity && (
-                       <p className="text-[10px] text-emerald-600 font-bold px-1 uppercase leading-tight mt-1">
+                       <p className="text-[10px] text-secondary font-bold px-1 uppercase leading-tight mt-1">
                          User Submitted: {submittedCity}
                        </p>
                      )}
@@ -1367,7 +1367,7 @@ const ContentEditorPanel = () => {
                 <>
                   <div className="space-y-6 pb-6 mb-6 border-b border-stone-100">
                     <h4 className="text-sm font-bold text-stone-900 uppercase tracking-wider flex items-center gap-2">
-                      <Users className="w-4 h-4 text-emerald-600" /> Leadership Team
+                      <Users className="w-4 h-4 text-secondary" /> Leadership Team
                     </h4>
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1602,7 +1602,7 @@ const ContentEditorPanel = () => {
                         placeholder="Select City"
                       />
                       {submittedCity && (
-                        <p className="text-[10px] text-emerald-600 font-bold px-1 uppercase leading-tight mt-1">
+                        <p className="text-[10px] text-secondary font-bold px-1 uppercase leading-tight mt-1">
                           User Submitted: {submittedCity}
                         </p>
                       )}
@@ -1624,7 +1624,7 @@ const ContentEditorPanel = () => {
                       placeholder="Select Industry"
                     />
                     {submittedIndustry && (
-                      <p className="text-[10px] text-emerald-600 font-bold px-1 uppercase leading-tight mt-1">
+                      <p className="text-[10px] text-secondary font-bold px-1 uppercase leading-tight mt-1">
                         User Submitted: {submittedIndustry}
                       </p>
                     )}
@@ -1647,7 +1647,7 @@ const ContentEditorPanel = () => {
                         });
                         setLinkDialogOpen(true);
                       }}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-stone-400 hover:text-emerald-600 transition-colors"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-stone-400 hover:text-secondary transition-colors"
                       title="Link Settings"
                     >
                       <Settings className="w-4 h-4" />
@@ -1685,7 +1685,7 @@ const ContentEditorPanel = () => {
                             });
                             setLinkDialogOpen(true);
                           }}
-                          className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-stone-400 hover:text-emerald-600 transition-colors"
+                          className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-stone-400 hover:text-secondary transition-colors"
                           title="Link Settings"
                         >
                           <Settings className="w-4 h-4" />
@@ -1754,7 +1754,7 @@ const ContentEditorPanel = () => {
                 placeholder="Select a category"
               />
               {submittedCategory && (
-                <p className="text-[10px] text-emerald-600 font-bold px-1 uppercase leading-tight mt-1">
+                <p className="text-[10px] text-secondary font-bold px-1 uppercase leading-tight mt-1">
                   User Submitted: {submittedCategory}
                 </p>
               )}
@@ -1778,7 +1778,7 @@ const ContentEditorPanel = () => {
                   onClick={() => setStatus('published')}
                   className={`py-3 px-4 rounded-xl border-2 font-bold transition-all ${
                     status === 'published' 
-                      ? 'border-emerald-600 bg-emerald-600 text-white shadow-lg shadow-emerald-200 scale-[1.02]' 
+                      ? 'border-secondary bg-secondary text-white shadow-lg shadow-secondary scale-[1.02]' 
                       : 'border-stone-100 bg-white text-stone-400 hover:border-stone-200'
                   }`}
                 >
@@ -1884,11 +1884,11 @@ const ContentEditorPanel = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1">
                       <p className="text-[10px] font-bold text-stone-500 uppercase">Private Email</p>
-                      <p className="text-sm font-semibold text-stone-900 selection:bg-emerald-100">{contactEmail || 'Not Provided'}</p>
+                      <p className="text-sm font-semibold text-stone-900 selection:bg-primary">{contactEmail || 'Not Provided'}</p>
                     </div>
                     <div className="space-y-1">
                       <p className="text-[10px] font-bold text-stone-500 uppercase">Private Phone</p>
-                      <p className="text-sm font-semibold text-stone-900 selection:bg-emerald-100">{contactPhone || 'Not Provided'}</p>
+                      <p className="text-sm font-semibold text-stone-900 selection:bg-primary">{contactPhone || 'Not Provided'}</p>
                     </div>
                   </div>
                 </div>
@@ -2254,16 +2254,16 @@ const ContentEditorPanel = () => {
         {/* Right: SEO & Preview */}
         <div className="editor-right">
           {/* Scheduling Section */}
-          <Card className="mb-6 border-emerald-200 shadow-sm">
-            <CardHeader className="bg-emerald-50/50 border-b border-emerald-100 py-3">
-              <CardTitle className="text-xs font-bold uppercase tracking-wider text-emerald-800 flex items-center justify-between">
+          <Card className="mb-6 border-secondary shadow-sm">
+            <CardHeader className="bg-stone-50/50 border-b border-primary py-3">
+              <CardTitle className="text-xs font-bold uppercase tracking-wider text-secondary flex items-center justify-between">
                 <span className="flex items-center gap-2">
                   <Calendar className="w-4 h-4" /> Publishing Schedule
                 </span>
                 <button
                   type="button"
                   onClick={() => setIsScheduled(!isScheduled)}
-                  className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${isScheduled ? 'bg-emerald-600' : 'bg-stone-300'}`}
+                  className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${isScheduled ? 'bg-secondary' : 'bg-stone-300'}`}
                 >
                   <span className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${isScheduled ? 'translate-x-5' : 'translate-x-1'}`} />
                 </button>
@@ -2276,16 +2276,16 @@ const ContentEditorPanel = () => {
                     type="datetime-local"
                     value={scheduledAt}
                     onChange={(e) => setScheduledAt(e.target.value)}
-                    className="border-emerald-200 focus:ring-emerald-500"
+                    className="border-secondary focus:ring-secondary"
                   />
-                  <div className="flex items-center gap-2 text-[10px] text-emerald-700 bg-emerald-50 p-2 rounded border border-emerald-100">
+                  <div className="flex items-center gap-2 text-[10px] text-secondary bg-stone-50 p-2 rounded border border-primary">
                     <Check className="w-3 h-3" />
                     <span>This post will be marked as <strong>Scheduled</strong> when saved.</span>
                   </div>
                 </div>
               ) : (
                 <div className="text-center py-2">
-                  <p className="text-xs text-stone-500 italic">No future schedule set.</p>
+                  <p className="text-xs text-stone-500">No future schedule set.</p>
                   <p className="text-[10px] text-stone-400 mt-1">Post will be published immediately on Save/Publish.</p>
                 </div>
               )}
@@ -2593,7 +2593,7 @@ const ContentEditorPanel = () => {
           <DialogFooter>
             <Button variant="outline" onClick={() => setHtmlDialogOpen(false)}>Cancel</Button>
             <Button 
-              className="bg-emerald-900 hover:bg-emerald-800"
+              className="bg-secondary hover:bg-secondary"
               disabled={!customHtmlInput.trim()}
               onClick={() => {
                 if (editor && customHtmlInput.trim()) {

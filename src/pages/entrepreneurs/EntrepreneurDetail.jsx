@@ -89,7 +89,7 @@ const EntrepreneurDetail = () => {
     return (
       <div className="bg-stone-50 min-h-screen py-8">
         <SEO 
-          title="Loading Profile... | Entrepreneurs BD" 
+          title="Loading Profile... | BHU Tourism Club" 
           description="Please wait while we load this entrepreneur profile."
         />
         <div className="max-w-4xl mx-auto px-4">
@@ -152,7 +152,7 @@ const EntrepreneurDetail = () => {
       />
       {/* Back Button */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <Link to="/entrepreneurs" className="inline-flex items-center gap-2 text-stone-600 hover:text-emerald-900 transition-colors">
+        <Link to="/entrepreneurs" className="inline-flex items-center gap-2 text-stone-600 hover:text-secondary transition-colors">
           <ArrowLeft className="w-4 h-4" />
           Back to Entrepreneurs
         </Link>
@@ -162,7 +162,7 @@ const EntrepreneurDetail = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <Card className="border-stone-200 overflow-hidden rounded-2xl">
           {/* Cover */}
-          <div className="h-32 bg-gradient-to-r from-emerald-900 to-emerald-700" />
+          <div className="h-32 bg-gradient-to-r from-secondary to-secondary" />
 
           <CardContent className="p-8 -mt-16">
             <div className="flex flex-col md:flex-row gap-6">
@@ -172,7 +172,7 @@ const EntrepreneurDetail = () => {
                   {(profile.featured_image || profile.photo) ? (
                     <img src={profile.featured_image || profile.photo} alt={profile.name} className="w-full h-full object-cover" />
                   ) : (
-                    <span className="text-4xl font-bold text-emerald-900">
+                    <span className="text-4xl font-bold text-secondary">
                       {profile.name?.charAt(0)}
                     </span>
                   )}
@@ -195,7 +195,7 @@ const EntrepreneurDetail = () => {
                         {profile.linked_business_slug ? (
                           <Link 
                             to={`/directory/${profile.linked_business_slug}`}
-                            className="font-bold text-emerald-900 hover:underline decoration-emerald-200 decoration-2 underline-offset-4"
+                            className="font-bold text-secondary hover:underline decoration-secondary decoration-2 underline-offset-4"
                           >
                             {profile.company_name || profile.business_name}
                           </Link>
@@ -229,7 +229,7 @@ const EntrepreneurDetail = () => {
                           href={ensureAbsoluteUrl(profile.website || profile.company_page_url)} 
                           target={profile.website_link_settings?.target || "_blank"} 
                           rel={profile.website_link_settings?.rel || "noopener noreferrer"} 
-                          className="text-stone-400 hover:text-emerald-700 transition-all hover:scale-110 flex items-center gap-2 font-medium text-sm"
+                          className="text-stone-400 hover:text-secondary transition-all hover:scale-110 flex items-center gap-2 font-medium text-sm"
                         >
                           <Globe className="w-5 h-5 opacity-70" />
                           <span className="hidden sm:inline">Website</span>
@@ -295,7 +295,7 @@ const EntrepreneurDetail = () => {
                   {(profile.details || profile.short_bio).length > 160 && (
                     <button 
                       onClick={() => setIsExpanded(!isExpanded)}
-                      className="text-emerald-900 font-semibold mt-2 hover:underline focus:outline-none"
+                      className="text-secondary font-semibold mt-2 hover:underline focus:outline-none"
                     >
                       {isExpanded ? 'Show less' : 'Read more'}
                     </button>
@@ -378,7 +378,7 @@ const EntrepreneurDetail = () => {
             {profile.faqs?.length > 0 && (
               <div className="mt-12 pt-8 border-t border-stone-200">
                 <h2 className="text-xl font-bold text-stone-900 mb-6 flex items-center gap-2">
-                  <CheckCircle className="w-6 h-6 text-emerald-700" />
+                  <CheckCircle className="w-6 h-6 text-secondary" />
                   Common Questions
                 </h2>
                 <div className="space-y-4">
@@ -390,9 +390,9 @@ const EntrepreneurDetail = () => {
                       >
                         <span className="font-bold text-stone-900 pr-4">{faq.question || faq.q}</span>
                         {openFaqIndex === index ? (
-                          <Minus className="w-5 h-5 text-emerald-700 flex-shrink-0" />
+                          <Minus className="w-5 h-5 text-secondary flex-shrink-0" />
                         ) : (
-                          <Plus className="w-5 h-5 text-emerald-700 flex-shrink-0" />
+                          <Plus className="w-5 h-5 text-secondary flex-shrink-0" />
                         )}
                       </button>
                       {openFaqIndex === index && (
@@ -433,10 +433,10 @@ const EntrepreneurDetail = () => {
                     <div className="mb-1">
                       <h4 className="font-bold text-stone-900 leading-none">Profile written by: {authorData.name}</h4>
                     </div>
-                    <p className="text-xs text-stone-500 mb-3 italic">
-                      {authorData.bio || "Verified Contributor at Entrepreneurs BD"}
+                    <p className="text-xs text-stone-500 mb-3">
+                      {authorData.bio || "Verified Contributor at BHU Tourism Club"}
                     </p>
-                    <Link to={`/author/${authorData.slug}`} className="text-[10px] font-black uppercase tracking-widest text-emerald-900 hover:underline">
+                    <Link to={`/author/${authorData.slug}`} className="text-[10px] font-black uppercase tracking-widest text-secondary hover:underline">
                       View all posts by this author →
                     </Link>
                   </div>

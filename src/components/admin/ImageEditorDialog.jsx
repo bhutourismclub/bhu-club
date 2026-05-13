@@ -12,8 +12,8 @@ const ImageEditorDialog = ({ open, onOpenChange, onInsert }) => {
           {/* Header */}
           <div className="px-6 py-4 border-b border-stone-100 flex justify-between items-center bg-stone-50/50">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center">
-                <ImageIcon size={18} className="text-emerald-700" />
+              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                <ImageIcon size={18} className="text-secondary" />
               </div>
               <Dialog.Title className="text-lg font-bold text-stone-800">
                 Media Manager
@@ -47,7 +47,7 @@ const ImageEditorDialog = ({ open, onOpenChange, onInsert }) => {
           </div>
 
           {/* Footer Info */}
-          <div className="px-6 py-3 bg-stone-50 border-t border-stone-100 italic text-[10px] text-stone-400 text-center">
+          <div className="px-6 py-3 bg-stone-50 border-t border-stone-100 text-[10px] text-stone-400 text-center">
             Images are securely stored on Cloudflare R2 and optimized for performance.
           </div>
         </Dialog.Content>

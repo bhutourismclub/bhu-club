@@ -51,7 +51,7 @@ const KnowledgeArticlePage = () => {
   if (loading) {
     return (
       <div className="py-24 text-center">
-        <Loader2 className="w-8 h-8 animate-spin text-emerald-600 mx-auto" />
+        <Loader2 className="w-8 h-8 animate-spin text-secondary mx-auto" />
         <p className="text-stone-500 mt-4">Loading article...</p>
       </div>
     );
@@ -95,15 +95,15 @@ const KnowledgeArticlePage = () => {
       <div className="bg-stone-50 border-b border-stone-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <nav className="flex items-center gap-2 text-sm">
-            <Link to="/" className="text-stone-500 hover:text-emerald-900 transition-colors">
+            <Link to="/" className="text-stone-500 hover:text-secondary transition-colors">
               Home
             </Link>
             <ChevronRight className="w-4 h-4 text-stone-400" />
-            <Link to="/knowledge" className="text-stone-500 hover:text-emerald-900 transition-colors">
+            <Link to="/knowledge" className="text-stone-500 hover:text-secondary transition-colors">
               Knowledge Hub
             </Link>
             <ChevronRight className="w-4 h-4 text-stone-400" />
-            <span className="text-emerald-900 font-medium truncate max-w-[200px] sm:max-w-none">{article.title}</span>
+            <span className="text-secondary font-medium truncate max-w-[200px] sm:max-w-none">{article.title}</span>
           </nav>
         </div>
       </div>
@@ -113,13 +113,13 @@ const KnowledgeArticlePage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-stone-200 mb-6 shadow-sm">
-              <BookOpen className="w-4 h-4 text-emerald-900" />
-              <span className="text-sm font-medium text-emerald-900">Knowledge Article</span>
+              <BookOpen className="w-4 h-4 text-secondary" />
+              <span className="text-sm font-medium text-secondary">Knowledge Article</span>
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-stone-900 mb-6">
               {article.title}
             </h1>
-            <p className="text-xl text-emerald-800 font-medium mb-4">
+            <p className="text-xl text-secondary font-medium mb-4">
               {article.subtitle}
             </p>
             <p className="text-lg text-stone-600 leading-relaxed">
@@ -143,7 +143,7 @@ const KnowledgeArticlePage = () => {
                 <nav className="space-y-2">
                   <a
                     href="#introduction"
-                    className="block text-sm text-stone-600 hover:text-emerald-900 py-1 border-l-2 border-transparent hover:border-emerald-500 pl-3 transition-colors"
+                    className="block text-sm text-stone-600 hover:text-secondary py-1 border-l-2 border-transparent hover:border-secondary pl-3 transition-colors"
                   >
                     Introduction
                   </a>
@@ -151,14 +151,14 @@ const KnowledgeArticlePage = () => {
                     <a
                       key={index}
                       href={`#section-${index}`}
-                      className="block text-sm text-stone-600 hover:text-emerald-900 py-1 border-l-2 border-transparent hover:border-emerald-500 pl-3 transition-colors"
+                      className="block text-sm text-stone-600 hover:text-secondary py-1 border-l-2 border-transparent hover:border-secondary pl-3 transition-colors"
                     >
                       {section.heading}
                     </a>
                   ))}
                   <a
                     href="#faqs"
-                    className="block text-sm text-stone-600 hover:text-emerald-900 py-1 border-l-2 border-transparent hover:border-emerald-500 pl-3 transition-colors"
+                    className="block text-sm text-stone-600 hover:text-secondary py-1 border-l-2 border-transparent hover:border-secondary pl-3 transition-colors"
                   >
                     FAQs
                   </a>
@@ -304,7 +304,7 @@ const KnowledgeArticlePage = () => {
                       <Accordion type="single" collapsible className="w-full">
                         {articleFaqs.map((faq, index) => (
                           <AccordionItem key={index} value={`faq-${index}`} className="border-b border-stone-200">
-                            <AccordionTrigger className="text-left text-stone-900 hover:text-emerald-900 hover:no-underline py-4 font-medium">
+                            <AccordionTrigger className="text-left text-stone-900 hover:text-secondary hover:no-underline py-4 font-medium">
                               {faq.q}
                             </AccordionTrigger>
                             <AccordionContent className="text-stone-600 pb-4 leading-relaxed">
@@ -337,13 +337,13 @@ const KnowledgeArticlePage = () => {
             {prevArticle ? (
               <Link
                 to={`/knowledge/${prevArticle.id}`}
-                className="flex-1 p-6 rounded-xl border border-stone-200 bg-white hover:border-emerald-500 transition-all hover:shadow-md group"
+                className="flex-1 p-6 rounded-xl border border-stone-200 bg-white hover:border-secondary transition-all hover:shadow-md group"
               >
                 <div className="flex items-center gap-2 text-sm text-stone-500 mb-2">
                   <ArrowLeft className="w-4 h-4" />
                   Previous Article
                 </div>
-                <p className="font-semibold text-stone-900 group-hover:text-emerald-900 transition-colors line-clamp-2">
+                <p className="font-semibold text-stone-900 group-hover:text-secondary transition-colors line-clamp-2">
                   {prevArticle.title}
                 </p>
               </Link>
@@ -354,13 +354,13 @@ const KnowledgeArticlePage = () => {
             {nextArticle ? (
               <Link
                 to={`/knowledge/${nextArticle.id}`}
-                className="flex-1 p-6 rounded-xl border border-stone-200 bg-white hover:border-emerald-500 transition-all hover:shadow-md group text-right"
+                className="flex-1 p-6 rounded-xl border border-stone-200 bg-white hover:border-secondary transition-all hover:shadow-md group text-right"
               >
                 <div className="flex items-center justify-end gap-2 text-sm text-stone-500 mb-2">
                   Next Article
                   <ArrowRight className="w-4 h-4" />
                 </div>
-                <p className="font-semibold text-stone-900 group-hover:text-emerald-900 transition-colors line-clamp-2">
+                <p className="font-semibold text-stone-900 group-hover:text-secondary transition-colors line-clamp-2">
                   {nextArticle.title}
                 </p>
               </Link>
@@ -383,14 +383,14 @@ const KnowledgeArticlePage = () => {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link to="/knowledge">
-                <Button className="bg-emerald-900 hover:bg-emerald-800 text-white min-w-[160px]">
+                <Button className="bg-secondary hover:bg-secondary text-white min-w-[160px]">
                   Browse All Topics
                 </Button>
               </Link>
               <Link to="/resources/guides">
                 <Button
                   variant="outline"
-                  className="border-emerald-900 text-emerald-900 hover:bg-emerald-50 min-w-[160px]"
+                  className="border-secondary text-secondary hover:bg-stone-50 min-w-[160px]"
                 >
                   View Practical Guides
                 </Button>

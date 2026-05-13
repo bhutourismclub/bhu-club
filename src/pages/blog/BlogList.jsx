@@ -73,14 +73,14 @@ const BlogList = () => {
     <div className="bg-stone-50 min-h-screen" data-testid="blog-list-page">
       <SEO pageKey="blog" />
       {/* Header */}
-      <div className="bg-emerald-900 py-16">
+      <div className="bg-secondary py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Badge className="bg-emerald-800 text-emerald-100 mb-4">Blog</Badge>
+          <Badge className="bg-primary text-secondary mb-4">Blog</Badge>
           <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">
             Insights & Stories
           </h1>
-          <p className="text-lg text-emerald-100 max-w-2xl">
-            Discover inspiring stories, expert insights, and practical guides from Bangladesh's entrepreneur community.
+          <p className="text-lg text-stone-100 max-w-2xl">
+            Discover inspiring stories, expert insights, and practical guides from BHU Tourism Club.
           </p>
         </div>
       </div>
@@ -135,7 +135,7 @@ const BlogList = () => {
             {/* Featured Post */}
             {featuredPost && !search && !categoryId && (
               <Link to={`/blog/${featuredPost.slug}`} className="block mb-12">
-                <Card className="overflow-hidden border-stone-200 hover:border-emerald-900/20 hover:shadow-xl transition-all duration-300">
+                <Card className="overflow-hidden border-stone-200 hover:border-secondary/20 hover:shadow-xl transition-all duration-300">
                   <div className="grid lg:grid-cols-2">
                     <div className="aspect-video lg:aspect-auto bg-stone-100 overflow-hidden">
                       {featuredPost.featured_image ? (
@@ -152,7 +152,7 @@ const BlogList = () => {
                       )}
                     </div>
                     <CardContent className="p-8 lg:p-12 flex flex-col justify-center">
-                      <Badge className="bg-red-100 text-red-700 w-fit mb-4">Featured</Badge>
+                      <Badge className="bg-primary text-secondary w-fit mb-4">Featured</Badge>
                       <h2 className="text-2xl lg:text-3xl font-bold text-stone-900 mb-4">
                         {featuredPost.title}
                       </h2>
@@ -181,7 +181,7 @@ const BlogList = () => {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {regularPosts.map((post) => (
                 <Link key={post.id} to={`/blog/${post.slug}`}>
-                  <Card className="h-full overflow-hidden border-stone-200 hover:border-emerald-900/20 hover:shadow-lg transition-all duration-200">
+                  <Card className="h-full overflow-hidden border-stone-200 hover:border-secondary/20 hover:shadow-lg transition-all duration-200">
                     <div className="aspect-[3/2] bg-stone-100 overflow-hidden">
                       {post.featured_image ? (
                         <img
@@ -202,7 +202,7 @@ const BlogList = () => {
                           {post.category_name}
                         </Badge>
                       )}
-                      <h3 className="font-semibold text-stone-900 mb-2 line-clamp-2 group-hover:text-emerald-900">
+                      <h3 className="font-semibold text-stone-900 mb-2 line-clamp-2 group-hover:text-secondary">
                         {post.title}
                       </h3>
                       {post.excerpt && (

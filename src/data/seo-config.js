@@ -91,7 +91,7 @@ export const SEO_CONFIG = {
     },
     terms: {
         title: "Terms of Service | Entrepreneur BD",
-        description: "Read the terms and conditions governing your use of the entrepreneurs.bd platform.",
+        description: "Read the terms and conditions governing your use of the bhutourism.club platform.",
         keywords: ["terms of service", "terms and conditions", "user agreement", "legal"],
     }
 };

@@ -147,7 +147,7 @@ const AdminEntrepreneurs = () => {
           <h1 className="text-2xl font-bold text-stone-900">Entrepreneur Profiles</h1>
           <p className="text-stone-500">Manage and approve entrepreneur profiles</p>
         </div>
-        <Button asChild className="bg-emerald-900 group">
+        <Button asChild className="bg-secondary group">
           <Link to="/admin/content-editor?type=entrepreneurs">
             <Plus className="w-4 h-4 mr-2 group-hover:rotate-90 transition-transform" />
             Add New Profile
@@ -216,11 +216,11 @@ const AdminEntrepreneurs = () => {
                   <TableRow key={profile.id}>
                     <TableCell>
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
+                        <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
                           {profile.photo ? (
                             <img src={profile.photo} alt="" className="w-full h-full rounded-full object-cover" />
                           ) : (
-                            <span className="text-emerald-900 font-medium">{profile.name?.charAt(0)}</span>
+                            <span className="text-secondary font-medium">{profile.name?.charAt(0)}</span>
                           )}
                         </div>
                         <div>

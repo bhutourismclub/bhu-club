@@ -114,7 +114,7 @@ const AdminTaxonomies = () => {
                 onClick={() => setActiveType(type.id)}
                 className={`w-full flex items-center justify-between p-3 rounded-lg transition-all ${
                   activeType === type.id 
-                    ? 'bg-emerald-900 text-white shadow-md' 
+                    ? 'bg-secondary text-white shadow-md' 
                     : 'bg-white text-stone-600 hover:bg-stone-50 border border-stone-200'
                 }`}
               >
@@ -131,7 +131,7 @@ const AdminTaxonomies = () => {
         {/* Main Content */}
         <div className="lg:col-span-3 space-y-6">
           {/* Add New */}
-          <Card className="border-emerald-100 bg-emerald-50/30">
+          <Card className="border-primary bg-stone-50/30">
             <CardContent className="p-4">
               <form onSubmit={handleAdd} className="flex gap-3">
                 <div className="relative flex-1">
@@ -146,7 +146,7 @@ const AdminTaxonomies = () => {
                 <Button 
                   type="submit" 
                   disabled={adding || !newName.trim()}
-                  className="bg-emerald-900 hover:bg-emerald-800"
+                  className="bg-secondary hover:bg-secondary"
                 >
                   {adding ? 'Adding...' : 'Add Item'}
                 </Button>
@@ -188,7 +188,7 @@ const AdminTaxonomies = () => {
                     <TableBody>
                       {filteredItems.length === 0 ? (
                         <TableRow>
-                          <TableCell colSpan={3} className="text-center py-8 text-stone-400 italic">
+                          <TableCell colSpan={3} className="text-center py-8 text-stone-400">
                             No items found. Add your first {activeType.slice(0, -1)} above.
                           </TableCell>
                         </TableRow>

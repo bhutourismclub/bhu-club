@@ -61,7 +61,7 @@ const NotFound = () => {
     <div className="max-w-4xl mx-auto px-4 py-16 text-center">
       <h1 className="text-6xl font-bold text-stone-900 mb-4">404</h1>
       <p className="text-xl text-stone-600 mb-8">Page not found</p>
-      <Link to="/" className="text-emerald-900 hover:text-emerald-700 font-medium tracking-tight">
+      <Link to="/" className="text-secondary hover:text-secondary font-medium tracking-tight">
         ← Back to Home
       </Link>
     </div>

@@ -423,7 +423,7 @@ export const AIGenerateForm = ({ onPostGenerated, onClose }) => {
           <select
             value={formData.profileIndex}
             onChange={(e) => setFormData({ ...formData, profileIndex: e.target.value })}
-            className="w-full px-3 py-2 border border-stone-300 rounded-lg bg-emerald-50"
+            className="w-full px-3 py-2 border border-stone-300 rounded-lg bg-stone-50"
           >
             {providerConfig?.profiles?.map((profile, idx) => (
               <option key={idx} value={idx}>
@@ -503,13 +503,13 @@ export const AIGenerateForm = ({ onPostGenerated, onClose }) => {
       <div className="bg-stone-50 p-4 rounded-lg border border-stone-200">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
-            <Calendar size={16} className="text-emerald-600" />
+            <Calendar size={16} className="text-secondary" />
             <span className="text-sm font-semibold text-stone-700">Post Scheduling</span>
           </div>
           <button
             type="button"
             onClick={() => setFormData({ ...formData, isScheduled: !formData.isScheduled })}
-            className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${formData.isScheduled ? 'bg-emerald-600' : 'bg-stone-300'}`}
+            className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${formData.isScheduled ? 'bg-secondary' : 'bg-stone-300'}`}
           >
             <span className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${formData.isScheduled ? 'translate-x-5' : 'translate-x-1'}`} />
           </button>
@@ -531,15 +531,15 @@ export const AIGenerateForm = ({ onPostGenerated, onClose }) => {
       </div>
 
       {/* Bulk Mode Toggle */}
-      <div className="flex items-center justify-between bg-emerald-50 p-3 rounded-lg border border-emerald-100">
+      <div className="flex items-center justify-between bg-stone-50 p-3 rounded-lg border border-primary">
         <div className="flex items-center gap-2">
-           <div className={`w-2 h-2 rounded-full ${formData.isBulk ? 'bg-emerald-500 animate-pulse' : 'bg-stone-300'}`}></div>
+           <div className={`w-2 h-2 rounded-full ${formData.isBulk ? 'bg-secondary animate-pulse' : 'bg-stone-300'}`}></div>
            <span className="text-sm font-semibold text-stone-700">Bulk Generation Mode</span>
         </div>
         <button
           type="button"
           onClick={() => setFormData({ ...formData, isBulk: !formData.isBulk })}
-          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${formData.isBulk ? 'bg-emerald-600' : 'bg-stone-300'}`}
+          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${formData.isBulk ? 'bg-secondary' : 'bg-stone-300'}`}
         >
           <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${formData.isBulk ? 'translate-x-6' : 'translate-x-1'}`} />
         </button>
@@ -594,13 +594,13 @@ export const AIGenerateForm = ({ onPostGenerated, onClose }) => {
             {formData.topics.map((topic, idx) => (
               <div
                 key={idx}
-                className="flex items-center gap-2 bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-sm"
+                className="flex items-center gap-2 bg-primary text-secondary px-3 py-1 rounded-full text-sm"
               >
                 {topic}
                 <button
                   type="button"
                   onClick={() => removeTopic(idx)}
-                  className="hover:text-emerald-900"
+                  className="hover:text-secondary"
                 >
                   <X className="w-3 h-3" />
                 </button>
@@ -751,21 +751,21 @@ export const AIGenerateForm = ({ onPostGenerated, onClose }) => {
       )}
 
       {/* Content Engine Settings */}
-      <div className="bg-emerald-50 p-5 rounded-xl border border-emerald-100 shadow-sm space-y-4">
+      <div className="bg-stone-50 p-5 rounded-xl border border-primary shadow-sm space-y-4">
         <div className="flex items-center gap-2 mb-1">
           <span className="text-lg">⚙️</span>
-          <h3 className="font-bold text-emerald-900">Content Engine Settings</h3>
+          <h3 className="font-bold text-secondary">Content Engine Settings</h3>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-semibold text-emerald-800 mb-2">
+            <label className="block text-sm font-semibold text-secondary mb-2">
               Target Destination
             </label>
             <select
               value={formData.targetDestination}
               onChange={(e) => setFormData({ ...formData, targetDestination: e.target.value })}
-              className="w-full px-3 py-2 border border-emerald-200 rounded-lg bg-white text-stone-900 focus:ring-2 focus:ring-emerald-500 outline-none"
+              className="w-full px-3 py-2 border border-secondary rounded-lg bg-white text-stone-900 focus:ring-2 focus:ring-secondary outline-none"
             >
               <option value="blog">Main Blog Feed</option>
               <option value="knowledge">Knowledge Hub Articles</option>
@@ -773,13 +773,13 @@ export const AIGenerateForm = ({ onPostGenerated, onClose }) => {
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-emerald-800 mb-2">
+            <label className="block text-sm font-semibold text-secondary mb-2">
               Content Status
             </label>
             <select
               value={formData.targetStatus}
               onChange={(e) => setFormData({ ...formData, targetStatus: e.target.value })}
-              className="w-full px-3 py-2 border border-emerald-200 rounded-lg bg-white text-stone-900 focus:ring-2 focus:ring-emerald-500 outline-none"
+              className="w-full px-3 py-2 border border-secondary rounded-lg bg-white text-stone-900 focus:ring-2 focus:ring-secondary outline-none"
             >
               <option value="draft">Save as Draft</option>
               <option value="published">Live Immediately</option>
@@ -787,8 +787,8 @@ export const AIGenerateForm = ({ onPostGenerated, onClose }) => {
           </div>
         </div>
 
-        <div className="pt-2 border-t border-emerald-100">
-          <label className="block text-sm font-semibold text-emerald-800 mb-2">
+        <div className="pt-2 border-t border-primary">
+          <label className="block text-sm font-semibold text-secondary mb-2">
             Minimum FAQ Generation
           </label>
           <div className="flex items-center gap-3">
@@ -798,9 +798,9 @@ export const AIGenerateForm = ({ onPostGenerated, onClose }) => {
               max="15"
               value={formData.minFaqCount}
               onChange={(e) => setFormData({ ...formData, minFaqCount: parseInt(e.target.value) || 1 })}
-              className="w-20 px-3 py-2 border border-emerald-200 rounded-lg text-emerald-900 focus:ring-2 focus:ring-emerald-500 outline-none"
+              className="w-20 px-3 py-2 border border-secondary rounded-lg text-secondary focus:ring-2 focus:ring-secondary outline-none"
             />
-            <span className="text-sm text-emerald-700 italic">
+            <span className="text-sm text-secondary italic">
               AI will generate exactly {formData.minFaqCount} questions and answers for this post.
             </span>
           </div>
@@ -821,7 +821,7 @@ export const AIGenerateForm = ({ onPostGenerated, onClose }) => {
           </label>
         </div>
         {!formData.isBulk && (
-          <p className="text-xs text-stone-500 italic">Individual settings can be adjusted in Advanced Settings below.</p>
+          <p className="text-xs text-stone-500">Individual settings can be adjusted in Advanced Settings below.</p>
         )}
       </div>
 
@@ -889,16 +889,16 @@ export const AIGenerateForm = ({ onPostGenerated, onClose }) => {
       {bulkProgress.active && (
         <div className="bg-stone-50 border border-stone-200 rounded-lg p-6 space-y-4 shadow-inner">
           <div className="flex justify-between items-center mb-1">
-            <span className="text-sm font-semibold text-emerald-800">
+            <span className="text-sm font-semibold text-secondary">
               Bulk Generation Progress
             </span>
-            <span className="text-sm font-mono bg-emerald-100 px-2 py-0.5 rounded text-emerald-800">
+            <span className="text-sm font-mono bg-primary px-2 py-0.5 rounded text-secondary">
               {bulkProgress.current} / {bulkProgress.total}
             </span>
           </div>
           <div className="w-full bg-stone-200 rounded-full h-3 overflow-hidden shadow-inner">
             <div 
-              className="bg-emerald-600 h-full transition-all duration-500 ease-out flex items-center justify-center text-[8px] text-white font-bold"
+              className="bg-secondary h-full transition-all duration-500 ease-out flex items-center justify-center text-[8px] text-white font-bold"
               style={{ width: `${(bulkProgress.current / bulkProgress.total) * 100}%` }}
             >
               {Math.round((bulkProgress.current / bulkProgress.total) * 100)}%
@@ -913,7 +913,7 @@ export const AIGenerateForm = ({ onPostGenerated, onClose }) => {
                 </span>
                 <span className={`px-2 py-0.5 rounded-full font-bold uppercase text-[10px] ${
                   log.status === 'success' 
-                    ? 'bg-emerald-100 text-emerald-700' 
+                    ? 'bg-primary text-secondary' 
                     : 'bg-red-100 text-red-700'
                 }`}>
                   {log.status === 'success' ? 'Ready' : 'Failed'}
@@ -937,11 +937,11 @@ export const AIGenerateForm = ({ onPostGenerated, onClose }) => {
         <Button
           type="submit"
           disabled={generating}
-          className="flex-[2] bg-emerald-600 hover:bg-emerald-700 py-6 text-lg shadow-lg active:scale-95 transition-all"
+          className="flex-[2] bg-secondary hover:bg-secondary py-6 text-lg shadow-lg active:scale-95 transition-all"
         >
           {generating ? (
             <>
-              <Loader2 className="w-5 h-5 mr-2 animate-spin text-emerald-200" />
+              <Loader2 className="w-5 h-5 mr-2 animate-spin text-secondary" />
               <span className="animate-pulse">{generatingStatus}</span>
             </>
           ) : (

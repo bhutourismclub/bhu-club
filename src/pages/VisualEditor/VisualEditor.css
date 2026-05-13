@@ -532,7 +532,6 @@
 .not-ready-content .loading {
   margin-top: 16px;
   color: #999;
-  font-style: italic;
 }
 
 /* Preview Panel */
@@ -727,7 +726,6 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-style: italic;
 }
 
 .component-count {

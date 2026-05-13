@@ -310,7 +310,7 @@ const BlogDetail = () => {
     return (
       <div className="bg-stone-50 min-h-screen py-8">
         <SEO 
-          title="Loading Article... | Entrepreneurs BD" 
+          title="Loading Article... | BHU Tourism Club" 
           description="Please wait while we load this article."
         />
         <div className="max-w-4xl mx-auto px-4">
@@ -351,7 +351,7 @@ const BlogDetail = () => {
       />
       {/* Back Button */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <Link to="/blog" className="inline-flex items-center gap-2 text-stone-600 hover:text-emerald-900 transition-colors">
+        <Link to="/blog" className="inline-flex items-center gap-2 text-stone-600 hover:text-secondary transition-colors">
           <ArrowLeft className="w-4 h-4" />
           Back to Blog
         </Link>
@@ -361,7 +361,7 @@ const BlogDetail = () => {
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <header className="mb-8">
           {post.category_name && (
-            <Badge className="bg-emerald-100 text-emerald-900 mb-4">{post.category_name}</Badge>
+            <Badge className="bg-primary text-secondary mb-4">{post.category_name}</Badge>
           )}
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-stone-900 mb-6 leading-tight">
             {post.title}
@@ -374,24 +374,24 @@ const BlogDetail = () => {
              <div className="flex items-center gap-2">
                {authorData ? (
                  <Link to={`/author/${authorData.slug}`} className="flex items-center gap-2 group">
-                   <Avatar className="w-10 h-10 border border-stone-200 group-hover:border-emerald-500 transition-colors">
+                   <Avatar className="w-10 h-10 border border-stone-200 group-hover:border-primary transition-colors">
                      {authorData.photo ? (
                        <img src={authorData.photo} alt={authorData.name} className="w-full h-full object-cover" />
                      ) : (
-                       <AvatarFallback className="bg-emerald-100 text-emerald-900">
+                       <AvatarFallback className="bg-primary text-secondary">
                          {authorData.name?.charAt(0)}
                        </AvatarFallback>
                      )}
                    </Avatar>
                    <div>
-                     <p className="font-medium text-stone-900 group-hover:text-emerald-900 transition-colors">{authorData.name}</p>
+                     <p className="font-medium text-stone-900 group-hover:text-secondary transition-colors">{authorData.name}</p>
                      <p className="text-xs">{authorData.designation || 'Professional Author'}</p>
                    </div>
                  </Link>
                ) : (
                  <div className="flex items-center gap-2">
                    <Avatar className="w-10 h-10">
-                     <AvatarFallback className="bg-emerald-100 text-emerald-900">
+                     <AvatarFallback className="bg-primary text-secondary">
                        {post.author_name?.charAt(0)}
                      </AvatarFallback>
                    </Avatar>
@@ -633,11 +633,11 @@ const BlogDetail = () => {
           <div className="mt-12 bg-white border border-stone-200 rounded-2xl p-6 md:p-8 shadow-sm">
             <div className="flex flex-col md:flex-row gap-6 items-start">
               <Link to={`/author/${authorData.slug}`} className="flex-shrink-0">
-                <div className="w-24 h-24 rounded-full overflow-hidden bg-stone-100 border-2 border-emerald-900 shadow-md">
+                <div className="w-24 h-24 rounded-full overflow-hidden bg-stone-100 border-2 border-secondary shadow-md">
                    {authorData.photo ? (
                       <img src={authorData.photo} alt={authorData.name} className="w-full h-full object-cover" />
                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-3xl font-bold text-emerald-900">
+                      <div className="w-full h-full flex items-center justify-center text-3xl font-bold text-secondary">
                          {authorData.name.charAt(0)}
                       </div>
                    )}
@@ -647,11 +647,11 @@ const BlogDetail = () => {
                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
                     <div>
                        <h3 className="text-xl font-bold text-stone-900">About the Author: {authorData.name}</h3>
-                       <p className="text-sm text-emerald-700 font-medium">{authorData.designation || 'Professional Contributor'}</p>
+                       <p className="text-sm text-secondary font-medium">{authorData.designation || 'Professional Contributor'}</p>
                     </div>
                     <div className="flex items-center gap-3">
                        {authorData.website && (
-                         <a href={authorData.website} target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-emerald-900 transition-colors">
+                         <a href={authorData.website} target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-secondary transition-colors">
                             <Globe className="w-5 h-5" />
                          </a>
                        )}
@@ -673,10 +673,10 @@ const BlogDetail = () => {
                     </div>
                  </div>
                  <p className="text-stone-600 leading-relaxed mb-6">
-                    {authorData.bio || `Expert contributor at entrepreneurs.bd, sharing insights to help the next generation of Bangladeshi founders grow.`}
+                    {authorData.bio || `Expert contributor at bhutourism.club, sharing insights to help the next generation of Bangladeshi founders grow.`}
                  </p>
                  <Link to={`/author/${authorData.slug}`}>
-                    <Button variant="outline" size="sm" className="border-emerald-900 text-emerald-900 hover:bg-emerald-50">
+                    <Button variant="outline" size="sm" className="border-secondary text-secondary hover:bg-stone-50">
                        View Full Profile & Contributions
                     </Button>
                  </Link>
@@ -709,7 +709,7 @@ const BlogDetail = () => {
           <div className="flex items-center gap-2">
             <Button
               variant="ghost"
-              className={`${bookmarked ? 'text-emerald-900' : 'text-stone-600'}`}
+              className={`${bookmarked ? 'text-secondary' : 'text-stone-600'}`}
               onClick={handleBookmark}
               data-testid="bookmark-btn"
             >
@@ -728,7 +728,7 @@ const BlogDetail = () => {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {relatedPosts.map((rPost) => (
                 <Link key={rPost.id} to={`/blog/${rPost.slug}`}>
-                  <div className="bg-white border border-stone-200 rounded-2xl overflow-hidden hover:shadow-lg hover:border-emerald-900/20 transition-all duration-200 h-full group">
+                  <div className="bg-white border border-stone-200 rounded-2xl overflow-hidden hover:shadow-lg hover:border-secondary/20 transition-all duration-200 h-full group">
                     <div className="aspect-video bg-stone-100 overflow-hidden">
                       {rPost.featured_image ? (
                         <img
@@ -748,7 +748,7 @@ const BlogDetail = () => {
                       {rPost.category_name && (
                         <Badge variant="outline" className="mb-2 text-xs">{rPost.category_name}</Badge>
                       )}
-                      <h3 className="font-semibold text-stone-900 line-clamp-2 mb-2 group-hover:text-emerald-900 transition-colors">
+                      <h3 className="font-semibold text-stone-900 line-clamp-2 mb-2 group-hover:text-secondary transition-colors">
                         {rPost.title}
                       </h3>
                       {rPost.excerpt && (
@@ -777,8 +777,8 @@ const BlogDetail = () => {
           {/* Comment Form */}
           <div className="bg-white border border-stone-200 rounded-2xl p-6 md:p-8 mb-8 shadow-sm">
             {replyTo && (
-              <div className="mb-4 flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-lg px-4 py-2">
-                <span className="text-sm text-emerald-800 flex items-center gap-2">
+              <div className="mb-4 flex items-center justify-between bg-stone-50 border border-secondary/20 rounded-lg px-4 py-2">
+                <span className="text-sm text-secondary flex items-center gap-2">
                   <CornerDownRight className="w-4 h-4" />
                   Replying to <strong>{replyTo.name}</strong>
                 </span>
@@ -878,7 +878,7 @@ const BlogDetail = () => {
                   }
                 }}
                 disabled={submittingComment || !turnstileToken}
-                className="bg-emerald-900 hover:bg-emerald-800 text-white px-8 w-full sm:w-auto disabled:opacity-50"
+                className="bg-secondary hover:bg-secondary/90 text-white px-8 w-full sm:w-auto disabled:opacity-50"
               >
                 {submittingComment ? (
                   <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Posting...</>
@@ -903,7 +903,7 @@ const BlogDetail = () => {
                 const replies = comments.filter(c => c.parent_id);
 
                 const renderCommentFormLocal = (parentId = null, replyName = '') => (
-                  <div className="bg-emerald-50/50 border border-emerald-100 rounded-2xl p-6 md:p-8 mb-4">
+                  <div className="bg-stone-50 border border-secondary/20 rounded-2xl p-6 md:p-8 mb-4">
                     <div className="flex items-center justify-between mb-4">
                       <span className="text-sm font-medium text-stone-700 flex items-center gap-2">
                         {parentId ? <CornerDownRight className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
@@ -974,7 +974,7 @@ const BlogDetail = () => {
                           }
                         }}
                         disabled={submittingComment || !turnstileToken}
-                        className="bg-emerald-900 text-white w-full sm:w-auto"
+                        className="bg-secondary text-white w-full sm:w-auto"
                       >
                         {submittingComment ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Post Comment'}
                       </Button>
@@ -996,7 +996,7 @@ const BlogDetail = () => {
                   }
 
                   return (
-                    <div key={comment.id} className={`${isReply ? 'ml-8 md:ml-12 border-l-2 border-emerald-100 pl-4 md:pl-6' : 'border-b border-stone-100 last:border-b-0'} py-6 group/comment`}>
+                    <div key={comment.id} className={`${isReply ? 'ml-8 md:ml-12 border-l-2 border-secondary/20 pl-4 md:pl-6' : 'border-b border-stone-100 last:border-b-0'} py-6 group/comment`}>
                       <div className="flex gap-4">
                         <div className="w-11 h-11 rounded-full flex-shrink-0 border border-stone-100 shadow-sm overflow-hidden bg-white">
                           <img src={avatarUrl} alt={comment.name} className="w-full h-full object-cover" />
@@ -1009,7 +1009,7 @@ const BlogDetail = () => {
                                   {isCommentAdmin ? (comment.admin_name || comment.name) : comment.name}
                                </span>
                                {isCommentAdmin && (
-                                 <Badge className="bg-emerald-600 text-white text-[10px] px-2 py-0 border-none">
+                                 <Badge className="bg-primary text-secondary text-[10px] px-2 py-0 border-none">
                                     {(comment.admin_name === post.author_name || comment.name === post.author_name) ? 'Author' : 'Admin'}
                                  </Badge>
                                )}
@@ -1027,7 +1027,7 @@ const BlogDetail = () => {
                                        setEditingCommentId(comment.id);
                                        setEditContent(comment.content);
                                      }} 
-                                     className="text-stone-400 hover:text-emerald-600 transition-colors" 
+                                     className="text-stone-400 hover:text-secondary transition-colors" 
                                      title="Edit Comment"
                                    >
                                      <Edit2 className="w-4 h-4" />
@@ -1051,11 +1051,11 @@ const BlogDetail = () => {
                               <Textarea
                                 value={editContent}
                                 onChange={(e) => setEditContent(e.target.value)}
-                                className="bg-white border-emerald-100 focus:border-emerald-500 min-h-[100px]"
+                                className="bg-white border-secondary/20 focus:border-secondary min-h-[100px]"
                                 autoFocus
                               />
                               <div className="flex gap-2">
-                                <Button size="sm" onClick={() => handleUpdateComment(comment.id)} className="bg-emerald-900 text-white">
+                                <Button size="sm" onClick={() => handleUpdateComment(comment.id)} className="bg-secondary text-white">
                                   <Check className="w-4 h-4 mr-1" /> Save Changes
                                 </Button>
                                 <Button size="sm" variant="outline" onClick={() => setEditingCommentId(null)}>
@@ -1067,14 +1067,14 @@ const BlogDetail = () => {
                             <>
                               <p className="text-stone-700 text-[15px] leading-relaxed whitespace-pre-wrap">
                                 {comment.content}
-                                {comment.is_edited && <span className="ml-2 text-[10px] text-stone-400 italic">(edited)</span>}
+                                {comment.is_edited && <span className="ml-2 text-[10px] text-stone-400">(edited)</span>}
                               </p>
                               <button
                                 onClick={() => {
                                   setActiveReplyId(activeReplyId === comment.id ? null : comment.id);
                                   setReplyTo({ id: comment.id, name: comment.name });
                                 }}
-                                className="mt-3 text-xs text-emerald-700 hover:text-emerald-800 font-semibold flex items-center gap-1.5 transition-colors"
+                                className="mt-3 text-xs text-secondary hover:text-secondary/80 font-semibold flex items-center gap-1.5 transition-colors"
                               >
                                 <Reply className="w-3.5 h-3.5" /> {activeReplyId === comment.id ? 'Cancel Reply' : 'Reply'}
                               </button>

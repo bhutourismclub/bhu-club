@@ -21,8 +21,8 @@ const EditorialPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-stone-200 mb-6 shadow-sm">
-              <BookOpen className="w-4 h-4 text-emerald-900" />
-              <span className="text-sm font-medium text-emerald-900">Content Standards</span>
+              <BookOpen className="w-4 h-4 text-secondary" />
+              <span className="text-sm font-medium text-secondary">Content Standards</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 mb-6">
               Editorial Principles & Content Ethics
@@ -38,9 +38,9 @@ const EditorialPage = () => {
       <section className="py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto">
-            <div className="bg-emerald-900 rounded-3xl p-8 lg:p-12 text-center shadow-lg">
+            <div className="bg-secondary rounded-3xl p-8 lg:p-12 text-center shadow-lg">
               <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">Our Editorial Mission</h2>
-              <p className="text-emerald-50 leading-relaxed text-lg lg:text-xl">
+              <p className="text-stone-50 leading-relaxed text-lg lg:text-xl">
                 {editorialPrinciples.mission}
               </p>
             </div>
@@ -64,8 +64,8 @@ const EditorialPage = () => {
                 <Card key={index} className="border-stone-200 bg-white hover:shadow-lg transition-shadow">
                   <CardHeader className="pb-4">
                     <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center flex-shrink-0">
-                        <span className="text-emerald-900 font-bold">{index + 1}</span>
+                      <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center flex-shrink-0">
+                        <span className="text-secondary font-bold">{index + 1}</span>
                       </div>
                       <CardTitle className="text-lg text-stone-900 leading-tight mt-1">
                         {principle.title}
@@ -98,7 +98,7 @@ const EditorialPage = () => {
             <div className="space-y-4">
               {editorialPrinciples.contentStandards.map((standard, index) => (
                 <div key={index} className="flex items-start gap-4 p-6 rounded-xl bg-stone-50 border border-stone-100">
-                  <CheckCircle className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" />
+                  <CheckCircle className="w-5 h-5 text-secondary mt-0.5 flex-shrink-0" />
                   <p className="text-stone-700">{standard}</p>
                 </div>
               ))}
@@ -214,20 +214,20 @@ const EditorialPage = () => {
       </section>
 
       {/* Feedback */}
-      <section className="py-20 bg-emerald-900 border-t border-emerald-800 text-white">
+      <section className="py-20 bg-secondary border-t border-secondary text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="text-2xl sm:text-3xl font-bold mb-4">
               Feedback Welcome
             </h2>
-            <p className="text-emerald-100 mb-8">
+            <p className="text-primary mb-8">
               If you identify errors, have suggestions for improvement, or would like to
               discuss our editorial approach, we welcome your input.
             </p>
             <Link to="/contact">
               <Button
                 variant="outline"
-                className="bg-transparent border-emerald-400 text-emerald-100 hover:bg-emerald-800 hover:text-white"
+                className="bg-transparent border-secondary text-primary hover:bg-secondary hover:text-white"
               >
                 Contact Us
               </Button>

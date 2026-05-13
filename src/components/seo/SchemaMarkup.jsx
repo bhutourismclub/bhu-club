@@ -34,7 +34,7 @@ export const SchemaScript = ({ schema }) => {
 export const getOrganizationSchema = (settings = {}) => ({
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: settings.site_name || 'entrepreneurs.bd',
+  name: settings.site_name || 'bhutourism.club',
   url: window.location.origin,
   logo: settings.logo_url || `${window.location.origin}/logo.png`,
   description: settings.seo_description || "Bangladesh's leading platform connecting entrepreneurs, startups, and businesses.",
@@ -64,7 +64,7 @@ export const getArticleSchema = (post, baseUrl = window.location.origin) => ({
   },
   publisher: {
     '@type': 'Organization',
-    name: 'entrepreneurs.bd',
+    name: 'bhutourism.club',
     logo: {
       '@type': 'ImageObject',
       url: `${baseUrl}/logo.png`
@@ -139,7 +139,7 @@ export const getBreadcrumbSchema = (items) => ({
 export const getWebsiteSchema = (baseUrl = window.location.origin) => ({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'entrepreneurs.bd',
+  name: 'bhutourism.club',
   url: baseUrl,
   potentialAction: {
     '@type': 'SearchAction',

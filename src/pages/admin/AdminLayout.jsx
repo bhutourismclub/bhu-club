@@ -112,12 +112,12 @@ const AdminLayout = () => {
           {/* Logo */}
           <div className="p-6 border-b border-stone-200">
             <Link to="/admin" className="flex items-center gap-2">
-              <div className="w-10 h-10 bg-emerald-900 rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold text-xl">e</span>
               </div>
               <div>
                 <span className="font-bold text-stone-900">Admin</span>
-                <p className="text-xs text-stone-500">entrepreneurs.bd</p>
+                <p className="text-xs text-stone-500">bhutourism.club</p>
               </div>
             </Link>
           </div>
@@ -131,7 +131,7 @@ const AdminLayout = () => {
                 onClick={() => setSidebarOpen(false)}
                 className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                   isActive(item.href, item.exact)
-                    ? 'bg-emerald-900 text-white'
+                    ? 'bg-secondary text-white'
                     : 'text-stone-600 hover:bg-stone-100'
                 }`}
               >
@@ -165,7 +165,7 @@ const AdminLayout = () => {
                       navigate(`/admin/content-editor?type=${item.addType}`);
                     }}
                     className={`ml-auto p-1 rounded-md hover:bg-stone-200 transition-colors ${
-                      isActive(item.href) ? 'hover:bg-emerald-800 text-white' : 'text-stone-400 hover:text-stone-700'
+                      isActive(item.href) ? 'hover:bg-secondary text-white' : 'text-stone-400 hover:text-stone-700'
                     }`}
                     title={`Add New ${item.label}`}
                   >
@@ -179,8 +179,8 @@ const AdminLayout = () => {
           {/* User Info */}
           <div className="p-4 border-t border-stone-200">
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
-                <span className="text-emerald-900 font-medium">{user?.name?.charAt(0)}</span>
+              <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                <span className="text-secondary font-medium">{user?.name?.charAt(0)}</span>
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-medium text-stone-900 truncate">{user?.name}</p>
@@ -247,7 +247,7 @@ export const AdminDashboard = () => {
 
   const statCards = [
     { label: 'Total Users', value: stats?.total_users || 0, icon: Users, color: 'bg-blue-100 text-blue-700' },
-    { label: 'Entrepreneurs', value: stats?.total_entrepreneurs || 0, icon: Users, color: 'bg-emerald-100 text-emerald-700' },
+    { label: 'Entrepreneurs', value: stats?.total_entrepreneurs || 0, icon: Users, color: 'bg-primary text-secondary' },
     { label: 'Directory Listings', value: stats?.total_listings || 0, icon: Building2, color: 'bg-purple-100 text-purple-700' },
     { label: 'Blog Posts', value: stats?.total_blog_posts || 0, icon: FileText, color: 'bg-orange-100 text-orange-700' },
     { label: 'Resources', value: stats?.total_resources || 0, icon: BookOpen, color: 'bg-pink-100 text-pink-700' },
@@ -363,13 +363,13 @@ export const AdminDashboard = () => {
         <CardContent>
           <div className="flex flex-wrap gap-3">
             <Link to="/admin/content-editor?type=blog">
-              <Button className="bg-emerald-900 hover:bg-emerald-800">
+              <Button className="bg-secondary hover:bg-secondary">
                 <FileText className="w-4 h-4 mr-2" />
                 New Blog Post
               </Button>
             </Link>
             <Link to="/admin/content-editor?type=entrepreneurs">
-              <Button variant="outline" className="border-emerald-600 text-emerald-900 hover:bg-emerald-50">
+              <Button variant="outline" className="border-secondary text-secondary hover:bg-stone-50">
                 <Users className="w-4 h-4 mr-2" />
                 New Entrepreneur
               </Button>

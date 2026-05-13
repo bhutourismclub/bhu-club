@@ -56,7 +56,7 @@ const roles = [
   { value: 'super_admin', label: 'Super Admin', color: 'bg-red-100 text-red-700' },
   { value: 'editor', label: 'Editor', color: 'bg-purple-100 text-purple-700' },
   { value: 'contributor', label: 'Contributor', color: 'bg-blue-100 text-blue-700' },
-  { value: 'entrepreneur', label: 'Entrepreneur', color: 'bg-emerald-100 text-emerald-700' },
+  { value: 'entrepreneur', label: 'Entrepreneur', color: 'bg-primary text-secondary' },
   { value: 'user', label: 'User', color: 'bg-stone-100 text-stone-700' },
 ];
 
@@ -188,7 +188,7 @@ const AdminUsers = () => {
         </div>
         {isSuperAdmin && (
           <Button 
-            className="bg-emerald-900 hover:bg-emerald-800"
+            className="bg-secondary hover:bg-secondary"
             onClick={() => setShowAddModal(true)}
           >
             <Plus className="w-4 h-4 mr-2" />
@@ -241,7 +241,7 @@ const AdminUsers = () => {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setShowAddModal(false)}>Cancel</Button>
-            <Button className="bg-emerald-900" onClick={handleAddUser}>Create User</Button>
+            <Button className="bg-secondary" onClick={handleAddUser}>Create User</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -307,7 +307,7 @@ const AdminUsers = () => {
                     <TableCell>
                       <div className="flex items-center gap-3">
                         <Avatar>
-                          <AvatarFallback className="bg-emerald-100 text-emerald-900">
+                          <AvatarFallback className="bg-primary text-secondary">
                             {user.name?.charAt(0)}
                           </AvatarFallback>
                         </Avatar>

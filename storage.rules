@@ -5,7 +5,7 @@ service firebase.storage {
     
     function isAdmin() {
       return request.auth != null && (
-        request.auth.token.email == 'admin@entrepreneurs-bd.com' ||
+        request.auth.token.email == 'admin@bhutourismclub.in.com' ||
         // If we had custom claims, we'd check them here. 
         // For now, this glass-breaker is at least better than any authenticated user.
         request.auth.token.email_verified == true

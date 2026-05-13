@@ -197,14 +197,14 @@ const AdminContentManager = () => {
         <div className="flex gap-2">
           <Button 
             variant="outline"
-            className="border-emerald-600 text-emerald-800 hover:bg-emerald-50"
+            className="border-secondary text-secondary hover:bg-stone-50"
             onClick={() => navigate('/admin/ai-settings?action=generate')}
           >
             <Plus size={18} className="mr-2" />
             ⚡ AI-Generate
           </Button>
           <Button 
-            className="bg-emerald-900 hover:bg-emerald-800"
+            className="bg-secondary hover:bg-secondary"
             onClick={() => navigate(`/admin/content-editor?type=${contentType}`)}
           >
             <Plus size={18} className="mr-2" />

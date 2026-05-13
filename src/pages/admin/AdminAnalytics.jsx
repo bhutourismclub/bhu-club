@@ -74,7 +74,7 @@ const AdminAnalytics = () => {
       label: 'Total Users', 
       value: analytics?.total_users || 0, 
       icon: Users, 
-      color: 'bg-emerald-100 text-emerald-700' 
+      color: 'bg-primary text-secondary' 
     },
     { 
       label: 'New Users Today', 
@@ -205,15 +205,15 @@ const AdminAnalytics = () => {
         <CardContent>
           <div className="grid sm:grid-cols-3 gap-6">
             <div className="text-center p-4 bg-stone-50 rounded-lg">
-              <p className="text-3xl font-bold text-emerald-900">{analytics?.new_users_today || 0}</p>
+              <p className="text-3xl font-bold text-secondary">{analytics?.new_users_today || 0}</p>
               <p className="text-sm text-stone-500">New Users Today</p>
             </div>
             <div className="text-center p-4 bg-stone-50 rounded-lg">
-              <p className="text-3xl font-bold text-emerald-900">{analytics?.new_users_week || 0}</p>
+              <p className="text-3xl font-bold text-secondary">{analytics?.new_users_week || 0}</p>
               <p className="text-sm text-stone-500">New Users This Week</p>
             </div>
             <div className="text-center p-4 bg-stone-50 rounded-lg">
-              <p className="text-3xl font-bold text-emerald-900">{analytics?.new_users_month || 0}</p>
+              <p className="text-3xl font-bold text-secondary">{analytics?.new_users_month || 0}</p>
               <p className="text-sm text-stone-500">New Users This Month</p>
             </div>
           </div>

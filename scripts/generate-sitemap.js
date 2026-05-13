@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 // Configuration
-const SITE_URL = process.env.SITE_URL || 'https://entrepreneurs.bd';
+const SITE_URL = process.env.SITE_URL || 'https://bhutourismclub.in';
 const PUBLIC_DIR = path.join(__dirname, '../public');
 
 // Define all static routes

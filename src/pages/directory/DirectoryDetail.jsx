@@ -69,7 +69,7 @@ const DirectoryDetail = () => {
     return (
       <div className="bg-stone-50 min-h-screen py-8">
         <SEO 
-          title="Loading Directory... | Entrepreneurs BD" 
+          title="Loading Directory... | BHU Tourism Club" 
           description="Please wait while we load this business listing."
         />
         <div className="max-w-4xl mx-auto px-4">
@@ -131,7 +131,7 @@ const DirectoryDetail = () => {
 
       {/* Back Button */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <Link to="/directory" className="inline-flex items-center gap-2 text-stone-500 hover:text-emerald-900 transition-colors text-sm font-medium">
+        <Link to="/directory" className="inline-flex items-center gap-2 text-stone-500 hover:text-secondary transition-colors text-sm font-medium">
           <ArrowLeft className="w-4 h-4" />
           Back to Directory
         </Link>
@@ -149,10 +149,10 @@ const DirectoryDetail = () => {
             />
           ) : (
             <div className="w-full h-full bg-stone-900 relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-emerald-950 via-emerald-900/40 to-stone-950 opacity-80" />
+              <div className="absolute inset-0 bg-gradient-to-br from-emerald-950 via-secondary/40 to-stone-950 opacity-80" />
               <div className="absolute inset-0 opacity-10" style={{ backgroundImage: `url("https://www.transparenttextures.com/patterns/carbon-fibre.png")` }} />
               <div className="absolute inset-0 flex items-center justify-center">
-                 <Building2 className="w-16 h-16 md:w-20 md:h-20 text-emerald-800/20" />
+                 <Building2 className="w-16 h-16 md:w-20 md:h-20 text-secondary/20" />
               </div>
             </div>
           )}
@@ -201,7 +201,7 @@ const DirectoryDetail = () => {
                   <div className="space-y-6 flex-1">
                     <div className="flex flex-wrap gap-3">
                       {listing.city && (
-                        <div className="flex items-center gap-2 text-sm bg-emerald-50 text-emerald-800 px-4 py-1.5 rounded-full font-semibold border border-emerald-100">
+                        <div className="flex items-center gap-2 text-sm bg-stone-50 text-secondary px-4 py-1.5 rounded-full font-semibold border border-primary">
                            <MapPin className="w-4 h-4" /> {listing.city}
                         </div>
                       )}
@@ -222,7 +222,7 @@ const DirectoryDetail = () => {
                     </Button>
                     {listing.website && (
                       <a href={ensureAbsoluteUrl(listing.website)} target={listing.website_link_settings?.target || "_blank"} rel={listing.website_link_settings?.rel || "noopener noreferrer"} className="flex-1 md:flex-initial">
-                        <Button className="bg-emerald-900 hover:bg-emerald-800 w-full h-11 px-8">
+                        <Button className="bg-secondary hover:bg-secondary w-full h-11 px-8">
                           <Globe className="w-4 h-4 mr-2" /> Visit Website
                         </Button>
                       </a>
@@ -231,7 +231,7 @@ const DirectoryDetail = () => {
                 </div>
 
                 <div className="prose prose-stone max-w-none prose-h2:text-2xl prose-h2:font-black prose-p:text-stone-800 prose-p:leading-relaxed prose-p:text-lg">
-                   <h2 className="mb-6 uppercase tracking-widest text-sm text-stone-900 font-black border-l-4 border-emerald-600 pl-4">Company Overview</h2>
+                   <h2 className="mb-6 uppercase tracking-widest text-sm text-stone-900 font-black border-l-4 border-secondary pl-4">Company Overview</h2>
                    <div className="whitespace-pre-wrap text-stone-900 font-medium">
                       {listing.details || listing.short_description || "No detailed description available for this business listing."}
                    </div>
@@ -362,8 +362,8 @@ const DirectoryDetail = () => {
 
             {/* Life at Company Rich Section */}
             {listing.life_at_company && (
-              <div className="bg-emerald-900 rounded-[2.5rem] p-10 md:p-14 text-white shadow-2xl relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-800 rounded-full blur-3xl -mr-32 -mt-32 opacity-50" />
+              <div className="bg-secondary rounded-[2.5rem] p-10 md:p-14 text-white shadow-2xl relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-secondary rounded-full blur-3xl -mr-32 -mt-32 opacity-50" />
                 <h2 className="text-3xl font-black mb-8 relative z-10 flex items-center gap-3 text-white">
                   <Star className="w-8 h-8 fill-yellow-400 text-yellow-400" />
                   Life at {listing.business_name}
@@ -385,17 +385,17 @@ const DirectoryDetail = () => {
                </CardHeader>
                <CardContent className="p-8 space-y-6">
                   <div className="flex justify-between items-center group">
-                    <span className="text-stone-400 text-sm font-bold uppercase tracking-wider group-hover:text-emerald-600 transition-colors">Industry</span>
+                    <span className="text-stone-400 text-sm font-bold uppercase tracking-wider group-hover:text-secondary transition-colors">Industry</span>
                     <span className="text-stone-900 font-black">{listing.industry || listing.industry_name || 'General Business'}</span>
                   </div>
                   <div className="flex justify-between items-center group">
-                    <span className="text-stone-400 text-sm font-bold uppercase tracking-wider group-hover:text-emerald-600 transition-colors">Staff Size</span>
+                    <span className="text-stone-400 text-sm font-bold uppercase tracking-wider group-hover:text-secondary transition-colors">Staff Size</span>
                     <span className="text-stone-900 font-black">{listing.employee_size || 'Startup'}</span>
                   </div>
                   {listing.startup_stage && (
                     <div className="flex justify-between items-center">
                       <span className="text-stone-400 text-sm font-bold uppercase tracking-wider">Growth Stage</span>
-                      <Badge className="bg-emerald-900 text-white hover:bg-emerald-950 font-black px-4 py-1">
+                      <Badge className="bg-secondary text-white hover:bg-emerald-950 font-black px-4 py-1">
                         {listing.startup_stage}
                       </Badge>
                     </div>
@@ -404,7 +404,7 @@ const DirectoryDetail = () => {
                      <div className="pt-4 border-t border-stone-100">
                         <span className="text-stone-400 text-[10px] font-black uppercase block mb-2">Location</span>
                         <p className="text-stone-700 font-bold flex items-start gap-2">
-                           <MapPin className="w-5 h-5 text-emerald-600 flex-shrink-0" />
+                           <MapPin className="w-5 h-5 text-secondary flex-shrink-0" />
                            {listing.headquarters}
                         </p>
                      </div>
@@ -422,7 +422,7 @@ const DirectoryDetail = () => {
                   {/* Founder */}
                   {(listing.leadership_team?.founder?.name || listing.founder_name) && (
                     <div className="flex items-center gap-4 group">
-                      <div className="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-900 font-black text-xl shadow-inner group-hover:bg-emerald-100 transition-colors overflow-hidden">
+                      <div className="w-14 h-14 bg-stone-50 rounded-2xl flex items-center justify-center text-secondary font-black text-xl shadow-inner group-hover:bg-primary transition-colors overflow-hidden">
                         {(listing.leadership_team?.founder?.photo || listing.founder_photo) ? (
                           <img src={listing.leadership_team?.founder?.photo || listing.founder_photo} alt="" className="w-full h-full object-cover" />
                         ) : (
@@ -431,11 +431,11 @@ const DirectoryDetail = () => {
                       </div>
                       <div>
                         {listing.leadership_team?.founder?.type === 'linked' ? (
-                          <Link to={`/entrepreneurs/${listing.leadership_team.founder.slug || listing.leadership_team.founder.id}`} className="font-black text-stone-900 group-hover:text-emerald-900 transition-colors hover:underline">
+                          <Link to={`/entrepreneurs/${listing.leadership_team.founder.slug || listing.leadership_team.founder.id}`} className="font-black text-stone-900 group-hover:text-secondary transition-colors hover:underline">
                             {listing.leadership_team.founder.name}
                           </Link>
                         ) : (
-                          <p className="font-black text-stone-900 group-hover:text-emerald-900 transition-colors">
+                          <p className="font-black text-stone-900 group-hover:text-secondary transition-colors">
                             {listing.leadership_team?.founder?.name || listing.founder_name}
                           </p>
                         )}
@@ -456,11 +456,11 @@ const DirectoryDetail = () => {
                       </div>
                       <div>
                         {listing.leadership_team?.ceo?.type === 'linked' ? (
-                          <Link to={`/entrepreneurs/${listing.leadership_team.ceo.slug || listing.leadership_team.ceo.id}`} className="font-black text-stone-900 group-hover:text-emerald-900 transition-colors hover:underline">
+                          <Link to={`/entrepreneurs/${listing.leadership_team.ceo.slug || listing.leadership_team.ceo.id}`} className="font-black text-stone-900 group-hover:text-secondary transition-colors hover:underline">
                             {listing.leadership_team.ceo.name}
                           </Link>
                         ) : (
-                          <p className="font-black text-stone-900 group-hover:text-emerald-900 transition-colors">
+                          <p className="font-black text-stone-900 group-hover:text-secondary transition-colors">
                             {listing.leadership_team?.ceo?.name || listing.ceo_name}
                           </p>
                         )}
@@ -479,7 +479,7 @@ const DirectoryDetail = () => {
                   <div className="space-y-4">
                     {listing.email && (
                       <a href={`mailto:${listing.email}`} className="flex items-center gap-4 group">
-                        <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center group-hover:bg-emerald-600 transition-colors">
+                        <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center group-hover:bg-secondary transition-colors">
                           <Mail className="w-5 h-5" />
                         </div>
                         <span className="text-sm font-bold text-stone-300 group-hover:text-white transition-colors">{listing.email}</span>
@@ -487,7 +487,7 @@ const DirectoryDetail = () => {
                     )}
                     {listing.phone && (
                       <a href={`tel:${listing.phone}`} className="flex items-center gap-4 group">
-                        <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center group-hover:bg-emerald-600 transition-colors">
+                        <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center group-hover:bg-secondary transition-colors">
                           <Phone className="w-5 h-5" />
                         </div>
                         <span className="text-sm font-bold text-stone-300 group-hover:text-white transition-colors">{listing.phone}</span>
@@ -500,7 +500,7 @@ const DirectoryDetail = () => {
                         rel={listing.website_link_settings?.rel || "noopener noreferrer"} 
                         className="flex items-center gap-4 group"
                       >
-                        <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center group-hover:bg-emerald-600 transition-colors">
+                        <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center group-hover:bg-secondary transition-colors">
                           <Globe className="w-5 h-5" />
                         </div>
                         <span className="text-sm font-bold text-stone-300 group-hover:text-white transition-colors">Visit Website</span>
@@ -513,17 +513,17 @@ const DirectoryDetail = () => {
                         <p className="text-xs font-bold text-stone-400 mb-3">Follow Us</p>
                         <div className="flex items-center gap-3">
                           {listing.social_linkedin && (
-                            <a href={ensureAbsoluteUrl(listing.social_linkedin)} target="_blank" rel="noopener noreferrer nofollow" className="p-2 bg-white/10 rounded-lg hover:bg-emerald-600 transition-colors group">
+                            <a href={ensureAbsoluteUrl(listing.social_linkedin)} target="_blank" rel="noopener noreferrer nofollow" className="p-2 bg-white/10 rounded-lg hover:bg-secondary transition-colors group">
                               <LinkedinIcon className="w-4 h-4 text-stone-300 group-hover:text-white" />
                             </a>
                           )}
                           {listing.social_twitter && (
-                            <a href={ensureAbsoluteUrl(listing.social_twitter)} target="_blank" rel="noopener noreferrer nofollow" className="p-2 bg-white/10 rounded-lg hover:bg-emerald-600 transition-colors group">
+                            <a href={ensureAbsoluteUrl(listing.social_twitter)} target="_blank" rel="noopener noreferrer nofollow" className="p-2 bg-white/10 rounded-lg hover:bg-secondary transition-colors group">
                               <TwitterIcon className="w-4 h-4 text-stone-300 group-hover:text-white" />
                             </a>
                           )}
                           {listing.social_facebook && (
-                            <a href={ensureAbsoluteUrl(listing.social_facebook)} target="_blank" rel="noopener noreferrer nofollow" className="p-2 bg-white/10 rounded-lg hover:bg-emerald-600 transition-colors group">
+                            <a href={ensureAbsoluteUrl(listing.social_facebook)} target="_blank" rel="noopener noreferrer nofollow" className="p-2 bg-white/10 rounded-lg hover:bg-secondary transition-colors group">
                               <FacebookIcon className="w-4 h-4 text-stone-300 group-hover:text-white" />
                             </a>
                           )}

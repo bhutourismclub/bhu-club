@@ -79,7 +79,7 @@ const ResourceDetail = () => {
     return (
       <div className="bg-stone-50 min-h-screen py-8">
         <SEO 
-          title="Loading Resource... | Entrepreneurs BD" 
+          title="Loading Resource... | BHU Tourism Club" 
           description="Please wait while we load this resource."
         />
         <div className="max-w-4xl mx-auto px-4">
@@ -108,23 +108,23 @@ const ResourceDetail = () => {
       />
 
       {/* Header */}
-      <div className="bg-emerald-900 pt-12 pb-20">
+      <div className="bg-secondary pt-12 pb-20">
         <div className="max-w-5xl mx-auto px-4">
-          <Link to="/resources" className="inline-flex items-center text-emerald-100/70 hover:text-white mb-8 transition-colors">
+          <Link to="/resources" className="inline-flex items-center text-primary/70 hover:text-white mb-8 transition-colors">
             <ChevronLeft className="w-4 h-4 mr-1" />
             Back to Resources
           </Link>
           
           <div className="flex flex-wrap gap-3 mb-6">
-            <Badge className="bg-emerald-800 text-emerald-100">{resource.resource_type}</Badge>
-            {resource.category_name && <Badge variant="outline" className="border-emerald-700 text-emerald-100">{resource.category_name}</Badge>}
+            <Badge className="bg-secondary text-primary">{resource.resource_type}</Badge>
+            {resource.category_name && <Badge variant="outline" className="border-secondary text-primary">{resource.category_name}</Badge>}
           </div>
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
             {resource.title}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-6 text-emerald-100/80 text-sm">
+          <div className="flex flex-wrap items-center gap-6 text-primary/80 text-sm">
             <span className="flex items-center gap-2">
               <Calendar className="w-4 h-4" />
               {new Date(resource.created_at).toLocaleDateString()}
@@ -164,9 +164,9 @@ const ResourceDetail = () => {
                           if (match && match[1]) {
                             const faqs = JSON.parse(match[1].replace(/&quot;/g, '"'));
                             return (
-                              <div key={index} className="my-12 pt-8 border-t border-stone-200 bg-emerald-50/30 rounded-2xl p-6 md:p-8">
+                              <div key={index} className="my-12 pt-8 border-t border-stone-200 bg-stone-50/30 rounded-2xl p-6 md:p-8">
                                 <h2 className="text-2xl font-bold text-stone-900 mb-6 flex items-center gap-2">
-                                  <CheckCircle className="w-6 h-6 text-emerald-700" />
+                                  <CheckCircle className="w-6 h-6 text-secondary" />
                                   Frequently Asked Questions
                                 </h2>
                                 <div className="space-y-4">
@@ -180,7 +180,7 @@ const ResourceDetail = () => {
                                         className="w-full flex items-center justify-between p-4 text-left hover:bg-stone-50"
                                       >
                                         <strong className="font-bold text-stone-900 pr-4">{faq.question || faq.q}</strong>
-                                        <div className="text-emerald-700">
+                                        <div className="text-secondary">
                                           {openFaqIndex === `inline-${index}-${fIndex}` ? <Minus className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
                                         </div>
                                       </button>
@@ -219,11 +219,11 @@ const ResourceDetail = () => {
                   <div className="mt-12 pt-8 border-t border-stone-100">
                     <div className="bg-stone-50 rounded-2xl p-6 flex flex-col md:flex-row gap-6 items-start">
                       <Link to={`/author/${authorData.slug}`} className="flex-shrink-0">
-                        <div className="w-20 h-20 rounded-full overflow-hidden bg-white border-2 border-emerald-900 shadow-sm">
+                        <div className="w-20 h-20 rounded-full overflow-hidden bg-white border-2 border-secondary shadow-sm">
                           {authorData.photo ? (
                             <img src={authorData.photo} alt={authorData.name} className="w-full h-full object-cover" />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center text-2xl font-bold text-emerald-900">
+                            <div className="w-full h-full flex items-center justify-center text-2xl font-bold text-secondary">
                               {authorData.name.charAt(0)}
                             </div>
                           )}
@@ -248,7 +248,7 @@ const ResourceDetail = () => {
                         <p className="text-sm text-stone-600 mb-4 line-clamp-3">
                           {authorData.bio || "Expert contributor to our knowledge base, helping community members thrive."}
                         </p>
-                        <Link to={`/author/${authorData.slug}`} className="text-xs font-bold text-emerald-900 hover:underline">
+                        <Link to={`/author/${authorData.slug}`} className="text-xs font-bold text-secondary hover:underline">
                           VIEW FULL PROFILE & GUIDES →
                         </Link>
                       </div>
@@ -261,10 +261,10 @@ const ResourceDetail = () => {
 
           {/* Sidebar */}
           <div className="space-y-6">
-            <Card className="border-emerald-100 bg-white sticky top-24 shadow-sm">
+            <Card className="border-primary bg-white sticky top-24 shadow-sm">
               <CardContent className="p-6">
                 <h3 className="font-bold text-stone-900 mb-4 flex items-center gap-2">
-                  <Download className="w-5 h-5 text-emerald-700" />
+                  <Download className="w-5 h-5 text-secondary" />
                   Resource Access
                 </h3>
                 
@@ -274,7 +274,7 @@ const ResourceDetail = () => {
 
                 {(resource.file_url || resource.external_url) && (
                   <Button 
-                    className="w-full bg-emerald-900 hover:bg-emerald-800 h-12 text-lg font-semibold"
+                    className="w-full bg-secondary hover:bg-secondary h-12 text-lg font-semibold"
                     onClick={handleDownload}
                   >
                     {resource.resource_type === 'external_tool' ? 'Visit Tool' : 'Download Resource'}

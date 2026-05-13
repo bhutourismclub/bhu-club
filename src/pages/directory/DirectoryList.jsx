@@ -105,13 +105,13 @@ const DirectoryList = () => {
         ]}
       />
       {/* Header */}
-      <div className="bg-emerald-900 py-16">
+      <div className="bg-secondary py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Badge className="bg-emerald-800 text-emerald-100 mb-4">Directory</Badge>
+          <Badge className="bg-secondary text-primary mb-4">Directory</Badge>
           <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">
             Business Directory
           </h1>
-          <p className="text-lg text-emerald-100 max-w-2xl">
+          <p className="text-lg text-primary max-w-2xl">
             Discover the most ambitious businesses and entrepreneurs across Bangladesh.
             Connect, collaborate, and grow with our verified community.
           </p>
@@ -125,14 +125,14 @@ const DirectoryList = () => {
           <div className="hidden sm:block w-full">
             <Tabs value={listingType || 'all'} onValueChange={(v) => updateFilters('type', v)}>
               <TabsList className="bg-white border border-stone-200">
-                <TabsTrigger value="all" className="data-[state=active]:bg-emerald-900 data-[state=active]:text-white">
+                <TabsTrigger value="all" className="data-[state=active]:bg-secondary data-[state=active]:text-white">
                   All
                 </TabsTrigger>
                  {listingTypes.map((type) => (
                    <TabsTrigger
                      key={type.id}
                      value={type.slug}
-                     className="data-[state=active]:bg-emerald-900 data-[state=active]:text-white"
+                     className="data-[state=active]:bg-secondary data-[state=active]:text-white"
                    >
                      {type.name}
                    </TabsTrigger>
@@ -250,7 +250,7 @@ const DirectoryList = () => {
 
 const ListingCard = ({ listing, featured }) => (
   <Link to={`/directory/${listing.slug}`}>
-    <Card className={`h-full border-stone-200 hover:border-emerald-900/20 hover:shadow-lg transition-all duration-200 rounded-2xl ${featured ? 'ring-2 ring-yellow-200' : ''}`}>
+    <Card className={`h-full border-stone-200 hover:border-secondary/20 hover:shadow-lg transition-all duration-200 rounded-2xl ${featured ? 'ring-2 ring-yellow-200' : ''}`}>
       <CardContent className="p-6">
         <div className="flex items-start gap-4">
           <div className="w-16 h-16 bg-stone-100 rounded-2xl flex items-center justify-center flex-shrink-0 overflow-hidden">

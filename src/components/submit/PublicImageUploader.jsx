@@ -120,21 +120,21 @@ const PublicImageUploader = ({ onUploadComplete, value, label, turnstileToken, t
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={uploading}
-            className="w-full aspect-video rounded-xl border-2 border-dashed border-stone-200 hover:border-emerald-900/20 hover:bg-stone-50 transition-all flex flex-col items-center justify-center gap-3 group"
+            className="w-full aspect-video rounded-xl border-2 border-dashed border-stone-200 hover:border-secondary/20 hover:bg-stone-50 transition-all flex flex-col items-center justify-center gap-3 group"
           >
             {uploading ? (
               <div className="text-center space-y-3 w-full px-8">
-                <Loader2 className="w-8 h-8 text-emerald-900 animate-spin mx-auto" />
+                <Loader2 className="w-8 h-8 text-secondary animate-spin mx-auto" />
                 <p className="text-sm text-stone-500 font-medium">Uploading... {progress}%</p>
                 <Progress value={progress} className="h-1.5" />
               </div>
             ) : (
               <>
-                <div className="w-12 h-12 bg-stone-100 rounded-full flex items-center justify-center group-hover:bg-emerald-100 transition-colors">
-                  <Upload className="w-6 h-6 text-stone-400 group-hover:text-emerald-900" />
+                <div className="w-12 h-12 bg-stone-100 rounded-full flex items-center justify-center group-hover:bg-primary transition-colors">
+                  <Upload className="w-6 h-6 text-stone-400 group-hover:text-secondary" />
                 </div>
                 <div className="text-center">
-                  <p className="text-sm font-medium text-stone-900 group-hover:text-emerald-900">
+                  <p className="text-sm font-medium text-stone-900 group-hover:text-secondary">
                     Click to upload image
                   </p>
                   <p className="text-xs text-stone-500 mt-1">PNG, JPG or WEBP (Max 5MB)</p>

@@ -46,7 +46,7 @@ const FaqAnswerEditor = ({ value, onChange }) => {
       SafeLink.configure({ 
         openOnClick: false, 
         HTMLAttributes: { 
-          class: 'text-emerald-600 underline hover:text-emerald-700 transition-colors',
+          class: 'text-secondary underline hover:text-secondary transition-colors',
           target: '_blank',
           rel: 'nofollow noopener noreferrer'
         }
@@ -116,13 +116,13 @@ const FaqAnswerEditor = ({ value, onChange }) => {
 
   return (
     <div 
-      className="flex flex-col border border-stone-200 rounded-md bg-white overflow-hidden focus-within:ring-1 focus-within:ring-emerald-500"
+      className="flex flex-col border border-stone-200 rounded-md bg-white overflow-hidden focus-within:ring-1 focus-within:ring-secondary"
     >
       <div className="flex px-2 py-1 bg-stone-50 border-b border-stone-200 gap-1 items-center">
         <button type="button" onMouseDown={(e) => { e.preventDefault(); editor.chain().focus().toggleBold().run(); }} className={`p-1.5 text-stone-500 rounded hover:bg-stone-200 ${editor.isActive('bold') ? 'bg-stone-200 text-stone-900' : ''}`}><Bold size={14}/></button>
         <button type="button" onMouseDown={(e) => { e.preventDefault(); editor.chain().focus().toggleItalic().run(); }} className={`p-1.5 text-stone-500 rounded hover:bg-stone-200 ${editor.isActive('italic') ? 'bg-stone-200 text-stone-900' : ''}`}><Italic size={14}/></button>
         <div className="w-px h-4 bg-stone-300 mx-1"></div>
-        <button type="button" onMouseDown={(e) => { e.preventDefault(); setLinkDialogOpen(true); }} className={`p-1.5 text-stone-500 rounded hover:bg-stone-200 flex items-center gap-1 ${editor.isActive('link') ? 'bg-emerald-100 text-emerald-700' : ''}`}><LinkIcon size={14}/><span className="text-[10px] font-medium leading-none">Link</span></button>
+        <button type="button" onMouseDown={(e) => { e.preventDefault(); setLinkDialogOpen(true); }} className={`p-1.5 text-stone-500 rounded hover:bg-stone-200 flex items-center gap-1 ${editor.isActive('link') ? 'bg-primary text-secondary' : ''}`}><LinkIcon size={14}/><span className="text-[10px] font-medium leading-none">Link</span></button>
         {editor.isActive('link') && (
           <button type="button" onMouseDown={(e) => { e.preventDefault(); editor.chain().focus().unsetLink().run(); }} className="p-1.5 text-red-400 rounded hover:bg-red-50 hover:text-red-600 flex items-center gap-1" title="Unlink"><Link2Off size={14}/></button>
         )}
@@ -192,7 +192,7 @@ const QuestionInput = ({ value, onChange }) => {
       contentEditable={true}
       autoComplete="off"
       placeholder="Enter question..."
-      className="border-stone-100 focus:border-emerald-500 h-9 text-sm"
+      className="border-stone-100 focus:border-secondary h-9 text-sm"
     />
   );
 };
@@ -266,15 +266,15 @@ const FaqComponent = ({ node, updateAttributes, deleteNode, editor }) => {
 
   return (
     <NodeViewWrapper className="faq-section-node my-8">
-      <div contentEditable={false} className="bg-emerald-50/50 border-2 border-dashed border-emerald-200 rounded-2xl p-6 relative group">
+      <div contentEditable={false} className="bg-stone-50/50 border-2 border-dashed border-secondary rounded-2xl p-6 relative group">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-emerald-600 rounded-full flex items-center justify-center text-white">
+            <div className="w-8 h-8 bg-secondary rounded-full flex items-center justify-center text-white">
               <HelpCircle size={18} />
             </div>
             <div>
-              <h4 className="font-bold text-emerald-900 leading-tight">Inline FAQ Block</h4>
-              <p className="text-[10px] text-emerald-700 uppercase tracking-wider font-semibold">SEO Optimized Questions</p>
+              <h4 className="font-bold text-secondary leading-tight">Inline FAQ Block</h4>
+              <p className="text-[10px] text-secondary uppercase tracking-wider font-semibold">SEO Optimized Questions</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -283,7 +283,7 @@ const FaqComponent = ({ node, updateAttributes, deleteNode, editor }) => {
               variant="outline" 
               size="sm" 
               onClick={convertToText}
-              className="text-xs h-7 text-stone-500 hover:text-emerald-700 bg-white"
+              className="text-xs h-7 text-stone-500 hover:text-secondary bg-white"
               title="Convert this block back into normal text headings and paragraphs"
             >
               Convert to Text
@@ -301,7 +301,7 @@ const FaqComponent = ({ node, updateAttributes, deleteNode, editor }) => {
 
         <div className="space-y-4">
           {faqs.map((faq, index) => (
-            <div key={index} className="bg-white border border-emerald-100 rounded-xl p-4 shadow-sm relative pr-10">
+            <div key={index} className="bg-white border border-primary rounded-xl p-4 shadow-sm relative pr-10">
               <div className="absolute top-2 right-2 flex flex-col gap-1 items-center border border-stone-100 bg-stone-50 rounded p-1">
                 <button type="button" onClick={() => moveFaqUp(index)} disabled={index === 0} className={`p-1 rounded ${index === 0 ? 'text-stone-200' : 'text-stone-500 hover:bg-stone-200'}`}>
                   <ChevronUp size={14} />
@@ -317,14 +317,14 @@ const FaqComponent = ({ node, updateAttributes, deleteNode, editor }) => {
               </div>
               <div className="space-y-3">
                 <div className="space-y-1">
-                  <label className="text-[9px] font-bold text-emerald-600 uppercase">Question {index + 1}</label>
+                  <label className="text-[9px] font-bold text-secondary uppercase">Question {index + 1}</label>
                   <QuestionInput 
                     value={faq.q}
                     onChange={(val) => updateFaq(index, 'q', val)}
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[9px] font-bold text-emerald-600 uppercase">Answer {index + 1}</label>
+                  <label className="text-[9px] font-bold text-secondary uppercase">Answer {index + 1}</label>
                   <FaqAnswerEditor 
                     value={faq.a} 
                     onChange={(val) => updateFaq(index, 'a', val)} 
@@ -337,7 +337,7 @@ const FaqComponent = ({ node, updateAttributes, deleteNode, editor }) => {
           <Button 
             onClick={addFaq}
             variant="outline"
-            className="w-full border-dashed border-2 border-emerald-200 text-emerald-700 hover:bg-emerald-50 hover:border-emerald-300 h-12"
+            className="w-full border-dashed border-2 border-secondary text-secondary hover:bg-stone-50 hover:border-secondary h-12"
           >
             <Plus size={16} className="mr-2" />
             Add Question & Answer

@@ -152,7 +152,7 @@ const AdminAuthors = () => {
         </div>
         <Button 
           onClick={() => setIsFormOpen(true)}
-          className="bg-emerald-900 hover:bg-emerald-800"
+          className="bg-secondary hover:bg-secondary"
           disabled={isFormOpen}
         >
           <Plus className="w-4 h-4 mr-2" />
@@ -161,7 +161,7 @@ const AdminAuthors = () => {
       </div>
 
       {isFormOpen && (
-        <Card className="border-emerald-200 bg-emerald-50/30">
+        <Card className="border-secondary bg-stone-50/30">
           <CardHeader>
             <CardTitle>{editingAuthor ? 'Edit Author' : 'Create New Author'}</CardTitle>
           </CardHeader>
@@ -183,7 +183,7 @@ const AdminAuthors = () => {
                     <textarea 
                       value={bio}
                       onChange={(e) => setBio(e.target.value)}
-                      className="w-full min-h-[120px] rounded-md border border-stone-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-900"
+                      className="w-full min-h-[120px] rounded-md border border-stone-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-secondary"
                       placeholder="Brief professional background..."
                     />
                   </div>
@@ -253,7 +253,7 @@ const AdminAuthors = () => {
 
               <div className="flex justify-end gap-3 pt-4">
                 <Button type="button" variant="outline" onClick={resetForm}>Cancel</Button>
-                <Button type="submit" className="bg-emerald-900 hover:bg-emerald-800" disabled={saving}>
+                <Button type="submit" className="bg-secondary hover:bg-secondary" disabled={saving}>
                   {saving ? 'Saving...' : editingAuthor ? 'Update Author' : 'Create Author'}
                 </Button>
               </div>
@@ -342,8 +342,8 @@ const AdminAuthors = () => {
                       onClick={() => window.open(`/author/${author.slug}`, '_blank')}
                       className="group"
                     >
-                      <span className="text-sm text-stone-500 group-hover:text-emerald-900 mr-2">View Page</span>
-                      <ChevronRight className="w-4 h-4 text-stone-400 group-hover:text-emerald-900" />
+                      <span className="text-sm text-stone-500 group-hover:text-secondary mr-2">View Page</span>
+                      <ChevronRight className="w-4 h-4 text-stone-400 group-hover:text-secondary" />
                     </Button>
                   </div>
                 </div>

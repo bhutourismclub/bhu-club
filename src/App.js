@@ -43,6 +43,15 @@ const TestEditor = lazy(() => import('./pages/admin/TestEditor'));
 
 // --- LAZY-LOADED STATIC & MIGRATED PAGES ---
 const AboutPage = lazy(() => import('./pages/AboutPage'));
+const EducationalTourismPage = lazy(() => import('./pages/EducationalTourismPage'));
+const HeritageTourismPage = lazy(() => import('./pages/HeritageTourismPage'));
+const InternshipPage = lazy(() => import('./pages/InternshipPage'));
+const EventsPage = lazy(() => import('./pages/Stubs').then(m => ({ default: m.EventsPage })));
+const InnovationPage = lazy(() => import('./pages/Stubs').then(m => ({ default: m.InnovationPage })));
+const RGSCPage = lazy(() => import('./pages/Stubs').then(m => ({ default: m.RGSCPage })));
+const InclusiveTourismPage = lazy(() => import('./pages/Stubs').then(m => ({ default: m.InclusiveTourismPage })));
+const GalleryPage = lazy(() => import('./pages/Stubs').then(m => ({ default: m.GalleryPage })));
+const JoinPage = lazy(() => import('./pages/Stubs').then(m => ({ default: m.JoinPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const DisclaimerPage = lazy(() => import('./pages/DisclaimerPage'));
@@ -86,7 +95,7 @@ class ErrorBoundary extends React.Component {
             <p className="text-stone-600 mb-6">The application encountered an unexpected error. Please try refreshing the page.</p>
             <button 
               onClick={() => window.location.reload()}
-              className="px-6 py-2 bg-emerald-900 text-white rounded-md hover:bg-emerald-800 transition-colors"
+              className="px-6 py-2 bg-secondary text-white rounded-md hover:bg-secondary/90 transition-colors"
             >
               Refresh Page
             </button>
@@ -103,7 +112,7 @@ const ProtectedRoute = ({ children, adminOnly = false }) => {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-stone-50">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-emerald-900"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-secondary"></div>
       </div>
     );
   }
@@ -136,7 +145,7 @@ function AppRoutes() {
     <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center bg-stone-50">
         <div className="flex flex-col items-center gap-4">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-emerald-900"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-secondary"></div>
           <p className="text-stone-500 font-medium animate-pulse">Loading experience...</p>
         </div>
       </div>
@@ -237,6 +246,15 @@ function AppRoutes() {
 
       {/* Static Pages */}
       <Route path="/about" element={<PublicLayout><AboutPage /></PublicLayout>} />
+      <Route path="/educational-tourism" element={<PublicLayout><EducationalTourismPage /></PublicLayout>} />
+      <Route path="/heritage-tourism" element={<PublicLayout><HeritageTourismPage /></PublicLayout>} />
+      <Route path="/internships-placements" element={<PublicLayout><InternshipPage /></PublicLayout>} />
+      <Route path="/events" element={<PublicLayout><EventsPage /></PublicLayout>} />
+      <Route path="/innovation" element={<PublicLayout><InnovationPage /></PublicLayout>} />
+      <Route path="/rgsc" element={<PublicLayout><RGSCPage /></PublicLayout>} />
+      <Route path="/inclusive-tourism" element={<PublicLayout><InclusiveTourismPage /></PublicLayout>} />
+      <Route path="/gallery" element={<PublicLayout><GalleryPage /></PublicLayout>} />
+      <Route path="/join" element={<PublicLayout><JoinPage /></PublicLayout>} />
       <Route path="/contact" element={<PublicLayout><ContactPage /></PublicLayout>} />
       <Route path="/privacy" element={<PublicLayout><PrivacyPage /></PublicLayout>} />
       <Route path="/disclaimer" element={<PublicLayout><DisclaimerPage /></PublicLayout>} />
@@ -278,14 +296,14 @@ const UserDashboard = () => {
         <div className="bg-white rounded-lg border border-stone-200 p-6">
           <h3 className="font-semibold text-stone-900 mb-2">Your Profile</h3>
           <p className="text-sm text-stone-600 mb-4">Create or update your entrepreneur profile</p>
-          <a href="/entrepreneurs" className="text-emerald-900 text-sm font-medium hover:underline">
+          <a href="/entrepreneurs" className="text-secondary text-sm font-medium hover:underline">
             Manage Profile →
           </a>
         </div>
         <div className="bg-white rounded-lg border border-stone-200 p-6">
           <h3 className="font-semibold text-stone-900 mb-2">Your Listings</h3>
           <p className="text-sm text-stone-600 mb-4">Manage your business directory listings</p>
-          <a href="/directory" className="text-emerald-900 text-sm font-medium hover:underline">
+          <a href="/directory" className="text-secondary text-sm font-medium hover:underline">
             Manage Listings →
           </a>
         </div>

@@ -72,18 +72,18 @@ const ContactPage = () => {
               <Card className="border-stone-200 shadow-sm">
                 <CardHeader>
                   <CardTitle className="text-lg text-stone-900">Contact Information</CardTitle>
-                  <CardDescription>Ways to reach entrepreneurs.bd</CardDescription>
+                  <CardDescription>Ways to reach bhutourism.club</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center flex-shrink-0">
-                      <Mail className="w-5 h-5 text-emerald-900" />
+                    <div className="w-10 h-10 rounded-lg bg-stone-50 flex items-center justify-center flex-shrink-0">
+                      <Mail className="w-5 h-5 text-secondary" />
                     </div>
                     <div>
                       <p className="text-sm font-medium text-stone-900">Email</p>
                       <a
                         href={`mailto:${siteConfig.contact.email}`}
-                        className="text-sm text-stone-600 hover:text-emerald-900 transition-colors"
+                        className="text-sm text-stone-600 hover:text-secondary transition-colors"
                       >
                         {siteConfig.contact.email}
                       </a>
@@ -91,8 +91,8 @@ const ContactPage = () => {
                   </div>
 
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center flex-shrink-0">
-                      <MapPin className="w-5 h-5 text-emerald-900" />
+                    <div className="w-10 h-10 rounded-lg bg-stone-50 flex items-center justify-center flex-shrink-0">
+                      <MapPin className="w-5 h-5 text-secondary" />
                     </div>
                     <div>
                       <p className="text-sm font-medium text-stone-900">Location</p>
@@ -115,7 +115,7 @@ const ContactPage = () => {
                       href={siteConfig.founder.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 rounded-lg bg-stone-50 hover:bg-emerald-50 text-stone-600 hover:text-emerald-900 transition-colors"
+                      className="flex items-center gap-2 px-4 py-2 rounded-lg bg-stone-50 hover:bg-stone-50 text-stone-600 hover:text-secondary transition-colors"
                     >
                       <Linkedin className="w-4 h-4" />
                       <span className="text-sm font-medium">LinkedIn</span>
@@ -124,7 +124,7 @@ const ContactPage = () => {
                       href={siteConfig.founder.facebook}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 rounded-lg bg-stone-50 hover:bg-emerald-50 text-stone-600 hover:text-emerald-900 transition-colors"
+                      className="flex items-center gap-2 px-4 py-2 rounded-lg bg-stone-50 hover:bg-stone-50 text-stone-600 hover:text-secondary transition-colors"
                     >
                       <Facebook className="w-4 h-4" />
                       <span className="text-sm font-medium">Facebook</span>
@@ -133,12 +133,12 @@ const ContactPage = () => {
                 </CardContent>
               </Card>
 
-              <Card className="border-emerald-100 bg-emerald-50/50">
+              <Card className="border-primary bg-stone-50/50">
                 <CardHeader>
-                  <CardTitle className="text-lg text-emerald-900">Response Policy</CardTitle>
+                  <CardTitle className="text-lg text-secondary">Response Policy</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-emerald-800 leading-relaxed">
+                  <p className="text-sm text-secondary leading-relaxed">
                     We aim to respond to all inquiries within 2-3 business days. For content-related
                     suggestions or corrections, please include specific references to help us address
                     your feedback efficiently.
@@ -152,8 +152,8 @@ const ContactPage = () => {
               <Card className="border-stone-200 shadow-sm">
                 <CardHeader>
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 rounded-lg bg-emerald-900 flex items-center justify-center">
-                      <MessageSquare className="w-5 h-5 text-emerald-100" />
+                    <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center">
+                      <MessageSquare className="w-5 h-5 text-primary" />
                     </div>
                     <CardTitle className="text-xl text-stone-900">Send a Message</CardTitle>
                   </div>
@@ -173,7 +173,7 @@ const ContactPage = () => {
                           onChange={handleChange}
                           placeholder="Your name"
                           required
-                          className="border-stone-200 focus:border-emerald-500 focus:ring-emerald-500"
+                          className="border-stone-200 focus:border-secondary focus:ring-secondary"
                         />
                       </div>
                       <div className="space-y-2">
@@ -186,7 +186,7 @@ const ContactPage = () => {
                           onChange={handleChange}
                           placeholder="your@email.com"
                           required
-                          className="border-stone-200 focus:border-emerald-500 focus:ring-emerald-500"
+                          className="border-stone-200 focus:border-secondary focus:ring-secondary"
                         />
                       </div>
                     </div>
@@ -200,7 +200,7 @@ const ContactPage = () => {
                         onChange={handleChange}
                         placeholder="What is this regarding?"
                         required
-                        className="border-stone-200 focus:border-emerald-500 focus:ring-emerald-500"
+                        className="border-stone-200 focus:border-secondary focus:ring-secondary"
                       />
                     </div>
 
@@ -214,14 +214,14 @@ const ContactPage = () => {
                         placeholder="Your message..."
                         rows={6}
                         required
-                        className="border-stone-200 focus:border-emerald-500 focus:ring-emerald-500 resize-none"
+                        className="border-stone-200 focus:border-secondary focus:ring-secondary resize-none"
                       />
                     </div>
 
                     <Button
                       type="submit"
                       disabled={isSubmitting}
-                      className="bg-emerald-900 hover:bg-emerald-800 text-white w-full sm:w-auto px-8"
+                      className="bg-secondary hover:bg-secondary text-white w-full sm:w-auto px-8"
                     >
                       {isSubmitting ? (
                         <span className="flex items-center gap-2">
@@ -252,7 +252,7 @@ const ContactPage = () => {
             </h2>
             <div className="prose-entrepreneurship">
               <p className="text-stone-600 leading-relaxed mb-4">
-                entrepreneurs.bd is committed to maintaining transparency in all our communications
+                bhutourism.club is committed to maintaining transparency in all our communications
                 and content. We believe that trust is built through honest, clear communication
                 about who we are and what we offer.
               </p>

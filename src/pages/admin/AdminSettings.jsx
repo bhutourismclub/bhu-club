@@ -13,11 +13,11 @@ import ImageUploader from '../../components/common/ImageUploader';
 
 const AdminSettings = () => {
   const [settings, setSettings] = useState({
-    site_name: 'entrepreneurs.bd',
+    site_name: 'bhutourism.club',
     site_tagline: 'Bangladesh Entrepreneur Ecosystem',
     logo_url: '',
     favicon_url: '',
-    footer_text: '© 2024 entrepreneurs.bd. All rights reserved.',
+    footer_text: '© 2024 bhutourism.club. All rights reserved.',
     contact_email: '',
     contact_phone: '',
     address: '',
@@ -25,7 +25,7 @@ const AdminSettings = () => {
     twitter: '',
     linkedin: '',
     youtube: '',
-    seo_title: 'entrepreneurs.bd - Bangladesh Entrepreneur Ecosystem',
+    seo_title: 'bhutourism.club - Bangladesh Entrepreneur Ecosystem',
     seo_description: 'Connect with entrepreneurs, discover startups, and access resources for business growth in Bangladesh.',
     google_analytics_id: '',
   });
@@ -89,7 +89,7 @@ const AdminSettings = () => {
           <h1 className="text-2xl font-bold text-stone-900">Site Settings</h1>
           <p className="text-stone-500">Configure your site's global settings</p>
         </div>
-        <Button onClick={handleSave} disabled={saving || loading} className="bg-emerald-900 hover:bg-emerald-800">
+        <Button onClick={handleSave} disabled={saving || loading} className="bg-secondary hover:bg-secondary">
           {saving ? (
             <>
               <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -116,7 +116,7 @@ const AdminSettings = () => {
         </TabsList>
 
         {loading && (
-          <div className="flex items-center gap-2 p-4 bg-emerald-50 text-emerald-800 rounded-lg animate-pulse border border-emerald-100">
+          <div className="flex items-center gap-2 p-4 bg-stone-50 text-secondary rounded-lg animate-pulse border border-primary">
             <Loader2 className="w-4 h-4 animate-spin" />
             <span className="text-sm font-medium">Fetching settings from database...</span>
           </div>
@@ -196,7 +196,7 @@ const AdminSettings = () => {
                   type="email"
                   value={settings.contact_email}
                   onChange={(e) => handleChange('contact_email', e.target.value)}
-                  placeholder="hello@entrepreneurs.bd"
+                  placeholder="hello@bhutourism.club"
                 />
               </div>
               <div className="space-y-2">
@@ -464,7 +464,7 @@ const AdminSettings = () => {
                       toast.error('Failed to create snippet');
                     }
                   }}
-                  className="bg-emerald-900 hover:bg-emerald-800"
+                  className="bg-secondary hover:bg-secondary"
                 >
                   <Plus className="w-4 h-4 mr-2" /> Add Snippet
                 </Button>
@@ -478,7 +478,7 @@ const AdminSettings = () => {
               ) : (
                 <div className="space-y-3">
                   {snippets.map((snippet) => (
-                    <div key={snippet.id} className={`p-4 rounded-lg border ${snippet.enabled !== false ? 'border-emerald-200 bg-emerald-50/30' : 'border-stone-200 bg-stone-50 opacity-60'}`}>
+                    <div key={snippet.id} className={`p-4 rounded-lg border ${snippet.enabled !== false ? 'border-secondary bg-stone-50/30' : 'border-stone-200 bg-stone-50 opacity-60'}`}>
                       {editingSnippetId === snippet.id ? (
                         <div className="space-y-3">
                           <div className="grid grid-cols-2 gap-3">
@@ -496,7 +496,7 @@ const AdminSettings = () => {
                                 setEditingSnippetId(null);
                                 loadSnippets();
                               } catch (err) { toast.error('Failed to update'); }
-                            }} className="bg-emerald-600">Save</Button>
+                            }} className="bg-secondary">Save</Button>
                             <Button size="sm" variant="outline" onClick={() => setEditingSnippetId(null)}>Cancel</Button>
                           </div>
                         </div>
@@ -519,10 +519,10 @@ const AdminSettings = () => {
                                   loadSnippets();
                                 } catch (err) { toast.error('Failed to toggle'); }
                               }}
-                              className="text-stone-400 hover:text-emerald-600"
+                              className="text-stone-400 hover:text-secondary"
                               title={snippet.enabled !== false ? 'Disable' : 'Enable'}
                             >
-                              {snippet.enabled !== false ? <ToggleRight className="w-5 h-5 text-emerald-600" /> : <ToggleLeft className="w-5 h-5" />}
+                              {snippet.enabled !== false ? <ToggleRight className="w-5 h-5 text-secondary" /> : <ToggleLeft className="w-5 h-5" />}
                             </button>
                             <button onClick={() => { setEditingSnippetId(snippet.id); setEditSnippet(snippet); }} className="text-stone-400 hover:text-stone-700" title="Edit">
                               <Code className="w-4 h-4" />

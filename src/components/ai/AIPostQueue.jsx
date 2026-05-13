@@ -106,7 +106,7 @@ export const AIPostQueue = ({ refreshTrigger }) => {
     const colors = {
       draft: 'bg-stone-100 text-stone-700',
       scheduled: 'bg-blue-100 text-blue-700',
-      published: 'bg-emerald-100 text-emerald-700',
+      published: 'bg-primary text-secondary',
       failed: 'bg-red-100 text-red-700',
     };
     return colors[status] || colors.draft;
@@ -125,7 +125,7 @@ export const AIPostQueue = ({ refreshTrigger }) => {
             }}
             className={`px-4 py-2 rounded-lg capitalize font-medium transition ${
               statusFilter === status
-                ? 'bg-emerald-600 text-white'
+                ? 'bg-secondary text-white'
                 : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
             }`}
           >
@@ -249,7 +249,7 @@ export const AIPostQueue = ({ refreshTrigger }) => {
                 onClick={() => setCurrentPage(page)}
                 className={`w-8 h-8 rounded text-sm font-medium transition ${
                   currentPage === page
-                    ? 'bg-emerald-600 text-white'
+                    ? 'bg-secondary text-white'
                     : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
                 }`}
               >
