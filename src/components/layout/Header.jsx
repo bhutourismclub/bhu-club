@@ -26,6 +26,8 @@ import {
   PenTool,
   MessageCircle,
   Library,
+  Globe,
+  Image as ImageIcon,
   Plus
 } from 'lucide-react';
 
@@ -51,19 +53,21 @@ const Header = () => {
         { href: '/educational-tourism', label: 'Educational Tourism', icon: BookOpen },
         { href: '/heritage-tourism', label: 'Heritage & Culture', icon: Library },
         { href: '/rgsc', label: 'RGSC Development', icon: Building2 },
+        { href: '/events', label: 'Events', icon: FileText },
+        { href: '/innovation', label: 'Innovation', icon: Lightbulb },
       ]
     },
-    { href: '/internships-placements', label: 'Careers', icon: Users },
     {
-      label: 'Engagement',
-      icon: Lightbulb,
+      label: 'Ecosystem',
+      icon: Globe,
       children: [
-        { href: '/events', label: 'Events & Competitions', icon: FileText },
-        { href: '/innovation', label: 'Startup & Innovation', icon: Lightbulb },
-        { href: '/inclusive-tourism', label: 'Inclusive Tourism', icon: Users },
+        { href: '/members', label: 'Members', icon: Users },
+        { href: '/directory', label: 'Directory', icon: Building2 },
+        { href: '/knowledge', label: 'Knowledge Hub', icon: Library },
+        { href: '/internships-placements', label: 'Internships', icon: Users },
       ]
     },
-    { href: '/gallery', label: 'Gallery', icon: FileText },
+    { href: '/gallery', label: 'Gallery', icon: ImageIcon },
     { href: '/blog', label: 'Blog', icon: FileText },
     { href: '/contact', label: 'Contact', icon: Mail },
   ];
@@ -135,7 +139,7 @@ const Header = () => {
           {/* Right side */}
           <div className="flex items-center gap-3">
             <Link to="/join" className="hidden lg:block">
-              <Button variant="outline" className="border-primary/20 text-primary hover:bg-primary/5 gap-2">
+              <Button variant="outline" className="border-primary/20 text-primary hover:bg-primary hover:text-secondary gap-2 transition-all">
                 <Plus className="w-4 h-4" />
                 Join Club
               </Button>

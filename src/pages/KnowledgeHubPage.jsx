@@ -53,14 +53,14 @@ const KnowledgeHubPage = () => {
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-stone-200 mb-6 shadow-sm">
               <BookOpen className="w-4 h-4 text-secondary" />
-              <span className="text-sm font-medium text-secondary">Entrepreneurs Hub Resources</span>
+              <span className="text-sm font-medium text-secondary">Tourism Knowledge Hub Resources</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 mb-6">
-              Business Knowledge Hub
+              Tourism Knowledge Hub
             </h1>
             <p className="text-lg text-stone-600 leading-relaxed">
-              Your complete resource library for building and growing a successful business.
-              From startup basics to scaling strategies — everything entrepreneurs need in one place.
+              Your complete resource library for building and growing a successful career in tourism.
+              From heritage basics to leadership strategies — everything members need in one place.
             </p>
           </div>
         </div>
@@ -161,19 +161,19 @@ const KnowledgeHubPage = () => {
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
-                Start Your Entrepreneur Journey
+                Start Your Tourism Journey
               </h2>
               <p className="text-primary">
-                New to entrepreneurship? Follow this recommended path to build your foundation
+                New to the tourism ecosystem? Follow this recommended path to build your foundation
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {[
-                { num: 1, title: "What is Entrepreneurship", href: "/knowledge/what-is-entrepreneurship" },
-                { num: 2, title: "Entrepreneurial Mindset", href: "/knowledge/entrepreneurial-mindset" },
-                { num: 3, title: "Business Models", href: "/knowledge/business-models" },
-                { num: 4, title: "Challenges & Risks", href: "/knowledge/challenges-risks" },
+                { num: 1, title: "What is Heritage Tourism", href: "/knowledge/what-is-tourism" },
+                { num: 2, title: "Tourism Leadership Mindset", href: "/knowledge/leadership-mindset" },
+                { num: 3, title: "Cultural Ecosystems", href: "/knowledge/cultural-ecosystems" },
+                { num: 4, title: "Ethics & Preservation", href: "/knowledge/ethics-preservation" },
               ].map((step) => (
                 <Link
                   key={step.num}
@@ -217,8 +217,7 @@ const KnowledgeHubPage = () => {
               </Link>
               <Link to="/resources/faqs">
                 <Button
-                  variant="outline"
-                  className="border-secondary text-secondary hover:bg-stone-50 min-w-[180px]"
+                  className="bg-transparent border border-secondary text-secondary hover:bg-secondary hover:text-white min-w-[180px] transition-colors"
                 >
                   Browse FAQs
                 </Button>

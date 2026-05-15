@@ -57,8 +57,8 @@ const FAQsPage = () => {
               Frequently Asked Questions
             </h1>
             <p className="text-lg text-stone-600 leading-relaxed max-w-2xl mx-auto">
-              Answers to common questions about entrepreneurship, business fundamentals,
-              and the challenges of starting and growing a business.
+              Answers to common questions about tourism, heritage promotion,
+              and the BHU Tourism Club ecosystem.
             </p>
           </div>
         </div>
@@ -114,8 +114,7 @@ const FAQsPage = () => {
               </Link>
               <Link to="/knowledge">
                 <Button
-                  variant="outline"
-                  className="border-secondary text-secondary hover:bg-stone-50 min-w-[160px]"
+                  className="bg-transparent border border-secondary text-secondary hover:bg-secondary hover:text-white min-w-[160px] transition-colors"
                 >
                   Explore Knowledge Hub
                 </Button>

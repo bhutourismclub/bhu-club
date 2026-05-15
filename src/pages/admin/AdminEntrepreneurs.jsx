@@ -144,13 +144,13 @@ const AdminEntrepreneurs = () => {
     <div data-testid="admin-entrepreneurs">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-2xl font-bold text-stone-900">Entrepreneur Profiles</h1>
-          <p className="text-stone-500">Manage and approve entrepreneur profiles</p>
+          <h1 className="text-2xl font-bold text-stone-900">Member Profiles</h1>
+          <p className="text-stone-500">Manage and approve member profiles</p>
         </div>
         <Button asChild className="bg-secondary group">
           <Link to="/admin/content-editor?type=entrepreneurs">
             <Plus className="w-4 h-4 mr-2 group-hover:rotate-90 transition-transform" />
-            Add New Profile
+            Add New Member
           </Link>
         </Button>
       </div>
@@ -196,7 +196,7 @@ const AdminEntrepreneurs = () => {
           ) : profiles.length === 0 ? (
             <div className="text-center py-16">
               <Users className="w-16 h-16 text-stone-300 mx-auto mb-4" />
-              <p className="text-lg text-stone-500">No profiles found</p>
+              <p className="text-lg text-stone-500">No members found</p>
             </div>
           ) : (
             <Table>
@@ -247,11 +247,11 @@ const AdminEntrepreneurs = () => {
                           <DropdownMenuItem asChild>
                             <Link to={`/admin/content-editor?type=entrepreneurs&id=${profile.id}`} className="flex items-center gap-2">
                               <Pencil className="w-4 h-4" />
-                              Edit Profile
+                              Edit Member
                             </Link>
                           </DropdownMenuItem>
                           <DropdownMenuItem asChild>
-                            <Link to={`/entrepreneurs/${profile.slug}`} target="_blank" className="flex items-center gap-2">
+                            <Link to={`/members/${profile.slug}`} target="_blank" className="flex items-center gap-2">
                               <Eye className="w-4 h-4" />
                               View Public
                             </Link>
@@ -290,9 +290,9 @@ const AdminEntrepreneurs = () => {
       <AlertDialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Profile?</AlertDialogTitle>
+            <AlertDialogTitle>Delete Member?</AlertDialogTitle>
             <AlertDialogDescription>
-              This action cannot be undone. This will permanently delete the entrepreneur profile.
+              This action cannot be undone. This will permanently delete the member profile.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

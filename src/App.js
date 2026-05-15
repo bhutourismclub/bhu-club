@@ -52,6 +52,7 @@ const RGSCPage = lazy(() => import('./pages/Stubs').then(m => ({ default: m.RGSC
 const InclusiveTourismPage = lazy(() => import('./pages/Stubs').then(m => ({ default: m.InclusiveTourismPage })));
 const GalleryPage = lazy(() => import('./pages/Stubs').then(m => ({ default: m.GalleryPage })));
 const JoinPage = lazy(() => import('./pages/Stubs').then(m => ({ default: m.JoinPage })));
+const CollaborationPage = lazy(() => import('./pages/Stubs').then(m => ({ default: m.CollaborationPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const DisclaimerPage = lazy(() => import('./pages/DisclaimerPage'));
@@ -155,8 +156,8 @@ function AppRoutes() {
       <Route path="/" element={<PublicLayout><Home /></PublicLayout>} />
       <Route path="/blog" element={<PublicLayout><BlogList /></PublicLayout>} />
       <Route path="/blog/:slug" element={<PublicLayout><BlogDetail /></PublicLayout>} />
-      <Route path="/entrepreneurs" element={<PublicLayout><EntrepreneurList /></PublicLayout>} />
-      <Route path="/entrepreneurs/:slug" element={<PublicLayout><EntrepreneurDetail /></PublicLayout>} />
+      <Route path="/members" element={<PublicLayout><EntrepreneurList /></PublicLayout>} />
+      <Route path="/members/:slug" element={<PublicLayout><EntrepreneurDetail /></PublicLayout>} />
       <Route path="/directory" element={<PublicLayout><DirectoryList /></PublicLayout>} />
       <Route path="/directory/:slug" element={<PublicLayout><DirectoryDetail /></PublicLayout>} />
       <Route path="/submit" element={<PublicLayout><SubmissionPage /></PublicLayout>} />
@@ -187,7 +188,7 @@ function AppRoutes() {
         <Route path="authors" element={<AdminAuthors />} />
         <Route path="posts/new" element={<ContentEditorPanel />} />
         <Route path="posts/:id/edit" element={<ContentEditorPanel />} />
-        <Route path="entrepreneurs" element={<AdminEntrepreneurs />} />
+        <Route path="members" element={<AdminEntrepreneurs />} />
         <Route path="directory" element={<AdminDirectory />} />
         <Route path="resources" element={<AdminResources />} />
         <Route path="resources/new" element={<ContentEditorPanel />} />
@@ -255,6 +256,7 @@ function AppRoutes() {
       <Route path="/inclusive-tourism" element={<PublicLayout><InclusiveTourismPage /></PublicLayout>} />
       <Route path="/gallery" element={<PublicLayout><GalleryPage /></PublicLayout>} />
       <Route path="/join" element={<PublicLayout><JoinPage /></PublicLayout>} />
+      <Route path="/collaborate" element={<PublicLayout><CollaborationPage /></PublicLayout>} />
       <Route path="/contact" element={<PublicLayout><ContactPage /></PublicLayout>} />
       <Route path="/privacy" element={<PublicLayout><PrivacyPage /></PublicLayout>} />
       <Route path="/disclaimer" element={<PublicLayout><DisclaimerPage /></PublicLayout>} />
@@ -295,8 +297,8 @@ const UserDashboard = () => {
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div className="bg-white rounded-lg border border-stone-200 p-6">
           <h3 className="font-semibold text-stone-900 mb-2">Your Profile</h3>
-          <p className="text-sm text-stone-600 mb-4">Create or update your entrepreneur profile</p>
-          <a href="/entrepreneurs" className="text-secondary text-sm font-medium hover:underline">
+          <p className="text-sm text-stone-600 mb-4">Create or update your member profile</p>
+          <a href="/members" className="text-secondary text-sm font-medium hover:underline">
             Manage Profile →
           </a>
         </div>

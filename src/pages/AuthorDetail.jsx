@@ -165,7 +165,7 @@ const AuthorDetail = () => {
               <CardContent className="p-6">
                 <h3 className="text-sm font-bold text-stone-900 uppercase tracking-wider mb-4">About Author</h3>
                 <p className="text-stone-600 leading-relaxed text-sm">
-                  {author.bio || "Professional contributor to bhutourism.club, focusing on the growth and development of the Bangladeshi startup ecosystem."}
+                  {author.bio || "Professional contributor to bhutourism.club, focusing on heritage preservation and the development of the Indian tourism ecosystem."}
                 </p>
 
                 <div className="mt-8 space-y-4 pt-6 border-t border-stone-100">

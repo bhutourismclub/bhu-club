@@ -14,10 +14,10 @@ import ImageUploader from '../../components/common/ImageUploader';
 const AdminSettings = () => {
   const [settings, setSettings] = useState({
     site_name: 'bhutourism.club',
-    site_tagline: 'Bangladesh Entrepreneur Ecosystem',
+    site_tagline: 'BHU Tourism & Student Leadership',
     logo_url: '',
     favicon_url: '',
-    footer_text: '© 2024 bhutourism.club. All rights reserved.',
+    footer_text: `© ${new Date().getFullYear()} bhutourism.club. All rights reserved.`,
     contact_email: '',
     contact_phone: '',
     address: '',
@@ -25,8 +25,8 @@ const AdminSettings = () => {
     twitter: '',
     linkedin: '',
     youtube: '',
-    seo_title: 'bhutourism.club - Bangladesh Entrepreneur Ecosystem',
-    seo_description: 'Connect with entrepreneurs, discover startups, and access resources for business growth in Bangladesh.',
+    seo_title: 'BHU Tourism Club - Tourism & Innovation Ecosystem',
+    seo_description: 'Official platform of BHU Tourism Club. Connect with student leaders, discover heritage, and access resources for innovation at Banaras Hindu University.',
     google_analytics_id: '',
   });
   const [loading, setLoading] = useState(true);
@@ -58,7 +58,15 @@ const AdminSettings = () => {
   const loadSettings = async () => {
     try {
       const res = await settingsAPI.get();
-      setSettings(prev => ({ ...prev, ...res.data }));
+      const currentYear = new Date().getFullYear();
+      let dbSettings = res.data || {};
+      
+      // Dynamically update copyright year if it's still 2024
+      if (dbSettings.footer_text && dbSettings.footer_text.includes('2024')) {
+        dbSettings.footer_text = dbSettings.footer_text.replace('2024', currentYear.toString());
+      }
+      
+      setSettings(prev => ({ ...prev, ...dbSettings }));
     } catch (error) {
       console.error('Failed to load settings:', error);
     } finally {
@@ -220,7 +228,7 @@ const AdminSettings = () => {
                   id="address"
                   value={settings.address}
                   onChange={(e) => handleChange('address', e.target.value)}
-                  placeholder="123 Business Street, Dhaka, Bangladesh"
+                  placeholder="Banaras Hindu University, Varanasi, India"
                   rows={3}
                 />
               </div>
@@ -244,7 +252,7 @@ const AdminSettings = () => {
                   id="facebook"
                   value={settings.facebook}
                   onChange={(e) => handleChange('facebook', e.target.value)}
-                  placeholder="https://facebook.com/entrepreneursbd"
+                  placeholder="https://facebook.com/bhutourismclub"
                 />
               </div>
               <div className="space-y-2">
@@ -256,7 +264,7 @@ const AdminSettings = () => {
                   id="twitter"
                   value={settings.twitter}
                   onChange={(e) => handleChange('twitter', e.target.value)}
-                  placeholder="https://twitter.com/entrepreneursbd"
+                  placeholder="https://twitter.com/bhutourismclub"
                 />
               </div>
               <div className="space-y-2">
@@ -268,7 +276,7 @@ const AdminSettings = () => {
                   id="linkedin"
                   value={settings.linkedin}
                   onChange={(e) => handleChange('linkedin', e.target.value)}
-                  placeholder="https://linkedin.com/company/entrepreneursbd"
+                  placeholder="https://linkedin.com/company/bhutourismclub"
                 />
               </div>
               <div className="space-y-2">
@@ -280,7 +288,7 @@ const AdminSettings = () => {
                   id="youtube"
                   value={settings.youtube}
                   onChange={(e) => handleChange('youtube', e.target.value)}
-                  placeholder="https://youtube.com/@entrepreneursbd"
+                  placeholder="https://youtube.com/@bhutourismclub"
                 />
               </div>
             </CardContent>

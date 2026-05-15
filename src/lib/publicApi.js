@@ -39,21 +39,20 @@ const publicAPI = {
   },
 
   /**
-   * Get a presigned upload URL for guests
+   * Get signed upload parameters for Cloudinary
    */
-  getUploadUrl: async (fileName, contentType, turnstileToken) => {
-    const response = await fetch(`${API_BASE}?action=get-upload-url`, {
+  getUploadParams: async (turnstileToken) => {
+    const response = await fetch(`${API_BASE}?action=get-upload-params`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ 
-        action: 'get-upload-url', 
-        turnstileToken, 
-        fileData: { fileName, contentType } 
+        action: 'get-upload-params', 
+        turnstileToken
       }),
     });
     if (!response.ok) {
       const error = await response.json();
-      throw new Error(error.error || 'Failed to get upload URL');
+      throw new Error(error.error || 'Failed to get upload parameters');
     }
     return await response.json();
   },

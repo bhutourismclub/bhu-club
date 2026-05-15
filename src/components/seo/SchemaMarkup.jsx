@@ -37,11 +37,11 @@ export const getOrganizationSchema = (settings = {}) => ({
   name: settings.site_name || 'bhutourism.club',
   url: window.location.origin,
   logo: settings.logo_url || `${window.location.origin}/logo.png`,
-  description: settings.seo_description || "Bangladesh's leading platform connecting entrepreneurs, startups, and businesses.",
+  description: settings.seo_description || "India's leading university platform connecting heritage, tourism, and student leadership.",
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Dhaka',
-    addressCountry: 'BD'
+    addressLocality: 'Varanasi',
+    addressCountry: 'IN'
   },
   sameAs: [
     settings.facebook,
@@ -95,7 +95,7 @@ export const getPersonSchema = (profile, baseUrl = window.location.origin) => ({
   address: {
     '@type': 'PostalAddress',
     addressLocality: profile.city || '',
-    addressCountry: profile.country || 'Bangladesh'
+    addressCountry: profile.country || 'India'
   },
   url: profile.website || `${baseUrl}/entrepreneurs/${profile.slug}`,
   sameAs: [
@@ -119,7 +119,7 @@ export const getLocalBusinessSchema = (listing, baseUrl = window.location.origin
     '@type': 'PostalAddress',
     streetAddress: listing.address || '',
     addressLocality: listing.city || '',
-    addressCountry: listing.country || 'Bangladesh'
+    addressCountry: listing.country || 'India'
   }
 });
 

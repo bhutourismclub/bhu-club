@@ -100,34 +100,28 @@ const ImageUploader = ({
     }
   };
 
-  const uploadFileToCloudflare = async (file) => {
-    const token = await auth.currentUser?.getIdToken();
-    if (!token) throw new Error('You must be logged in to upload images');
+  const uploadFileToCloudinary = async (file) => {
+    const { signature, timestamp, cloudName, apiKey, folder } = await mediaAPI.getUploadParams();
+    
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('api_key', apiKey);
+    formData.append('timestamp', timestamp);
+    formData.append('signature', signature);
+    formData.append('folder', folder);
 
-    const response = await fetch('/api/media-handler?action=upload', {
+    const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
-      },
-      body: JSON.stringify({
-        fileName: file.name,
-        fileType: entityType,
-        contentType: file.type
-      })
+      body: formData
     });
 
-    if (!response.ok) throw new Error('Failed to get upload URL');
-    const { uploadUrl, publicUrl } = await response.json();
-
-    const uploadRes = await fetch(uploadUrl, {
-      method: 'PUT',
-      body: file,
-      headers: { 'Content-Type': file.type }
-    });
-
-    if (!uploadRes.ok) throw new Error('Cloudflare upload failed');
-    return { publicUrl };
+    if (!response.ok) {
+      const err = await response.json();
+      throw new Error(err.error?.message || 'Cloudinary upload failed');
+    }
+    
+    const result = await response.json();
+    return { publicUrl: result.secure_url, publicId: result.public_id };
   };
 
   const deepExtractImages = (obj, foundUrls = new Set()) => {
@@ -331,7 +325,7 @@ const ImageUploader = ({
       const blob = await response.blob();
       const file = new File([blob], `edited-${Date.now()}.png`, { type: 'image/png' });
 
-      const { publicUrl } = await uploadFileToCloudflare(file);
+      const { publicUrl } = await uploadFileToCloudinary(file);
       try {
         await mediaAPI.create({
           url: publicUrl,
@@ -370,18 +364,18 @@ const ImageUploader = ({
 
   const syncGallery = async () => {
     setMediaLoading(true);
-    toast.info('Directly listing Cloudflare R2 bucket...');
+    toast.info('Directly listing Cloudinary bucket...');
     try {
       // 1. Get current media URLs to avoid duplicates
       const currentRes = await mediaAPI.list({ noSort: true });
       const existingUrls = new Set((currentRes.data || []).map(m => m.url));
       console.log(`Current items in gallery: ${existingUrls.size}`);
 
-      // 2. Fetch ALL resources directly from Cloudflare R2
-      console.log('Crawling R2 Bucket...');
-      const r2Res = await mediaAPI.listR2();
+      // 2. Fetch ALL resources directly from Cloudinary
+      console.log('Crawling Cloudinary Bucket...');
+      const r2Res = await mediaAPI.listMedia();
       const r2Items = r2Res.data || [];
-      console.log(`Found ${r2Items.length} total objects in R2 bucket.`);
+      console.log(`Found ${r2Items.length} total objects in Cloudinary bucket.`);
       
       const imagesToTrack = r2Items.filter(item => !existingUrls.has(item.url));
       console.log(`Unique NEW images found in bucket: ${imagesToTrack.length}`);
@@ -411,11 +405,11 @@ const ImageUploader = ({
         // Fallback: If bucket is empty or all synced, check if any legacy post images are missing
         toast.info('Bucket synced. Checking for legacy post images...');
         // ... (can keep original scraper as fallback if needed)
-        toast.success('Your library is fully synchronized with Cloudflare!');
+        toast.success('Your library is fully synchronized with Cloudinary!');
       }
     } catch (err) {
       console.error('Bucket sync failed:', err);
-      toast.error('Could not connect to Cloudflare R2 bucket.');
+      toast.error('Could not connect to Cloudinary bucket.');
     } finally {
       setMediaLoading(false);
     }
@@ -441,7 +435,7 @@ const ImageUploader = ({
         return;
       }
 
-      const { publicUrl } = await uploadFileToCloudflare(file);
+      const { publicUrl } = await uploadFileToCloudinary(file);
 
       // 1. Set local state for preview
       setPreviewUrl(publicUrl);
@@ -459,7 +453,7 @@ const ImageUploader = ({
           uploaderId: auth.currentUser?.uid
         });
       } catch (trackError) {
-        console.warn('Image uploaded to R2 but failed to track in Firestore:', trackError);
+        console.warn('Image uploaded to Cloudinary but failed to track in Firestore:', trackError);
       }
 
       // 3. Notify parent immediately
@@ -494,7 +488,7 @@ const ImageUploader = ({
       const key = selectedDeleteItem.key || parseR2KeyFromUrl(selectedDeleteItem.url);
 
       if (key) {
-        await mediaAPI.deleteR2(key);
+        await mediaAPI.deleteMedia(key);
       }
 
       if (selectedDeleteItem.id) {
@@ -505,7 +499,7 @@ const ImageUploader = ({
         setPreviewUrl('');
       }
 
-      toast.success('Image deleted from library and Cloudflare R2');
+      toast.success('Image deleted from library and Cloudinary');
       setSelectedDeleteItem(null);
       loadMedia();
     } catch (error) {

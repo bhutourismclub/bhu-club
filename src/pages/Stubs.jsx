@@ -1,8 +1,11 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Card, CardContent } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
 import { SEO } from '../components/SEO';
+import { Input } from '../components/ui/input';
+import { Textarea } from '../components/ui/textarea';
 import { 
   Trophy, 
   Target, 
@@ -153,23 +156,71 @@ export const JoinPage = () => (
       <Card className="p-10">
         <h2 className="text-2xl font-bold mb-8">Membership Application</h2>
         <div className="space-y-6">
-          <div className="flex gap-4 p-4 border border-stone-100 rounded-xl hover:border-primary transition-colors cursor-pointer">
+          <Link to="/submit" className="flex gap-4 p-4 border border-stone-100 rounded-xl hover:border-primary transition-colors cursor-pointer group">
             <UserPlus className="text-primary" />
             <div>
-              <p className="font-bold">Student Membership</p>
+              <p className="font-bold group-hover:text-primary transition-colors">Student Membership</p>
               <p className="text-sm text-stone-500">For currently enrolled BHU students.</p>
             </div>
-          </div>
-          <div className="flex gap-4 p-4 border border-stone-100 rounded-xl hover:border-primary transition-colors cursor-pointer">
+          </Link>
+          <Link to="/submit" className="flex gap-4 p-4 border border-stone-100 rounded-xl hover:border-primary transition-colors cursor-pointer group">
             <ShieldCheck className="text-secondary" />
             <div>
-              <p className="font-bold">Campus Ambassador</p>
+              <p className="font-bold group-hover:text-secondary transition-colors">Campus Ambassador</p>
               <p className="text-sm text-stone-500">Lead the club initiatives in your department.</p>
             </div>
-          </div>
-          <Button className="w-full bg-primary h-14 rounded-xl font-bold text-lg mt-8">Apply Now</Button>
+          </Link>
+          <Link to="/submit">
+            <Button className="w-full bg-primary hover:bg-primary/90 text-white h-14 rounded-xl font-bold text-lg mt-8">Apply Now</Button>
+          </Link>
         </div>
       </Card>
     </section>
   </div>
 );
+
+// Collaboration Inquiry Page
+export const CollaborationPage = () => (
+  <div className="bg-stone-50 min-h-screen">
+    <SEO title="Collaboration Inquiry | BHU Tourism Club" />
+    <PageHeader badge="Partnerships" title="Collaborate with BHU Tourism Club" subtitle="Let's build the future of Indian heritage tourism together." variant="primary" />
+    <section className="py-20 max-w-4xl mx-auto px-4">
+      <Card className="p-10 md:p-16">
+        <div className="flex items-center gap-4 mb-8">
+          <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center text-secondary">
+            <Send className="w-6 h-6" />
+          </div>
+          <h2 className="text-3xl font-bold">Inquiry Form</h2>
+        </div>
+        <form className="space-y-6">
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="space-y-2">
+              <label className="text-sm font-bold text-stone-700">Organization Name</label>
+              <Input placeholder="e.g. Tourism Board, NGO, Startup" />
+            </div>
+            <div className="space-y-2">
+              <label className="text-sm font-bold text-stone-700">Contact Person</label>
+              <Input placeholder="Your full name" />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <label className="text-sm font-bold text-stone-700">Collaboration Type</label>
+            <select className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 h-12 text-sm focus:ring-secondary">
+              <option>Event Partnership</option>
+              <option>Sponsorship</option>
+              <option>Knowledge Exchange</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div className="space-y-2">
+            <label className="text-sm font-bold text-stone-700">Message</label>
+            <Textarea placeholder="How can we work together?" rows={5} />
+          </div>
+          <Button className="w-full bg-secondary text-white h-14 rounded-xl font-bold text-lg mt-4 shadow-xl shadow-secondary/20">Submit Inquiry</Button>
+        </form>
+      </Card>
+    </section>
+  </div>
+);
+
+

@@ -130,8 +130,8 @@ const SubmissionPage = () => {
   const handleLSubmit = async (e) => {
     e.preventDefault();
     if (!turnstileToken) return toast.error('Please complete the Captcha');
-    if (!lData.business_name) return toast.error('Business Name is required');
-    if (!lData.logo) return toast.error('Company Logo URL is required');
+    if (!lData.business_name) return toast.error('Ambassador Team Name is required');
+    if (!lData.logo) return toast.error('Ambassador Logo URL is required');
     if (!lData.contact_email) return toast.error('Private Contact Email is required for moderation');
 
     setLoading(true);
@@ -160,7 +160,7 @@ const SubmissionPage = () => {
     <div className="min-h-screen bg-stone-50 py-10 sm:py-16 px-4">
       <SEO 
         title="Apply to be Listed - BHU Tourism Club" 
-        description="Share your journey or list your business in Bangladesh's premier member directory."
+        description="Share your journey or list your initiatives in BHU's premier community directory."
       />
 
       <div className="max-w-5xl mx-auto overflow-x-hidden">
@@ -172,7 +172,7 @@ const SubmissionPage = () => {
             Apply to be <span className="text-secondary">Listed</span>
           </h1>
           <p className="text-base sm:text-xl text-stone-600 max-w-2xl mx-auto leading-relaxed font-medium">
-            Join the most comprehensive directory of startups and visionaries in Bangladesh.
+            Join the official BHU Tourism Club ecosystem. Apply for membership or become an ambassador.
           </p>
         </div>
 
@@ -184,14 +184,14 @@ const SubmissionPage = () => {
                 className="flex-1 rounded-lg sm:rounded-xl px-2 sm:px-10 py-3 sm:py-4 data-[state=active]:bg-white data-[state=active]:text-secondary data-[state=active]:shadow-lg text-stone-500 font-bold text-xs sm:text-sm transition-all"
               >
                 <User className="hidden sm:inline w-4 h-4 mr-2" />
-                Founder Spotlight
+                Student Membership
               </TabsTrigger>
               <TabsTrigger 
                 value="listing" 
                 className="flex-1 rounded-lg sm:rounded-xl px-2 sm:px-10 py-3 sm:py-4 data-[state=active]:bg-white data-[state=active]:text-secondary data-[state=active]:shadow-lg text-stone-500 font-bold text-xs sm:text-sm transition-all"
               >
                 <Building2 className="hidden sm:inline w-4 h-4 mr-2" />
-                Directory
+                Campus Ambassador
               </TabsTrigger>
             </TabsList>
           </div>
@@ -202,19 +202,19 @@ const SubmissionPage = () => {
               <div className="hidden lg:block space-y-6">
                 <Card className="bg-secondary text-white border-none rounded-[2.5rem] p-10 shadow-2xl shadow-secondary/40">
                   <Rocket className="w-12 h-12 text-secondary mb-8" />
-                  <h2 className="text-3xl font-black mb-6">Forge Your Legend</h2>
+                  <h2 className="text-3xl font-black mb-6">Join the Club</h2>
                   <p className="text-primary/70 text-sm leading-relaxed mb-10 font-medium">
-                    Your personal growth inspires thousands. Tell us the story behind the founder.
+                    Student Membership: For currently enrolled BHU students.
                   </p>
                   <div className="space-y-6">
                     {[
-                      { icon: Star, text: 'Personal Branding' },
-                      { icon: Users, text: 'Network Growth' },
-                      { icon: Trophy, text: 'Investor Visibility' }
+                      { icon: Star, text: 'Skill Development' },
+                      { icon: Users, text: 'Student Networking' },
+                      { icon: Trophy, text: 'Career Opportunities' }
                     ].map((item, i) => (
-                      <div key={i} className="flex items-center gap-4 text-primary/90 text-sm">
-                        <div className="w-8 h-8 rounded-full bg-secondary/50 flex items-center justify-center">
-                          <item.icon className="w-4 h-4 text-secondary" />
+                      <div key={i} className="flex items-center gap-4 text-white/90 text-sm">
+                        <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+                          <item.icon className="w-4 h-4 text-primary" />
                         </div>
                         <span className="font-bold">{item.text}</span>
                       </div>
@@ -239,7 +239,7 @@ const SubmissionPage = () => {
                           <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Full Name *</label>
                           <p className="text-[10px] text-stone-500 ml-1 mb-1 font-medium leading-tight">Your legal name or the name you are professionally known as.</p>
                           <Input 
-                            placeholder="e.g. Nasir Uddin" 
+                            placeholder="e.g. Rahul Sharma" 
                             className="bg-stone-50 border-stone-200 h-12 sm:h-14 rounded-xl focus:ring-secondary"
                             value={pData.name}
                             onChange={(e) => setPData({...pData, name: e.target.value})}
@@ -247,10 +247,10 @@ const SubmissionPage = () => {
                           />
                         </div>
                         <div className="space-y-3">
-                          <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Designation *</label>
-                          <p className="text-[10px] text-stone-500 ml-1 mb-1 font-medium leading-tight">Your official title or primary role (e.g., Founder, CEO).</p>
+                          <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Current Status *</label>
+                          <p className="text-[10px] text-stone-500 ml-1 mb-1 font-medium leading-tight">Your role (e.g., Student, PG Scholar, Research Fellow).</p>
                           <Input 
-                            placeholder="e.g. Managing Director" 
+                            placeholder="e.g. Undergrad Student" 
                             className="bg-stone-50 border-stone-200 h-12 sm:h-14 rounded-xl"
                             value={pData.designation}
                             onChange={(e) => setPData({...pData, designation: e.target.value})}
@@ -260,9 +260,9 @@ const SubmissionPage = () => {
                       </div>
 
                       <div className="space-y-3">
-                        <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Company Name *</label>
+                        <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Department / Faculty *</label>
                         <Input 
-                          placeholder="Your organization" 
+                          placeholder="e.g. Faculty of Social Sciences" 
                           className="bg-stone-50 border-stone-200 h-12 sm:h-14 rounded-xl"
                           value={pData.company_name}
                           onChange={(e) => setPData({...pData, company_name: e.target.value})}
@@ -335,8 +335,8 @@ const SubmissionPage = () => {
 
                       <div className="space-y-6">
                         <div className="flex flex-col gap-1 mb-2">
-                          <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Detailed Journey (Content)</label>
-                          <p className="text-xs text-stone-500 ml-1">Share the full story of your memberial journey. Mention early struggles, major milestones, key pivots, and what drives you. Use headings (H2, H3) to structure your story.</p>
+                          <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">About You</label>
+                          <p className="text-xs text-stone-500 ml-1">Tell us about your background, interests in tourism, and why you want to join the BHU Tourism Club.</p>
                         </div>
                         <PublicRichEditor 
                           value={pData.content}
@@ -432,7 +432,7 @@ const SubmissionPage = () => {
                         <div className="space-y-3">
                           <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Contact Phone</label>
                           <Input 
-                            placeholder="+880 xxxxxxxxxx" 
+                            placeholder="+91 xxxxxxxxxx" 
                             className="bg-white border-stone-200 h-12 sm:h-14 rounded-xl"
                             value={pData.contact_phone}
                             onChange={(e) => setPData({...pData, contact_phone: e.target.value})}
@@ -463,19 +463,19 @@ const SubmissionPage = () => {
               <div className="hidden lg:block space-y-6">
                 <Card className="bg-[#121c17] text-white border-none rounded-[2.5rem] p-10 shadow-2xl shadow-stone-900/40">
                   <Building2 className="w-12 h-12 text-secondary mb-8" />
-                  <h2 className="text-3xl font-black mb-6">Scale Higher</h2>
+                  <h2 className="text-3xl font-black mb-6">Lead Initiatives</h2>
                   <p className="text-primary/70 text-sm leading-relaxed mb-10 font-medium">
-                    List your company in Bangladesh&apos;s digital phonebook for the new generation.
+                    Campus Ambassador: Lead the club initiatives in your department.
                   </p>
                   <div className="space-y-6">
                     {[
-                      { icon: Globe, text: 'Digital Presence' },
-                      { icon: CheckCircle, text: 'Verified Status' },
-                      { icon: Mail, text: 'Direct Leads' }
+                      { icon: Globe, text: 'Campus Leadership' },
+                      { icon: CheckCircle, text: 'Event Management' },
+                      { icon: Mail, text: 'Industry Exposure' }
                     ].map((item, i) => (
-                      <div key={i} className="flex items-center gap-4 text-primary/90 text-sm">
-                        <div className="w-8 h-8 rounded-full bg-stone-800/50 flex items-center justify-center">
-                          <item.icon className="w-4 h-4 text-secondary" />
+                      <div key={i} className="flex items-center gap-4 text-white/90 text-sm">
+                        <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+                          <item.icon className="w-4 h-4 text-primary" />
                         </div>
                         <span className="font-bold">{item.text}</span>
                       </div>
@@ -491,15 +491,15 @@ const SubmissionPage = () => {
                     <CardContent className="p-6 sm:p-12 space-y-8 sm:space-y-10">
                       <SectionTitle 
                         icon={Building2} 
-                        title="Company Basics" 
-                        subtitle="Essential identity for your business listing." 
+                        title="Ambassador Identity" 
+                        subtitle="Primary details for your ambassador team or department representation." 
                       />
                       
                       <div className="space-y-3">
-                        <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Business Name *</label>
-                        <p className="text-[10px] text-stone-500 ml-1 mb-1 font-medium leading-tight">The legally registered or commonly known public name of your company.</p>
+                        <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Representation Name *</label>
+                        <p className="text-[10px] text-stone-500 ml-1 mb-1 font-medium leading-tight">Name of the ambassador team or department you represent.</p>
                         <Input 
-                          placeholder="e.g. NextGen BD" 
+                          placeholder="e.g. Arts Faculty Ambassador Team" 
                           className="bg-stone-50 border-stone-200 h-12 sm:h-14 rounded-xl"
                           value={lData.business_name}
                           onChange={(e) => setLData({...lData, business_name: e.target.value})}
@@ -509,20 +509,20 @@ const SubmissionPage = () => {
 
                       <div className="grid sm:grid-cols-2 gap-6 sm:gap-8">
                         <div className="space-y-3">
-                          <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Category</label>
-                          <p className="text-[10px] text-stone-500 ml-1 mb-1 font-medium leading-tight">The specific niche your business serves (e.g., E-commerce, Logistics).</p>
+                          <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Domain / Focus</label>
+                          <p className="text-[10px] text-stone-500 ml-1 mb-1 font-medium leading-tight">The specific domain or focus area (e.g., Culture, Heritage, Digital).</p>
                           <Input 
-                            placeholder="e.g. E-commerce" 
+                            placeholder="e.g. Cultural Heritage" 
                             className="bg-stone-50 border-stone-200 h-12 sm:h-14 rounded-xl"
                             value={lData.category}
                             onChange={(e) => setLData({...lData, category: e.target.value})}
                           />
                         </div>
                         <div className="space-y-3">
-                          <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Industry</label>
-                          <p className="text-[10px] text-stone-500 ml-1 mb-1 font-medium leading-tight">Your broader market sector (e.g., Technology, Retail).</p>
+                          <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Sector</label>
+                          <p className="text-[10px] text-stone-500 ml-1 mb-1 font-medium leading-tight">The academic or industrial sector (e.g., Hospitality, History).</p>
                           <Input 
-                            placeholder="e.g. Technology" 
+                            placeholder="e.g. Hospitality" 
                             className="bg-stone-50 border-stone-200 h-12 sm:h-14 rounded-xl"
                             value={lData.industry}
                             onChange={(e) => setLData({...lData, industry: e.target.value})}
@@ -532,20 +532,20 @@ const SubmissionPage = () => {
 
                       <div className="grid sm:grid-cols-2 gap-6 sm:gap-8">
                         <div className="space-y-3">
-                          <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Headquarters</label>
-                          <p className="text-[10px] text-stone-500 ml-1 mb-1 font-medium leading-tight">Primary location of your operations (e.g., Banani, Dhaka).</p>
+                          <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Campus / Department Location</label>
+                          <p className="text-[10px] text-stone-500 ml-1 mb-1 font-medium leading-tight">Primary location of your academic department (e.g., Main Campus, RGSC).</p>
                           <Input 
-                            placeholder="e.g. Gulshan, Dhaka" 
+                            placeholder="e.g. Main Campus, BHU" 
                             className="bg-stone-50 border-stone-200 h-12 sm:h-14 rounded-xl"
                             value={lData.headquarters}
                             onChange={(e) => setLData({...lData, headquarters: e.target.value})}
                           />
                         </div>
                         <div className="space-y-3">
-                          <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Website URL</label>
-                          <p className="text-[10px] text-stone-500 ml-1 mb-1 font-medium leading-tight">Link to your official company website.</p>
+                          <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Official Page URL</label>
+                          <p className="text-[10px] text-stone-500 ml-1 mb-1 font-medium leading-tight">Link to your department or official club page.</p>
                           <Input 
-                            placeholder="https://nextgen.bd" 
+                            placeholder="https://bhutourism.club/about" 
                             className="bg-stone-50 border-stone-200 h-12 sm:h-14 rounded-xl"
                             value={lData.website}
                             onChange={(e) => setLData({...lData, website: e.target.value})}
@@ -580,13 +580,13 @@ const SubmissionPage = () => {
 
                       <div className="grid sm:grid-cols-2 gap-6 sm:gap-8">
                          <div className="space-y-3">
-                          <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Employee Size</label>
+                          <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Team Size</label>
                           <select 
                             className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 h-12 sm:h-14 text-sm font-medium focus:ring-2 focus:ring-secondary/20 focus:border-secondary focus:outline-none transition-all cursor-pointer"
                             value={lData.employee_size}
                             onChange={(e) => setLData({...lData, employee_size: e.target.value})}
                           >
-                            <option value="">Select Size</option>
+                            <option value="">Select Size (Ambassadors/Volunteers)</option>
                             {metadata.employee_sizes.map(s => <option key={s} value={s}>{s}</option>)}
                           </select>
                         </div>
@@ -596,26 +596,26 @@ const SubmissionPage = () => {
 
                   <Card className="rounded-[1.5rem] sm:rounded-[2.5rem] border-none shadow-xl shadow-stone-200/50 overflow-hidden">
                     <CardContent className="p-6 sm:p-12 space-y-8 sm:space-y-10">
-                      <SectionTitle 
-                        icon={Users} 
-                        title="Leadership" 
-                        subtitle="Key people behind the company." 
-                      />
+                        <SectionTitle 
+                          icon={Users} 
+                          title="Leadership Team" 
+                          subtitle="Key people behind the initiative." 
+                        />
 
                       <div className="grid sm:grid-cols-2 gap-6 sm:gap-8">
                         <div className="space-y-3">
-                          <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">CEO Name</label>
+                          <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Coordinator Name</label>
                           <Input 
-                            placeholder="Current CEO" 
+                            placeholder="Student Lead" 
                             className="bg-stone-50 border-stone-200 h-12 sm:h-14 rounded-xl"
                             value={lData.ceo_name}
                             onChange={(e) => setLData({...lData, ceo_name: e.target.value})}
                           />
                         </div>
                         <div className="space-y-3">
-                          <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Founder Name</label>
+                          <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Co-Coordinator / Head</label>
                           <Input 
-                            placeholder="Original Founder" 
+                            placeholder="Secondary contact" 
                             className="bg-stone-50 border-stone-200 h-12 sm:h-14 rounded-xl"
                             value={lData.founder_name}
                             onChange={(e) => setLData({...lData, founder_name: e.target.value})}
@@ -629,8 +629,8 @@ const SubmissionPage = () => {
                     <CardContent className="p-6 sm:p-12 space-y-8 sm:space-y-10">
                       <SectionTitle 
                         icon={Layout} 
-                        title="Brand Assets" 
-                        subtitle="Visual elements for your profile." 
+                        title="Visual Assets" 
+                        subtitle="Logos and banners for your ambassador profile." 
                       />
 
                       <div className="grid sm:grid-cols-2 gap-6 sm:gap-10">
@@ -661,11 +661,11 @@ const SubmissionPage = () => {
                       </div>
 
                       <div className="space-y-3">
-                        <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Short Pitch (Excerpt)</label>
-                        <p className="text-[10px] text-stone-500 ml-1 mb-1 font-medium leading-tight">A powerful 1-2 sentence pitch describing exactly what your business does and its core value proposition. Shown on directory cards.</p>
+                        <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Ambassador Pitch (Excerpt)</label>
+                        <p className="text-[10px] text-stone-500 ml-1 mb-1 font-medium leading-tight">A powerful 1-2 sentence pitch describing exactly what your team does and its core vision. Shown on directory cards.</p>
                         <textarea 
                           className="w-full bg-stone-50 border border-stone-200 rounded-xl focus:ring-2 focus:ring-secondary/20 focus:border-secondary focus:outline-none transition-all min-h-[100px] p-4 text-sm"
-                          placeholder="A quick 1-2 sentence pitch..."
+                          placeholder="A quick 1-2 sentence vision..."
                           value={lData.excerpt}
                           onChange={(e) => setLData({...lData, excerpt: e.target.value})}
                         />
@@ -679,7 +679,7 @@ const SubmissionPage = () => {
                         <PublicRichEditor 
                           value={lData.content}
                           onChange={(html) => setLData({...lData, content: html})}
-                          placeholder="Provide a comprehensive overview of your business, services, and achievements..."
+                          placeholder="Provide a comprehensive overview of your team, activities, and achievements..."
                         />
                       </div>
                     </CardContent>
@@ -689,8 +689,8 @@ const SubmissionPage = () => {
                     <CardContent className="p-6 sm:p-12 space-y-8 sm:space-y-10">
                       <SectionTitle 
                         icon={Globe} 
-                        title="Business Socials" 
-                        subtitle="Public contact info for potential leads." 
+                        title="Ambassador Socials" 
+                        subtitle="Public contact info for student inquiries." 
                       />
 
                       <div className="grid sm:grid-cols-2 gap-6 sm:gap-8">
@@ -700,7 +700,7 @@ const SubmissionPage = () => {
                           </label>
                           <Input 
                             type="email"
-                            placeholder="info@business.bd" 
+                            placeholder="info@bhutourism.club" 
                             className="bg-stone-50 border-stone-200 h-12 sm:h-14 rounded-xl"
                             value={lData.email}
                             onChange={(e) => setLData({...lData, email: e.target.value})}
@@ -711,7 +711,7 @@ const SubmissionPage = () => {
                             <Phone size={14} /> Display Phone
                           </label>
                           <Input 
-                            placeholder="+880 1xxxxxxxxx" 
+                            placeholder="+91 1xxxxxxxxx" 
                             className="bg-stone-50 border-stone-200 h-12 sm:h-14 rounded-xl"
                             value={lData.phone}
                             onChange={(e) => setLData({...lData, phone: e.target.value})}
@@ -780,7 +780,7 @@ const SubmissionPage = () => {
                         <div className="space-y-3">
                           <label className="text-xs sm:text-sm font-bold text-stone-700 ml-1 uppercase tracking-wider">Contact Phone</label>
                           <Input 
-                            placeholder="+880 xxxxxxxxxx" 
+                            placeholder="+91 xxxxxxxxxx" 
                             className="bg-white border-stone-200 h-12 sm:h-14 rounded-xl"
                             value={lData.contact_phone}
                             onChange={(e) => setLData({...lData, contact_phone: e.target.value})}

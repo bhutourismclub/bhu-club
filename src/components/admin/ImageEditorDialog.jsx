@@ -19,7 +19,7 @@ const ImageEditorDialog = ({ open, onOpenChange, onInsert }) => {
                 Media Manager
               </Dialog.Title>
               <Dialog.Description className="sr-only">
-                Upload and manage your images stored on Cloudflare R2.
+                Upload and manage your images stored on Cloudinary.
               </Dialog.Description>
             </div>
             <Dialog.Close asChild>
@@ -48,7 +48,7 @@ const ImageEditorDialog = ({ open, onOpenChange, onInsert }) => {
 
           {/* Footer Info */}
           <div className="px-6 py-3 bg-stone-50 border-t border-stone-100 text-[10px] text-stone-400 text-center">
-            Images are securely stored on Cloudflare R2 and optimized for performance.
+            Images are securely stored on Cloudinary and optimized for performance.
           </div>
         </Dialog.Content>
       </Dialog.Portal>

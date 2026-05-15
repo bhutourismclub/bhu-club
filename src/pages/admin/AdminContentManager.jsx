@@ -60,14 +60,14 @@ const AdminContentManager = () => {
     },
     entrepreneurs: {
       icon: Users,
-      label: 'Entrepreneurs',
-      route: '/entrepreneurs',
+      label: 'Members',
+      route: '/members',
       apiKey: 'profiles',
       fields: ['name', 'photo', 'designation', 'company_name', 'category', 'details', 'social_linkedin', 'social_twitter', 'social_facebook', 'seo_title', 'seo_description']
     },
     directory: {
       icon: MapPin,
-      label: 'Business Directory',
+      label: 'Directory & Partners',
       route: '/directory',
       apiKey: 'listings',
       fields: ['logo', 'business_name', 'founder_name', 'ceo_name', 'category', 'headquarters', 'employee_size', 'details', 'company_page_url', 'life_at_company', 'seo_title', 'seo_description']

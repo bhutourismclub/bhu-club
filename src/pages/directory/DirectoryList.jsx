@@ -109,10 +109,10 @@ const DirectoryList = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Badge className="bg-secondary text-primary mb-4">Directory</Badge>
           <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-            Business Directory
+            Ecosystem Directory
           </h1>
           <p className="text-lg text-primary max-w-2xl">
-            Discover the most ambitious businesses and entrepreneurs across Bangladesh.
+            Discover the most ambitious initiatives and members across the BHU ecosystem.
             Connect, collaborate, and grow with our verified community.
           </p>
         </div>
@@ -164,7 +164,7 @@ const DirectoryList = () => {
           <div className="relative flex-1 max-w-md">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-400" />
             <Input
-              placeholder="Search businesses..."
+              placeholder="Search directory..."
               value={search}
               onChange={(e) => updateFilters('search', e.target.value)}
               className="pl-10"

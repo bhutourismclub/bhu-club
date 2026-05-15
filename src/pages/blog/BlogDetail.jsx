@@ -50,7 +50,7 @@ const formatRelativeDate = (date) => {
   try {
     const d = date.seconds ? new Date(date.seconds * 1000) : new Date(date);
     if (isNaN(d.getTime())) return 'Recently Published';
-    
+
     if (isToday(d)) {
       return `Today, ${format(d, 'h:mm a')}`;
     }
@@ -91,7 +91,7 @@ const BlogDetail = () => {
     if (window.confirm('Are you sure you want to delete this comment?')) {
       try {
         await commentAPI.delete(id);
-        
+
         // Robust Recursive Deletion from local state
         setComments(prev => {
           const toDelete = new Set([id]);
@@ -105,10 +105,10 @@ const BlogDetail = () => {
               }
             });
           } while (foundNew);
-          
+
           return prev.filter(c => !toDelete.has(c.id));
         });
-        
+
         toast.success('Comment deleted');
       } catch (error) {
         console.error('Delete Error:', error);
@@ -127,7 +127,7 @@ const BlogDetail = () => {
   };
 
   const visibleCount = getVisibleCommentsCount();
-  
+
   const handleUpdateComment = async (id) => {
     if (!editContent.trim()) return;
     try {
@@ -151,10 +151,10 @@ const BlogDetail = () => {
   };
 
   // Render Turnstile widget
-  const renderTurnstile = useCallback(() => {
+  const renderTurnstile = useCallback((element, isReply = false) => {
     try {
-      if (turnstileRef.current && window.turnstile && !turnstileWidgetId.current) {
-        turnstileWidgetId.current = window.turnstile.render(turnstileRef.current, {
+      if (element && window.turnstile) {
+        window.turnstile.render(element, {
           sitekey: process.env.REACT_APP_TURNSTILE_SITE_KEY,
           callback: (token) => setTurnstileToken(token),
           'expired-callback': () => setTurnstileToken(null),
@@ -168,13 +168,12 @@ const BlogDetail = () => {
   }, []);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      if (window.turnstile && turnstileRef.current && !turnstileWidgetId.current) {
-        renderTurnstile();
-        clearInterval(interval);
+    const timer = setTimeout(() => {
+      if (window.turnstile && turnstileRef.current) {
+        renderTurnstile(turnstileRef.current);
       }
     }, 500);
-    return () => clearInterval(interval);
+    return () => clearTimeout(timer);
   }, [renderTurnstile]);
 
   useEffect(() => {
@@ -182,7 +181,7 @@ const BlogDetail = () => {
       setLoading(true);
       try {
         const postRes = await postAPI.get(slug);
-        
+
         if (!postRes.data) {
           setPost(null);
           setLoading(false);
@@ -201,7 +200,7 @@ const BlogDetail = () => {
             console.error('Error loading related posts:', err);
           }
         }
-        
+
         // Load Author Data (Hybrid priority: Snapshot for speed, API for accuracy if slug missing)
         if (postRes.data.authorId) {
           // If we have a snapshot with a valid slug, use it immediately
@@ -309,8 +308,8 @@ const BlogDetail = () => {
   if (loading) {
     return (
       <div className="bg-stone-50 min-h-screen py-8">
-        <SEO 
-          title="Loading Article... | BHU Tourism Club" 
+        <SEO
+          title="Loading Article... | BHU Tourism Club"
           description="Please wait while we load this article."
         />
         <div className="max-w-4xl mx-auto px-4">
@@ -370,52 +369,56 @@ const BlogDetail = () => {
             <p className="text-xl text-stone-600 mb-6">{post.excerpt}</p>
           )}
 
-           <div className="flex flex-wrap items-center gap-6 text-sm text-stone-500 pb-6 border-b border-stone-200">
-             <div className="flex items-center gap-2">
-               {authorData ? (
-                 <Link to={`/author/${authorData.slug}`} className="flex items-center gap-2 group">
-                   <Avatar className="w-10 h-10 border border-stone-200 group-hover:border-primary transition-colors">
-                     {authorData.photo ? (
-                       <img src={authorData.photo} alt={authorData.name} className="w-full h-full object-cover" />
-                     ) : (
-                       <AvatarFallback className="bg-primary text-secondary">
-                         {authorData.name?.charAt(0)}
-                       </AvatarFallback>
-                     )}
-                   </Avatar>
-                   <div>
-                     <p className="font-medium text-stone-900 group-hover:text-secondary transition-colors">{authorData.name}</p>
-                     <p className="text-xs">{authorData.designation || 'Professional Author'}</p>
-                   </div>
-                 </Link>
-               ) : (
-                 <div className="flex items-center gap-2">
-                   <Avatar className="w-10 h-10">
-                     <AvatarFallback className="bg-primary text-secondary">
-                       {post.author_name?.charAt(0)}
-                     </AvatarFallback>
-                   </Avatar>
-                   <div>
-                     <p className="font-medium text-stone-900">{post.author_name}</p>
-                     <p className="text-xs">Author</p>
-                   </div>
-                 </div>
-               )}
-             </div>
-              <div className="flex items-center gap-2">
-                 <Calendar className="w-4 h-4" />
-                 {formatRelativeDate(post.created_at)}
-              </div>
-             <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4" />
-                {readingTime} min read
-             </div>
-           </div>
+          <div className="flex flex-wrap items-center gap-6 text-sm text-stone-500 pb-6 border-b border-stone-200">
+            <div className="flex items-center gap-2">
+              {authorData ? (
+                <Link to={`/author/${authorData.slug}`} className="flex items-center gap-2 group">
+                  <Avatar className="w-10 h-10 border border-stone-200 group-hover:border-primary transition-colors">
+                    {authorData.photo ? (
+                      <img src={authorData.photo} alt={authorData.name} className="w-full h-full object-cover" />
+                    ) : (
+                      <AvatarFallback className="bg-primary text-secondary">
+                        {authorData.name?.charAt(0)}
+                      </AvatarFallback>
+                    )}
+                  </Avatar>
+                  <div>
+                    <p className="font-medium text-stone-900 group-hover:text-secondary transition-colors">{authorData.name}</p>
+                    <p className="text-xs">{authorData.designation || 'Professional Author'}</p>
+                  </div>
+                </Link>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <Avatar className="w-10 h-10">
+                    <AvatarFallback className="bg-primary text-secondary">
+                      {post.author_name?.charAt(0)}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <p className="font-medium text-stone-900">{post.author_name}</p>
+                    <p className="text-xs">Author</p>
+                  </div>
+                </div>
+              )}
+            </div>
+            <div className="flex items-center gap-2">
+              <Calendar className="w-4 h-4" />
+              {formatRelativeDate(post.created_at)}
+            </div>
+            <div className="flex items-center gap-2">
+              <Clock className="w-4 h-4" />
+              {readingTime} min read
+            </div>
+          </div>
         </header>
 
         {/* Article Content with Inline FAQs */}
         <div className="tiptap-content">
           {(() => {
+            if (post.content_component) {
+              const ContentComponent = post.content_component;
+              return <div className="static-post-content"><ContentComponent /></div>;
+            }
             let content = post.content || post.content_html || '';
             if (!content) return null;
 
@@ -426,13 +429,13 @@ const BlogDetail = () => {
               if (!html) return '';
               const parser = new DOMParser();
               const doc = parser.parseFromString(html, 'text/html');
-              
+
               // 1. Surgical Style Cleaning (Preserves our specific premium classes)
               doc.querySelectorAll('[style]').forEach(el => {
                 if (el.closest('.ai-overview-block')) return;
                 const style = el.getAttribute('style').toLowerCase();
                 if (el.innerText.length > 300) el.style.fontWeight = 'normal';
-                
+
                 // Remove Google Docs junk but keep intentional layout
                 const junk = ['color', 'background-color', 'font-family', 'font-size', 'line-height'];
                 junk.forEach(prop => { el.style[prop] = ''; });
@@ -442,7 +445,7 @@ const BlogDetail = () => {
               // 2. Discover Overview Blocks (Final Foolproof Hierarchy Scanner)
               const scanners = ['key takeaways', 'quick overview', 'quick answer', 'key highlights', 'takeaways'];
               const processedNodes = new Set();
-              
+
               const allPossible = Array.from(doc.body.querySelectorAll('*')).filter(el => {
                 const text = el.innerText.trim().toLowerCase().replace(/[\s\u00A0\u2726]+/g, ' ');
                 return scanners.some(s => text.startsWith(s)) && text.length < 80;
@@ -450,23 +453,23 @@ const BlogDetail = () => {
 
               allPossible.forEach(el => {
                 if (processedNodes.has(el)) return;
-                
+
                 // --- BROAD DOUBLE-WRAP PREVENTION ---
                 // If this element is already inside ANY AI-styled block, skip it.
                 if (el.closest('.ai-overview-block, .ai-summary-block, [class*="ai-overview"], [class*="ai-summary"]')) return;
-                
+
                 // If this match is inside another match, skip it (we want the outer header)
                 if (allPossible.some(other => other !== el && other.contains(el))) return;
 
                 const sectionData = { headerHtml: el.innerHTML.replace(/[:.]+$/, '').trim(), bodyHtml: '' };
                 const nodesToRemove = [el];
-                
+
                 let next = el.nextElementSibling;
                 let attempts = 0;
                 while (next && attempts < 15) {
                   const tag = next.tagName;
                   if (tag === 'UL' || tag === 'OL') {
-                    sectionData.bodyHtml = next.outerHTML; 
+                    sectionData.bodyHtml = next.outerHTML;
                     nodesToRemove.push(next);
                     break;
                   }
@@ -488,11 +491,11 @@ const BlogDetail = () => {
                   el.parentNode.insertBefore(box, el);
                   nodesToRemove.forEach(node => {
                     processedNodes.add(node);
-                    try { node.remove(); } catch(e) {}
+                    try { node.remove(); } catch (e) { }
                   });
                 }
               });
-              
+
               // 3. Fix links with leading/trailing spaces in their text (Premium Content Repair)
               doc.querySelectorAll('a').forEach(link => {
                 const html = link.innerHTML;
@@ -500,14 +503,14 @@ const BlogDetail = () => {
                 if (html !== trimmed) {
                   const leadMatch = html.match(/^\s+/);
                   const trailMatch = html.match(/\s+$/);
-                  
+
                   if (leadMatch) {
                     const leadNode = doc.createTextNode(leadMatch[0]);
                     link.parentNode.insertBefore(leadNode, link);
                   }
-                  
+
                   link.innerHTML = trimmed;
-                  
+
                   if (trailMatch) {
                     const trailNode = doc.createTextNode(trailMatch[0]);
                     if (link.nextSibling) {
@@ -544,12 +547,12 @@ const BlogDetail = () => {
               const h2TagRegex = /<h2/gi;
               const matches = [...content.matchAll(h2TagRegex)];
               const h2Count = matches.length;
-              
+
               if (h2Count > 0) {
                 // Get indices from regex matches for precision
                 const firstH2Match = matches[0];
                 const secondH2Match = h2Count >= 2 ? matches[1] : null;
-                
+
                 // Senior Engineer Fix: Place image right BEFORE the second H2 (User preference)
                 const injectionPoint = secondH2Match ? secondH2Match.index : firstH2Match.index;
 
@@ -573,11 +576,11 @@ const BlogDetail = () => {
                 content = imageHtml + content;
               }
             }
-            
+
             // Legacy overrides removed. Smart Scanner above now handles all overview styling.
-            
+
             const parts = content.split(/(<faq-section[^>]*>.*?<\/faq-section>|<faq-section[^>]*\/>)/gi);
-            
+
             return parts.map((part, index) => {
               if (!part) return null;
               const trimmedPart = part.trim();
@@ -585,7 +588,7 @@ const BlogDetail = () => {
                 try {
                   const match = trimmedPart.match(/data-faqs=(?:'([^']*)'|"([^"]*)")/i);
                   const faqsJson = match ? (match[1] || match[2]) : null;
-                  
+
                   if (faqsJson) {
                     const faqs = JSON.parse(faqsJson.replace(/&apos;/g, "'").replace(/&quot;/g, '"'));
                     return (
@@ -601,13 +604,13 @@ const BlogDetail = () => {
                                 .replace(/&quot;/g, '"').replace(/&amp;apos;/g, "'").replace(/&amp;/g, '&')
                                 .replace(/style="[^"]*"/gi, '') // Strip nasty inline styles
                             );
-                              
+
                             return (
                               <div key={`faq-item-${fIndex}`} className="mb-6 last:mb-0">
                                 <p className="font-bold text-stone-900 !m-0 text-lg">
                                   {faq.question || faq.q}
                                 </p>
-                                <div 
+                                <div
                                   className="text-stone-800 leading-[1.8] !mt-1 !mb-0 prose-faq"
                                   dangerouslySetInnerHTML={{ __html: answerHtml }}
                                 />
@@ -634,52 +637,52 @@ const BlogDetail = () => {
             <div className="flex flex-col md:flex-row gap-6 items-start">
               <Link to={`/author/${authorData.slug}`} className="flex-shrink-0">
                 <div className="w-24 h-24 rounded-full overflow-hidden bg-stone-100 border-2 border-secondary shadow-md">
-                   {authorData.photo ? (
-                      <img src={authorData.photo} alt={authorData.name} className="w-full h-full object-cover" />
-                   ) : (
-                      <div className="w-full h-full flex items-center justify-center text-3xl font-bold text-secondary">
-                         {authorData.name.charAt(0)}
-                      </div>
-                   )}
+                  {authorData.photo ? (
+                    <img src={authorData.photo} alt={authorData.name} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-3xl font-bold text-secondary">
+                      {authorData.name.charAt(0)}
+                    </div>
+                  )}
                 </div>
               </Link>
               <div className="flex-1">
-                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-                    <div>
-                       <h3 className="text-xl font-bold text-stone-900">About the Author: {authorData.name}</h3>
-                       <p className="text-sm text-secondary font-medium">{authorData.designation || 'Professional Contributor'}</p>
-                    </div>
-                    <div className="flex items-center gap-3">
-                       {authorData.website && (
-                         <a href={authorData.website} target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-secondary transition-colors">
-                            <Globe className="w-5 h-5" />
-                         </a>
-                       )}
-                       {authorData.linkedin && (
-                         <a href={authorData.linkedin} target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-blue-700 transition-colors">
-                            <Linkedin className="w-5 h-5" />
-                         </a>
-                       )}
-                       {authorData.twitter && (
-                         <a href={authorData.twitter} target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-sky-500 transition-colors">
-                            <Twitter className="w-5 h-5" />
-                         </a>
-                       )}
-                       {authorData.facebook && (
-                         <a href={authorData.facebook} target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-blue-600 transition-colors">
-                            <Facebook className="w-5 h-5" />
-                         </a>
-                       )}
-                    </div>
-                 </div>
-                 <p className="text-stone-600 leading-relaxed mb-6">
-                    {authorData.bio || `Expert contributor at bhutourism.club, sharing insights to help the next generation of Bangladeshi founders grow.`}
-                 </p>
-                 <Link to={`/author/${authorData.slug}`}>
-                    <Button variant="outline" size="sm" className="border-secondary text-secondary hover:bg-stone-50">
-                       View Full Profile & Contributions
-                    </Button>
-                 </Link>
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                  <div>
+                    <h3 className="text-xl font-bold text-stone-900">About the Author: {authorData.name}</h3>
+                    <p className="text-sm text-secondary font-medium">{authorData.designation || 'Professional Contributor'}</p>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    {authorData.website && (
+                      <a href={authorData.website} target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-secondary transition-colors">
+                        <Globe className="w-5 h-5" />
+                      </a>
+                    )}
+                    {authorData.linkedin && (
+                      <a href={authorData.linkedin} target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-blue-700 transition-colors">
+                        <Linkedin className="w-5 h-5" />
+                      </a>
+                    )}
+                    {authorData.twitter && (
+                      <a href={authorData.twitter} target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-sky-500 transition-colors">
+                        <Twitter className="w-5 h-5" />
+                      </a>
+                    )}
+                    {authorData.facebook && (
+                      <a href={authorData.facebook} target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-blue-600 transition-colors">
+                        <Facebook className="w-5 h-5" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+                <p className="text-stone-600 leading-relaxed mb-6">
+                  {authorData.bio || `Expert contributor at bhutourism.club, sharing insights to help the next generation of Bangladeshi founders grow.`}
+                </p>
+                <Link to={`/author/${authorData.slug}`}>
+                  <Button variant="outline" size="sm" className="border-secondary text-secondary hover:bg-stone-50">
+                    View Full Profile & Contributions
+                  </Button>
+                </Link>
               </div>
             </div>
           </div>
@@ -738,9 +741,9 @@ const BlogDetail = () => {
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       ) : (
-                        <BrandedPlaceholder 
-                          title={rPost.title} 
-                          category={rPost.category_name} 
+                        <BrandedPlaceholder
+                          title={rPost.title}
+                          category={rPost.category_name}
                         />
                       )}
                     </div>
@@ -775,7 +778,7 @@ const BlogDetail = () => {
           </div>
 
           {/* Comment Form */}
-          <div className="bg-white border border-stone-200 rounded-2xl p-6 md:p-8 mb-8 shadow-sm">
+          <div id="comment-form" className="bg-white border border-stone-200 rounded-2xl p-6 md:p-8 mb-8 shadow-sm">
             {replyTo && (
               <div className="mb-4 flex items-center justify-between bg-stone-50 border border-secondary/20 rounded-lg px-4 py-2">
                 <span className="text-sm text-secondary flex items-center gap-2">
@@ -803,22 +806,20 @@ const BlogDetail = () => {
                   <button
                     type="button"
                     onClick={() => setCommenterGender('male')}
-                    className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
-                      commenterGender === 'male'
+                    className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${commenterGender === 'male'
                         ? 'bg-blue-500 text-white shadow-md'
                         : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
-                    }`}
+                      }`}
                   >
                     Male
                   </button>
                   <button
                     type="button"
                     onClick={() => setCommenterGender('female')}
-                    className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
-                      commenterGender === 'female'
+                    className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${commenterGender === 'female'
                         ? 'bg-pink-500 text-white shadow-md'
                         : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
-                    }`}
+                      }`}
                   >
                     Female
                   </button>
@@ -860,13 +861,13 @@ const BlogDetail = () => {
                       admin_name: isAuthenticated ? (user?.name || 'Admin') : null,
                       admin_photo: isAuthenticated ? user?.photoURL : null,
                     }, turnstileToken);
-                    
+
                     setComments(prev => [res.data, ...prev]);
                     setNewComment('');
                     setReplyTo(null);
                     setActiveReplyId(null);
                     toast.success('Comment posted!');
-                    
+
                     if (window.turnstile && turnstileWidgetId.current) {
                       window.turnstile.reset(turnstileWidgetId.current);
                       setTurnstileToken(null);
@@ -913,7 +914,7 @@ const BlogDetail = () => {
                         <button onClick={() => { setReplyTo(null); setActiveReplyId(null); }} className="text-xs text-stone-400 hover:text-stone-600">Cancel</button>
                       )}
                     </div>
-                    
+
                     {!isAuthenticated && (
                       <div className="flex flex-col sm:flex-row gap-4 mb-4">
                         <Input
@@ -938,7 +939,17 @@ const BlogDetail = () => {
                     />
 
                     <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-                      <div ref={parentId ? null : turnstileRef} className="scale-90 origin-left" />
+                      <div 
+                        ref={(el) => {
+                          if (el && window.turnstile && parentId) {
+                            // Render Turnstile for reply form if not already rendered
+                            if (!el.hasChildNodes()) {
+                              renderTurnstile(el, true);
+                            }
+                          }
+                        }} 
+                        className="scale-90 origin-left" 
+                      />
                       <Button
                         size="sm"
                         onClick={async (e) => {
@@ -961,7 +972,7 @@ const BlogDetail = () => {
                               admin_name: isAuthenticated ? (user?.name || 'Platform Admin') : null,
                               admin_photo: isAuthenticated ? user?.photoURL : null,
                             }, turnstileToken);
-                            
+
                             setComments(prev => [res.data, ...prev]);
                             setNewComment('');
                             setReplyTo(null);
@@ -982,11 +993,12 @@ const BlogDetail = () => {
                   </div>
                 );
 
+
                 const renderCommentNode = (comment, isReply = false) => {
                   const childReplies = replies.filter(r => r.parent_id === comment.id);
                   const isCommentAdmin = comment.is_admin;
                   const isCurrentAdmin = isAuthenticated && (user?.role === 'super_admin' || user?.role === 'editor');
-                  
+
                   let avatarUrl;
                   if (isCommentAdmin) {
                     avatarUrl = comment.admin_photo || `https://api.dicebear.com/7.x/bottts/svg?seed=${comment.name || 'Admin'}&backgroundColor=059669`;
@@ -1005,47 +1017,47 @@ const BlogDetail = () => {
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 mb-1.5 flex-wrap justify-between">
                             <div className="flex items-center gap-2">
-                               <span className="font-bold text-stone-900 text-sm whitespace-nowrap">
-                                  {isCommentAdmin ? (comment.admin_name || comment.name) : comment.name}
-                               </span>
-                               {isCommentAdmin && (
-                                 <Badge className="bg-primary text-secondary text-[10px] px-2 py-0 border-none">
-                                    {(comment.admin_name === post.author_name || comment.name === post.author_name) ? 'Author' : 'Admin'}
-                                 </Badge>
-                               )}
-                               <span className="text-xs text-stone-400 whitespace-nowrap">
-                                 {formatRelativeDate(comment.created_at || comment.createdAt)}
-                               </span>
+                              <span className="font-bold text-stone-900 text-sm whitespace-nowrap">
+                                {isCommentAdmin ? (comment.admin_name || comment.name) : comment.name}
+                              </span>
+                              {isCommentAdmin && (
+                                <Badge className="bg-primary text-secondary text-[10px] px-2 py-0 border-none">
+                                  {(comment.admin_name === post.author_name || comment.name === post.author_name) ? 'Author' : 'Admin'}
+                                </Badge>
+                              )}
+                              <span className="text-xs text-stone-400 whitespace-nowrap">
+                                {formatRelativeDate(comment.created_at || comment.createdAt)}
+                              </span>
                             </div>
-                            
+
                             {/* Moderation Actions */}
                             <div className="flex items-center gap-2 opacity-0 group-hover/comment:opacity-100 transition-opacity">
-                               {isCurrentAdmin && (
-                                 <>
-                                   <button 
-                                     onClick={() => {
-                                       setEditingCommentId(comment.id);
-                                       setEditContent(comment.content);
-                                     }} 
-                                     className="text-stone-400 hover:text-secondary transition-colors" 
-                                     title="Edit Comment"
-                                   >
-                                     <Edit2 className="w-4 h-4" />
-                                   </button>
-                                   <button onClick={() => handleDeleteComment(comment.id)} className="text-stone-400 hover:text-red-500 transition-colors" title="Delete Comment">
-                                     <Trash2 className="w-4 h-4" />
-                                   </button>
-                                 </>
-                               )}
-                               {!isCurrentAdmin && reportingCommentId !== comment.id && (
-                                 <button onClick={() => handleReportComment(comment.id)} className="text-stone-400 hover:text-orange-500 transition-colors" title="Report Comment">
-                                   <Flag className="w-4 h-4" />
-                                 </button>
-                               )}
-                               {reportingCommentId === comment.id && <span className="text-[10px] text-orange-500 font-medium bg-orange-50 px-1.5 py-0.5 rounded">Reported</span>}
+                              {isCurrentAdmin && (
+                                <>
+                                  <button
+                                    onClick={() => {
+                                      setEditingCommentId(comment.id);
+                                      setEditContent(comment.content);
+                                    }}
+                                    className="text-stone-400 hover:text-secondary transition-colors"
+                                    title="Edit Comment"
+                                  >
+                                    <Edit2 className="w-4 h-4" />
+                                  </button>
+                                  <button onClick={() => handleDeleteComment(comment.id)} className="text-stone-400 hover:text-red-500 transition-colors" title="Delete Comment">
+                                    <Trash2 className="w-4 h-4" />
+                                  </button>
+                                </>
+                              )}
+                              {!isCurrentAdmin && reportingCommentId !== comment.id && (
+                                <button onClick={() => handleReportComment(comment.id)} className="text-stone-400 hover:text-orange-500 transition-colors" title="Report Comment">
+                                  <Flag className="w-4 h-4" />
+                                </button>
+                              )}
+                              {reportingCommentId === comment.id && <span className="text-[10px] text-orange-500 font-medium bg-orange-50 px-1.5 py-0.5 rounded">Reported</span>}
                             </div>
                           </div>
-                          
+
                           {editingCommentId === comment.id ? (
                             <div className="mt-2 space-y-3">
                               <Textarea
@@ -1083,6 +1095,8 @@ const BlogDetail = () => {
 
                           {/* Inline Reply Form */}
                           {activeReplyId === comment.id && renderCommentFormLocal(comment.id, comment.name)}
+
+
                         </div>
                       </div>
 

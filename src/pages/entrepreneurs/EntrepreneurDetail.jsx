@@ -90,7 +90,7 @@ const EntrepreneurDetail = () => {
       <div className="bg-stone-50 min-h-screen py-8">
         <SEO 
           title="Loading Profile... | BHU Tourism Club" 
-          description="Please wait while we load this entrepreneur profile."
+          description="Please wait while we load this member profile."
         />
         <div className="max-w-4xl mx-auto px-4">
           <Skeleton className="h-8 w-32 mb-8" />
@@ -128,7 +128,7 @@ const EntrepreneurDetail = () => {
         description={profile.metaDescription || profile.short_bio || profile.details}
         image={profile.featured_image || profile.photo}
         type="profile"
-        author={authorData?.name || "Entrepreneur BD"}
+        author={authorData?.name || "BHU Tourism Club"}
         faqs={profile.faqs}
         profileData={{
           name: profile.name,
@@ -143,18 +143,18 @@ const EntrepreneurDetail = () => {
             profile.website || profile.company_page_url
           ].filter(Boolean)
         }}
-        keywords={[profile.industry, profile.city, profile.role_title, profile.company_name, 'Entrepreneur', 'Bangladesh'].filter(Boolean)}
+        keywords={[profile.industry, profile.city, profile.role_title, profile.company_name, 'Member', 'BHU', 'Tourism'].filter(Boolean)}
         breadcrumbs={[
           { name: 'Home', path: '/' },
-          { name: 'Entrepreneurs', path: '/entrepreneurs' },
-          { name: profile.name, path: `/entrepreneurs/${profile.slug}` }
+          { name: 'Members', path: '/members' },
+          { name: profile.name, path: `/members/${profile.slug}` }
         ]}
       />
       {/* Back Button */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <Link to="/entrepreneurs" className="inline-flex items-center gap-2 text-stone-600 hover:text-secondary transition-colors">
+        <Link to="/members" className="inline-flex items-center gap-2 text-stone-600 hover:text-secondary transition-colors">
           <ArrowLeft className="w-4 h-4" />
-          Back to Entrepreneurs
+          Back to Members
         </Link>
       </div>
 

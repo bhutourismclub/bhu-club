@@ -1,17 +1,13 @@
 const { initializeFirebase, errorResponse, successResponse } = require('./ai/_lib');
 const admin = require('firebase-admin');
-const { S3Client, PutObjectCommand } = require('@aws-sdk/client-s3');
-const { getSignedUrl } = require('@aws-sdk/s3-request-presigner');
-const sharp = require('sharp');
+const cloudinary = require('cloudinary').v2;
 
-// Initialize R2 Client
-const r2Client = new S3Client({
-  region: 'auto',
-  endpoint: `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
-  credentials: { 
-    accessKeyId: process.env.R2_ACCESS_KEY_ID, 
-    secretAccessKey: process.env.R2_SECRET_ACCESS_KEY 
-  },
+// Initialize Cloudinary
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+  secure: true
 });
 
 /**
@@ -29,7 +25,7 @@ module.exports = async (req, res) => {
   const { action, turnstileToken, data } = req.body;
   if (!action) return errorResponse(res, 400, 'Missing action');
   
-  // CAPTCHA Verification (Mandatory for mutating public actions)
+  // CAPTCHA Verification
   if (action !== 'list-metadata') {
     if (!turnstileToken) {
       return errorResponse(res, 400, 'Captcha verification required');
@@ -58,8 +54,8 @@ module.exports = async (req, res) => {
         return await handleSubmitProfile(db, data, res);
       case 'submit-listing':
         return await handleSubmitListing(db, data, res);
-      case 'get-upload-url':
-        return await handleGetUploadUrl(req.body.fileData, res);
+      case 'get-upload-params':
+        return await handleGetUploadParams(res);
       case 'optimize-image':
         return await handleOptimizeImage(req.body.imageParams, res);
       case 'list-metadata':
@@ -80,7 +76,6 @@ async function handleListMetadata(db, res) {
     db.collection('taxonomies').get()
   ]);
 
-  // Handle nested taxonomies
   const listingTypes = types.docs.find(d => d.id === 'listing_types')?.data()?.items || [];
   const startupStages = types.docs.find(d => d.id === 'startup_stages')?.data()?.items || [];
   const employeeSizes = types.docs.find(d => d.id === 'employee_sizes')?.data()?.items || [];
@@ -130,73 +125,58 @@ async function handleSubmitListing(db, data, res) {
   return successResponse(res, { id: docRef.id, business_name: data.business_name });
 }
 
-async function handleGetUploadUrl(fileData, res) {
-  const { fileName, contentType } = fileData;
-  const bucketName = process.env.R2_BUCKET_NAME;
-  const publicUrl = process.env.R2_PUBLIC_URL;
-  const key = `public/submissions/${Date.now()}-${Math.random().toString(36).substring(7)}-${fileName}`;
+/**
+ * Generates a signed upload signature for direct Cloudinary uploads
+ */
+async function handleGetUploadParams(res) {
+  const timestamp = Math.round((new Date()).getTime() / 1000);
+  const folder = 'public_submissions';
   
-  const command = new PutObjectCommand({ 
-    Bucket: bucketName, 
-    Key: key, 
-    ContentType: contentType || 'image/jpeg' 
+  const signature = cloudinary.utils.api_sign_request(
+    { timestamp, folder },
+    process.env.CLOUDINARY_API_SECRET
+  );
+
+  return successResponse(res, {
+    signature,
+    timestamp,
+    cloudName: process.env.CLOUDINARY_CLOUD_NAME,
+    apiKey: process.env.CLOUDINARY_API_KEY,
+    folder
   });
-  
-  const uploadUrl = await getSignedUrl(r2Client, command, { expiresIn: 300 });
-  return successResponse(res, { uploadUrl, publicUrl: `${publicUrl}/${key}`, key });
 }
 
+/**
+ * Handles server-side upload to Cloudinary (for optimized images)
+ */
 async function handleOptimizeImage(params, res) {
-  const { fileBase64, width, height, quality = 70, crop = true, type = 'profile' } = params;
-  const buffer = Buffer.from(fileBase64, 'base64');
+  const { fileBase64, type = 'profile' } = params;
   
-  // Set target constraints based on type
-  let targetWidth = width ? Number(width) : 800;
-  let targetHeight = height ? Number(height) : undefined;
-  let targetQuality = Number(quality);
-
+  // Define transformation based on type
+  let transformation = [];
   if (type === 'profile' || type === 'logo') {
-    targetWidth = 400;
-    targetHeight = 400;
-    targetQuality = 60; // Aggressive for < 20KB
+    transformation = [{ width: 400, height: 400, crop: 'fill', quality: 'auto', fetch_format: 'auto' }];
   } else if (type === 'cover') {
-    targetWidth = 1220;
-    targetHeight = 320;
-    targetQuality = 65; // Balanced for < 50KB
+    transformation = [{ width: 1220, height: 320, crop: 'fill', quality: 'auto', fetch_format: 'auto' }];
   }
 
-  let pipeline = sharp(buffer);
-  pipeline = pipeline.resize({ 
-    width: targetWidth, 
-    height: targetHeight, 
-    fit: crop ? 'cover' : 'inside'
-  });
+  try {
+    const result = await cloudinary.uploader.upload(`data:image/jpeg;base64,${fileBase64}`, {
+      folder: `public_optimized/${type}`,
+      transformation
+    });
 
-  const optimizedBuffer = await pipeline
-    .jpeg({ 
-      quality: targetQuality, 
-      mozjpeg: true, 
-      progressive: true,
-      chromaSubsampling: '4:2:0'
-    })
-    .toBuffer();
-
-  const key = `public/optimized/${type}-${Date.now()}.jpg`;
-  const bucketName = process.env.R2_BUCKET_NAME;
-
-  await r2Client.send(new PutObjectCommand({ 
-    Bucket: bucketName, 
-    Key: key, 
-    ContentType: 'image/jpeg', 
-    Body: optimizedBuffer 
-  }));
-
-  return successResponse(res, { 
-    publicUrl: `${process.env.R2_PUBLIC_URL}/${key}`, 
-    key 
-  });
+    return successResponse(res, { 
+      publicUrl: result.secure_url, 
+      key: result.public_id 
+    });
+  } catch (error) {
+    console.error('[Cloudinary] Upload failed:', error);
+    return errorResponse(res, 500, 'Image upload failed');
+  }
 }
 
 function generateSlug(text) {
   return text.toLowerCase().replace(/[^\w ]+/g, '').replace(/ +/g, '-');
 }
+

@@ -46,9 +46,9 @@ const GuidesPage = () => {
               Practical Guides
             </h1>
             <p className="text-lg text-stone-600 leading-relaxed max-w-2xl mx-auto">
-              Frameworks and considerations for navigating common entrepreneurial challenges.
+              Frameworks and considerations for navigating tourism and heritage challenges.
               These guides provide structured approaches while acknowledging that outcomes
-              depend on individual circumstances.
+              depend on individual effort and community engagement.
             </p>
           </div>
         </div>
@@ -136,8 +136,7 @@ const GuidesPage = () => {
               </Link>
               <Link to="/resources/faqs">
                 <Button
-                  variant="outline"
-                  className="border-secondary text-secondary hover:bg-stone-50 min-w-[160px]"
+                  className="bg-transparent border border-secondary text-secondary hover:bg-secondary hover:text-white min-w-[160px] transition-colors"
                 >
                   Browse FAQs
                 </Button>

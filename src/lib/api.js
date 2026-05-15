@@ -16,6 +16,7 @@ import {
   getCountFromServer
 } from 'firebase/firestore';
 import { db, auth } from './firebase';
+import { posts as staticPosts } from '../data/blog-data';
 
 // Helper to convert Firestore doc to standard object
 const docToData = (doc) => {
@@ -99,7 +100,26 @@ export const postAPI = {
       // MERGE: Deduplicate by ID, sorted results take priority
       const seenIds = new Set(sortedResults.map(r => r.id));
       const legacyOnly = unsortedResults.filter(r => !seenIds.has(r.id));
-      const merged = [...sortedResults, ...legacyOnly];
+      const firestorePosts = [...sortedResults, ...legacyOnly];
+      const firestoreSlugs = new Set(firestorePosts.map(p => p.slug));
+      
+      // Include static posts from blog-data.js with filtering
+      const filteredStatic = staticPosts
+        .filter(p => {
+          const categoryMatch = !params.category_id || params.category_id === 'all' || String(p.category_id) === String(params.category_id);
+          const statusMatch = (params.status && params.status !== 'all') 
+            ? p.status === params.status 
+            : (params.isAdmin || p.status === 'published');
+          const featuredMatch = !params.is_featured || p.is_featured;
+          
+          // Deduplicate: Don't show static post if dynamic one with same slug exists
+          const isDuplicate = firestoreSlugs.has(p.slug);
+          
+          return categoryMatch && statusMatch && featuredMatch && !isDuplicate;
+        })
+        .map(p => ({ ...p, id: `static_${p.id}` }));
+      
+      const merged = [...firestorePosts, ...filteredStatic];
 
       // Final client-side sort (handles both created_at and createdAt)
       merged.sort((a, b) => {
@@ -123,15 +143,24 @@ export const postAPI = {
     try {
       const q = query(collection(db, 'posts'), where('slug', '==', slug), limit(1));
       const snapshot = await getDocs(q);
-      if (snapshot.empty) return { data: null };
       
-      // Update view count
-      const postDoc = snapshot.docs[0];
-      await updateDoc(doc(db, 'posts', postDoc.id), {
-        view_count: increment(1)
-      });
-      
-      return { data: docToData(postDoc) };
+      if (!snapshot.empty) {
+        // Update view count
+        const postDoc = snapshot.docs[0];
+        await updateDoc(doc(db, 'posts', postDoc.id), {
+          view_count: increment(1)
+        }).catch(() => {}); // Ignore error on view count update
+        
+        return { data: docToData(postDoc) };
+      }
+
+      // Check static posts as fallback
+      const staticPost = staticPosts.find(p => p.slug === slug);
+      if (staticPost) {
+        return { data: { ...staticPost, id: `static_${staticPost.id}` } };
+      }
+
+      return { data: null };
     } catch (error) {
       console.error('Firestore Post Get Error:', error);
       throw error;
@@ -931,7 +960,7 @@ export const mediaAPI = {
       throw error;
     }
   },
-  listR2: async () => {
+  listMedia: async () => {
     try {
       const token = await auth.currentUser?.getIdToken();
       if (!token) throw new Error('Not authenticated');
@@ -944,14 +973,14 @@ export const mediaAPI = {
         }
       });
       
-      if (!response.ok) throw new Error('Failed to list R2 contents');
+      if (!response.ok) throw new Error('Failed to list media contents');
       return await response.json();
     } catch (error) {
-      console.error('R2 List API Error:', error);
+      console.error('Media List API Error:', error);
       throw error;
     }
   },
-  deleteR2: async (key) => {
+  deleteMedia: async (key) => {
     try {
       const token = await auth.currentUser?.getIdToken();
       if (!token) throw new Error('Not authenticated');
@@ -967,14 +996,25 @@ export const mediaAPI = {
 
       if (!response.ok) {
         const errorText = await response.text();
-        throw new Error(`Failed to delete R2 image: ${errorText}`);
+        throw new Error(`Failed to delete media: ${errorText}`);
       }
 
       return { success: true };
     } catch (error) {
-      console.error('R2 Delete API Error:', error);
+      console.error('Media Delete API Error:', error);
       throw error;
     }
+  },
+  getUploadParams: async () => {
+    const token = await auth.currentUser?.getIdToken();
+    const response = await fetch('/api/media-handler?action=upload', {
+      method: 'POST',
+      headers: { 
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      }
+    });
+    return await response.json();
   },
   optimize: async (source, options = {}) => {
     try {
@@ -1006,7 +1046,7 @@ export const mediaAPI = {
 
       return await response.json();
     } catch (error) {
-      console.error('R2 Optimize API Error:', error);
+      console.error('Media Optimize API Error:', error);
       throw error;
     }
   }

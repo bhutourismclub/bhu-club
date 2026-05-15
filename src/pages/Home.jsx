@@ -28,7 +28,7 @@ import {
 
 const Home = () => {
   const [featuredPosts, setFeaturedPosts] = useState([]);
-  const [featuredEntrepreneurs, setFeaturedEntrepreneurs] = useState([]);
+  const [featuredMembers, setFeaturedMembers] = useState([]);
   const [featuredListings, setFeaturedListings] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -42,7 +42,7 @@ const Home = () => {
         ]);
         
         setFeaturedPosts(postsRes.data || []);
-        setFeaturedEntrepreneurs(profilesRes.data || []);
+        setFeaturedMembers(profilesRes.data || []);
         setFeaturedListings(listingsRes.data || []);
       } catch (error) {
         console.error('Error loading homepage data:', error);
@@ -96,7 +96,7 @@ const Home = () => {
     <div className="bg-stone-50" data-testid="home-page">
       <SEO 
         title="BHU Tourism Club | Building Tourism Leadership"
-        description="Official platform of BHU Tourism Club - promoting educational tourism, heritage, innovation, and student entrepreneurship at Banaras Hindu University."
+        description="Official platform of BHU Tourism Club - promoting educational tourism, heritage, innovation, and student leadership at Banaras Hindu University."
       />
 
       {/* Hero Section */}
@@ -237,8 +237,8 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Featured Entrepreneurs */}
-      {featuredEntrepreneurs.length > 0 && (
+      {/* Featured Members */}
+      {featuredMembers.length > 0 && (
         <section className="py-24 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex justify-between items-end mb-16">
@@ -246,40 +246,40 @@ const Home = () => {
                 <Badge className="bg-primary/10 text-primary mb-4 uppercase tracking-widest text-[10px] font-bold">Community</Badge>
                 <h2 className="text-3xl sm:text-4xl font-bold text-stone-900">Meet Our Members</h2>
               </div>
-              <Link to="/entrepreneurs" className="hidden sm:flex items-center gap-2 text-secondary hover:text-primary font-bold transition-colors">
+              <Link to="/members" className="hidden sm:flex items-center gap-2 text-secondary hover:text-primary font-bold transition-colors">
                 View All <ChevronRight className="w-5 h-5" />
               </Link>
             </div>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-              {featuredEntrepreneurs.map((entrepreneur) => (
-                <Link key={entrepreneur.id} to={`/entrepreneurs/${entrepreneur.slug}`}>
+              {featuredMembers.map((member) => (
+                <Link key={member.id} to={`/members/${member.slug}`}>
                   <Card className="border-none shadow-sm hover:shadow-xl transition-all duration-300 h-full bg-stone-50/50 group">
                     <CardContent className="p-8">
                       <div className="w-24 h-24 bg-primary/10 rounded-full mx-auto mb-6 flex items-center justify-center overflow-hidden border-4 border-white shadow-md group-hover:scale-105 transition-transform">
-                        {entrepreneur.photo ? (
+                        {member.photo ? (
                           <img 
-                            src={entrepreneur.photo} 
-                            alt={entrepreneur.photo_alt || entrepreneur.name} 
+                            src={member.photo} 
+                            alt={member.photo_alt || member.name} 
                             loading="lazy"
                             className="w-full h-full object-cover" 
                           />
                         ) : (
                           <span className="text-3xl font-bold text-primary">
-                            {entrepreneur.name?.charAt(0)}
+                            {member.name?.charAt(0)}
                           </span>
                         )}
                       </div>
                       <div className="text-center">
-                        <h3 className="font-bold text-lg text-stone-900 group-hover:text-primary transition-colors">{entrepreneur.name}</h3>
-                        {entrepreneur.role_title && (
+                        <h3 className="font-bold text-lg text-stone-900 group-hover:text-primary transition-colors">{member.name}</h3>
+                        {member.role_title && (
                           <p className="text-sm text-stone-500 mt-2 font-medium">
-                            {entrepreneur.role_title}
+                            {member.role_title}
                           </p>
                         )}
-                        {entrepreneur.industry && (
+                        {member.industry && (
                           <Badge variant="outline" className="mt-4 text-[10px] uppercase border-primary/20 text-primary">
-                            {entrepreneur.industry}
+                            {member.industry}
                           </Badge>
                         )}
                       </div>

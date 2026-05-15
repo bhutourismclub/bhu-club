@@ -66,7 +66,7 @@ const AdminLayout = () => {
     { href: '/admin/knowledge-hub', label: 'Knowledge Hub', icon: BookOpen },
     { href: '/admin/posts', label: 'Blog Posts', icon: FileText, addType: 'blog' },
     { href: '/admin/authors', label: 'Authors', icon: UserCircle },
-    { href: '/admin/entrepreneurs', label: 'Entrepreneurs', icon: Users, addType: 'entrepreneurs' },
+    { href: '/admin/members', label: 'Members', icon: Users, addType: 'entrepreneurs' },
     { href: '/admin/directory', label: 'Directory', icon: Building2, addType: 'directory' },
     { href: '/admin/taxonomies', label: 'Taxonomies', icon: Tag },
     { href: '/admin/media', label: 'Media', icon: ImageIcon },
@@ -113,7 +113,7 @@ const AdminLayout = () => {
           <div className="p-6 border-b border-stone-200">
             <Link to="/admin" className="flex items-center gap-2">
               <div className="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">e</span>
+                <span className="text-white font-bold text-xl">T</span>
               </div>
               <div>
                 <span className="font-bold text-stone-900">Admin</span>
@@ -137,7 +137,7 @@ const AdminLayout = () => {
               >
                 <item.icon className="w-5 h-5" />
                 <span>{item.label}</span>
-                {item.label === 'Entrepreneurs' && stats?.pending_profiles > 0 && (
+                {item.label === 'Members' && stats?.pending_profiles > 0 && (
                   <Badge className="ml-auto bg-red-500 text-white text-xs mr-2">
                     {stats.pending_profiles}
                   </Badge>
@@ -175,6 +175,27 @@ const AdminLayout = () => {
               </Link>
             ))}
           </nav>
+
+          {/* Developer Branding */}
+          <div className="px-6 py-5 border-t border-stone-200 bg-stone-50/50">
+            <p className="text-[10px] font-black text-stone-400 uppercase tracking-[0.2em] mb-3">System Engineered By</p>
+            <a 
+              href="https://www.ranti.dev/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 group no-underline"
+            >
+              <div className="w-9 h-9 bg-black rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform shadow-xl shadow-black/20">
+                <span className="text-white font-black text-base">R</span>
+              </div>
+              <div className="flex flex-col">
+                <span className="font-black text-stone-900 text-xl tracking-tighter leading-none group-hover:text-secondary transition-colors">
+                  Rantideb
+                </span>
+                <span className="text-[10px] font-bold text-stone-500 group-hover:text-stone-700 transition-colors">ranti.dev</span>
+              </div>
+            </a>
+          </div>
 
           {/* User Info */}
           <div className="p-4 border-t border-stone-200">
@@ -247,7 +268,7 @@ export const AdminDashboard = () => {
 
   const statCards = [
     { label: 'Total Users', value: stats?.total_users || 0, icon: Users, color: 'bg-blue-100 text-blue-700' },
-    { label: 'Entrepreneurs', value: stats?.total_entrepreneurs || 0, icon: Users, color: 'bg-primary text-secondary' },
+    { label: 'Members', value: stats?.total_entrepreneurs || 0, icon: Users, color: 'bg-primary text-secondary' },
     { label: 'Directory Listings', value: stats?.total_listings || 0, icon: Building2, color: 'bg-purple-100 text-purple-700' },
     { label: 'Blog Posts', value: stats?.total_blog_posts || 0, icon: FileText, color: 'bg-orange-100 text-orange-700' },
     { label: 'Resources', value: stats?.total_resources || 0, icon: BookOpen, color: 'bg-pink-100 text-pink-700' },
@@ -293,7 +314,7 @@ export const AdminDashboard = () => {
         <Card className="border-stone-200">
           <CardHeader>
             <CardTitle className="flex items-center justify-between">
-              <span>Pending Profiles</span>
+              <span>Pending Members</span>
               <Badge variant="outline">{pending.profiles?.length || 0}</Badge>
             </CardTitle>
           </CardHeader>
@@ -312,7 +333,7 @@ export const AdminDashboard = () => {
                   <PendingItem 
                     key={profile.id} 
                     item={profile} 
-                    type="profile"
+                    type="member"
                     name={profile.name}
                     subtitle={profile.company_name}
                   />
@@ -371,7 +392,7 @@ export const AdminDashboard = () => {
             <Link to="/admin/content-editor?type=entrepreneurs">
               <Button variant="outline" className="border-secondary text-secondary hover:bg-stone-50">
                 <Users className="w-4 h-4 mr-2" />
-                New Entrepreneur
+                New Member
               </Button>
             </Link>
             <Link to="/admin/content-editor?type=directory">

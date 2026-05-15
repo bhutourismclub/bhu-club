@@ -23,8 +23,8 @@ const SubmissionSuccess = () => {
   return (
     <div className="min-h-screen bg-stone-50 py-20 px-4">
       <SEO 
-        title="Submission Successful - Entrepreneurs.bd" 
-        description="Thank you for your submission to Bangladesh's entrepreneur ecosystem."
+        title="Submission Successful - BHU Tourism Club" 
+        description="Thank you for your submission to BHU's tourism and innovation ecosystem."
       />
       
       <div className="max-w-2xl mx-auto text-center">
@@ -48,7 +48,7 @@ const SubmissionSuccess = () => {
               {type === 'entrepreneur' ? (
                 <div className="flex items-center gap-3 px-4 py-2 bg-stone-100 rounded-full">
                   <User className="w-5 h-5 text-stone-500" />
-                  <span className="text-stone-700 font-medium">Entrepreneur Profile Submission</span>
+                  <span className="text-stone-700 font-medium">Member Profile Submission</span>
                 </div>
               ) : (
                 <div className="flex items-center gap-3 px-4 py-2 bg-stone-100 rounded-full">
@@ -61,15 +61,15 @@ const SubmissionSuccess = () => {
             <p className="text-lg text-stone-600 mb-8 leading-relaxed">
               {type === 'entrepreneur' ? (
                 <>
-                  We&apos;re incredibly excited to showcase your journey as a founder. 
+                  We&apos;re incredibly excited to showcase your journey as a student leader. 
                   Our team is currently reviewing your details to ensure we present 
                   your story in the best possible light.
                 </>
               ) : (
                 <>
-                  Your business is a vital part of Bangladesh&apos;s growing ecosystem. 
-                  We&apos;ve received your directory listing and our moderators are 
-                  validating the details to help you get the best visibility.
+                  Your contribution is a vital part of BHU&apos;s growing tourism ecosystem. 
+                  Our editorial team will review your submission and contact you within 
+                  3-5 business days.
                 </>
               )}
             </p>
@@ -80,15 +80,15 @@ const SubmissionSuccess = () => {
               </h3>
               <ul className="space-y-3 text-sm text-secondary">
                 <li className="flex gap-3">
-                  <span className="bg-secondary text-secondary w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0">1</span>
+                  <span className="bg-secondary text-white w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-[10px] font-bold">1</span>
                     Our editorial team will review your submission for accuracy and formatting.
                 </li>
                 <li className="flex gap-3">
-                  <span className="bg-secondary text-secondary w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0">2</span>
+                  <span className="bg-secondary text-white w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-[10px] font-bold">2</span>
                     If we need any clarifications, we&apos;ll reach out via the email you provided.
                 </li>
                 <li className="flex gap-3">
-                  <span className="bg-secondary text-secondary w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0">3</span>
+                  <span className="bg-secondary text-white w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-[10px] font-bold">3</span>
                     Once approved, your profile will be live and shared across our network!
                 </li>
               </ul>

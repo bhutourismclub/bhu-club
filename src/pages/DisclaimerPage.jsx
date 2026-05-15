@@ -40,7 +40,7 @@ const DisclaimerPage = () => {
             <p className="text-stone-600">
               The information provided on bhutourism.club is for general educational and informational
               purposes only. It is not intended to be and should not be considered as professional
-              business, financial, legal, or investment advice.
+              tourism, academic, legal, or career advice.
             </p>
 
             <h2 className="text-stone-900">No Guarantees</h2>
@@ -53,7 +53,7 @@ const DisclaimerPage = () => {
 
             <h2 className="text-stone-900">Individual Circumstances Vary</h2>
             <p className="text-stone-600">
-              Entrepreneurship outcomes depend heavily on individual circumstances, including but not
+              Tourism and career outcomes depend heavily on individual circumstances, including but not
               limited to:
             </p>
             <ul className="text-stone-600">
@@ -71,7 +71,7 @@ const DisclaimerPage = () => {
             <h2 className="text-stone-900">No Professional Relationship</h2>
             <p className="text-stone-600">
               Use of this website does not create any professional relationship between you and
-              bhutourism.club or its founder. For specific business, legal, financial, or tax
+              bhutourism.club or its coordinators. For specific academic, legal, or career
               advice, please consult qualified professionals who can assess your individual circumstances.
             </p>
 
@@ -84,9 +84,9 @@ const DisclaimerPage = () => {
 
             <h2 className="text-stone-900">No Success Guarantees</h2>
             <p className="text-stone-600">
-              Nothing on this website should be interpreted as a promise or guarantee of business
-              success. Starting and running a business involves substantial risk, and many businesses
-              do not achieve their founders' goals. Past results described in any content are not
+              Nothing on this website should be interpreted as a promise or guarantee of career
+              success. Organizing tourism programs and leadership initiatives involves risk, and results
+              depend on various external factors. Past results described in any content are not
               indicative of future outcomes.
             </p>
 
@@ -124,7 +124,7 @@ const DisclaimerPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto">
             <Link to="/">
-              <Button variant="outline" className="border-secondary text-secondary hover:bg-stone-50">
+              <Button className="bg-transparent border border-secondary text-secondary hover:bg-secondary hover:text-white transition-colors">
                 <ArrowLeft className="mr-2 w-4 h-4" />
                 Back to Home
               </Button>

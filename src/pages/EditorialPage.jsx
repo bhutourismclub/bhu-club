@@ -28,7 +28,7 @@ const EditorialPage = () => {
               Editorial Principles & Content Ethics
             </h1>
             <p className="text-lg text-stone-600 leading-relaxed max-w-2xl mx-auto">
-              Our commitment to providing accurate, practical, and trustworthy entrepreneurship content.
+              Our commitment to providing accurate, practical, and trustworthy tourism and innovation content.
             </p>
           </div>
         </div>
@@ -120,12 +120,12 @@ const EditorialPage = () => {
 
             <div className="space-y-4">
               {[
-                "Unverifiable claims about success rates or outcomes",
-                "Motivational content that oversimplifies challenges",
-                "Fabricated case studies or invented statistics",
-                "Promotional content disguised as education",
-                "Prescriptive advice that ignores individual context",
-                "Sensationalized headlines or clickbait approaches"
+                "Unverifiable historical claims without academic citations",
+                "Sensationalized narratives about heritage sites",
+                "Fabricated community stories or invented statistics",
+                "Promotional content disguised as cultural education",
+                "Disrespectful representation of spiritual traditions",
+                "Clickbait headlines about heritage discoveries"
               ].map((item, index) => (
                 <div key={index} className="flex items-start gap-4 p-6 rounded-xl bg-white border border-stone-200">
                   <AlertCircle className="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0" />
@@ -157,8 +157,8 @@ const EditorialPage = () => {
                 </CardHeader>
                 <CardContent>
                   <p className="text-stone-600 leading-relaxed">
-                    Our content draws on practical experience in entrepreneurship, digital marketing,
-                    and business operations. We write from a practitioner's perspective, not purely
+                    Our content draws on practical experience in tourism management, heritage documentation,
+                    and innovation projects. We write from a practitioner's perspective, not purely
                     academic theory.
                   </p>
                 </CardContent>
@@ -172,8 +172,8 @@ const EditorialPage = () => {
                 </CardHeader>
                 <CardContent>
                   <p className="text-stone-600 leading-relaxed">
-                    Content is developed with deep research and understanding of entrepreneurship
-                    principles, acknowledging the complexity of business building and avoiding
+                    Content is developed with deep research and understanding of tourism and heritage
+                    principles, acknowledging the complexity of ecosystem building and avoiding
                     oversimplification.
                   </p>
                 </CardContent>
@@ -226,8 +226,7 @@ const EditorialPage = () => {
             </p>
             <Link to="/contact">
               <Button
-                variant="outline"
-                className="bg-transparent border-secondary text-primary hover:bg-secondary hover:text-white"
+                className="bg-transparent border border-secondary text-primary hover:bg-secondary hover:text-white transition-colors"
               >
                 Contact Us
               </Button>

@@ -55,15 +55,22 @@ const PublicImageUploader = ({ onUploadComplete, value, label, turnstileToken, t
           throw new Error('Optimization failed');
         }
       } else {
-        // Standard presigned URL path (for non-strict images)
-        // 1. Get presigned URL
-        const { uploadUrl, publicUrl } = await publicAPI.getUploadUrl(file.name, file.type, turnstileToken);
+        // Cloudinary signed upload path
+        // 1. Get signed params from backend
+        const { signature, timestamp, cloudName, apiKey, folder } = await publicAPI.getUploadParams(turnstileToken);
         setProgress(30);
 
-        // 2. Upload to R2
+        // 2. Prepare FormData for Cloudinary
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('api_key', apiKey);
+        formData.append('timestamp', timestamp);
+        formData.append('signature', signature);
+        formData.append('folder', folder);
+
+        // 3. Upload to Cloudinary
         const xhr = new XMLHttpRequest();
-        xhr.open('PUT', uploadUrl, true);
-        xhr.setRequestHeader('Content-Type', file.type);
+        xhr.open('POST', `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, true);
 
         xhr.upload.onprogress = (event) => {
           if (event.lengthComputable) {
@@ -73,11 +80,13 @@ const PublicImageUploader = ({ onUploadComplete, value, label, turnstileToken, t
         };
 
         xhr.onload = () => {
-          if (xhr.status === 200) {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            const response = JSON.parse(xhr.responseText);
             setProgress(100);
-            onUploadComplete(publicUrl);
+            onUploadComplete(response.secure_url);
             toast.success('Image uploaded successfully');
           } else {
+            console.error('Cloudinary Error:', xhr.responseText);
             toast.error('Upload failed');
           }
           setUploading(false);
@@ -88,8 +97,8 @@ const PublicImageUploader = ({ onUploadComplete, value, label, turnstileToken, t
           setUploading(false);
         };
 
-        xhr.send(file);
-        return; // Early return because xhr is async
+        xhr.send(formData);
+        return; 
       }
     } catch (error) {
       console.error('Upload error:', error);

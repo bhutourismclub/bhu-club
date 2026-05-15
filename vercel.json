@@ -44,7 +44,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/entrepreneurs/:slug",
+      "source": "/members/:slug",
       "has": [{ "type": "query", "key": "no_bot", "value": "1" }],
       "destination": "/index.html"
     },
@@ -62,8 +62,8 @@
       "destination": "/api/seo-handler?path=directory/:slug"
     },
     {
-      "source": "/entrepreneurs/:slug",
-      "destination": "/api/seo-handler?path=entrepreneurs/:slug"
+      "source": "/members/:slug",
+      "destination": "/api/seo-handler?path=members/:slug"
     },
     {
       "source": "/knowledge/:slug",
@@ -133,13 +133,13 @@
       "destination": "/api/seo-handler?path=blog"
     },
     {
-      "source": "/entrepreneurs",
+      "source": "/members",
       "has": [{ "type": "query", "key": "no_bot", "value": "1" }],
       "destination": "/index.html"
     },
     {
-      "source": "/entrepreneurs",
-      "destination": "/api/seo-handler?path=entrepreneurs"
+      "source": "/members",
+      "destination": "/api/seo-handler?path=members"
     },
     {
       "source": "/directory",
@@ -189,10 +189,6 @@
     { "source": "/disclaimer", "destination": "/api/seo-handler?path=disclaimer" },
     { "source": "/terms", "has": [{ "type": "query", "key": "no_bot", "value": "1" }], "destination": "/index.html" },
     { "source": "/terms", "destination": "/api/seo-handler?path=terms" },
-    {
-      "source": "/api/:path*",
-      "destination": "/api/:path*"
-    },
     {
       "source": "/((?!api/).*)",
       "destination": "/index.html"

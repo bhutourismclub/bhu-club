@@ -250,7 +250,7 @@ const ContactPage = () => {
             <h2 className="text-2xl font-bold text-stone-900 mb-6 text-center">
               Our Commitment to Transparency
             </h2>
-            <div className="prose-entrepreneurship">
+            <div className="prose-tourism">
               <p className="text-stone-600 leading-relaxed mb-4">
                 bhutourism.club is committed to maintaining transparency in all our communications
                 and content. We believe that trust is built through honest, clear communication

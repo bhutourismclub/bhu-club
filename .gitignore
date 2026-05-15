@@ -50,7 +50,7 @@ DISABLED_FEATURES.md
 .env.development.local
 .env.test.local
 .env.production.local
-/backend/.env.example
+*.env
 VERCEL_ENV_VARS.txt
 FIREBASE_CREDENTIALS_JSON.txt
 

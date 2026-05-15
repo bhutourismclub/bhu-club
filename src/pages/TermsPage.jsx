@@ -47,30 +47,30 @@ const TermsPage = () => {
 
             <h2 className="text-stone-900">2. Description of the Platform</h2>
             <p className="text-stone-600">
-              bhutourism.club is Bangladesh's leading digital platform dedicated to empowering the entrepreneurial
-              ecosystem. The Platform provides:
+              bhutourism.club is the official student-led platform of Banaras Hindu University dedicated to 
+              empowering the tourism and innovation ecosystem at BHU. The Platform provides:
             </p>
             <ul className="text-stone-600">
               <li>
-                <strong className="text-stone-900">Editorial Content:</strong> Original articles, insights,
-                and analysis covering the Bangladeshi startup and business landscape, published under our
+                <strong className="text-stone-900">Editorial Content:</strong> Original articles, research,
+                and analysis covering the BHU tourism and innovation landscape, published under our
                 {' '}<Link to="/editorial" className="text-secondary hover:text-secondary font-medium">Editorial Principles</Link>.
               </li>
               <li>
-                <strong className="text-stone-900">Entrepreneur Profiles:</strong> Curated profiles of founders,
-                business leaders, and innovators across Bangladesh.
+                <strong className="text-stone-900">Member Profiles:</strong> Curated profiles of student leaders,
+                faculty coordinators, and innovators within the BHU community.
               </li>
               <li>
-                <strong className="text-stone-900">Business Directory:</strong> A searchable directory of verified
-                businesses, startups, and service providers operating in Bangladesh.
+                <strong className="text-stone-900">Partners Directory:</strong> A searchable directory of verified
+                organizations, heritage sites, and tourism service providers.
               </li>
               <li>
                 <strong className="text-stone-900">Knowledge Hub & Resources:</strong> Educational guides,
-                glossaries, FAQs, and practical resources for entrepreneurs at every stage.
+                glossaries, FAQs, and practical resources for students and members.
               </li>
               <li>
                 <strong className="text-stone-900">Community Submissions:</strong> A public submission process
-                that allows entrepreneurs and businesses to submit their profiles and listings for editorial review.
+                that allows students and organizations to submit their profiles and listings for editorial review.
               </li>
             </ul>
 
@@ -99,7 +99,7 @@ const TermsPage = () => {
 
             <h2 className="text-stone-900">5. Content Submissions & Editorial Review</h2>
             <p className="text-stone-600">
-              The Platform allows users to submit entrepreneur profiles and business listings for potential
+              The Platform allows users to submit member profiles and community listings for potential
               inclusion. By submitting content, you acknowledge and agree that:
             </p>
             <ul className="text-stone-600">
@@ -225,10 +225,9 @@ const TermsPage = () => {
 
             <h2 className="text-stone-900">14. Governing Law & Jurisdiction</h2>
             <p className="text-stone-600">
-              These Terms shall be governed by and construed in accordance with the laws of the People's Republic
-              of Bangladesh, without regard to its conflict of law provisions. Any disputes arising under or in
-              connection with these Terms shall be subject to the exclusive jurisdiction of the courts located in
-              Dhaka, Bangladesh.
+              These Terms shall be governed by and construed in accordance with the laws of the Republic of India,
+              without regard to its conflict of law provisions. Any disputes arising under or in connection with
+              these Terms shall be subject to the exclusive jurisdiction of the courts located in Varanasi, India.
             </p>
 
             <h2 className="text-stone-900">15. Severability</h2>
@@ -261,7 +260,7 @@ const TermsPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto">
             <Link to="/">
-              <Button variant="outline" className="border-secondary text-secondary hover:bg-stone-50">
+              <Button className="bg-transparent border border-secondary text-secondary hover:bg-secondary hover:text-white transition-colors">
                 <ArrowLeft className="mr-2 w-4 h-4" />
                 Back to Home
               </Button>

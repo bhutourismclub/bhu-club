@@ -63,10 +63,10 @@ const GlossaryPage = () => {
               <span className="text-sm font-medium text-secondary">Reference</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 mb-6">
-              Entrepreneurship Glossary
+              Tourism & Heritage Glossary
             </h1>
             <p className="text-lg text-stone-600 leading-relaxed mb-8 max-w-2xl mx-auto">
-              Clear definitions of essential entrepreneurship and business terms.
+              Clear definitions of essential tourism, heritage, and academic terms.
               Use this glossary as a reference while exploring our content.
             </p>
 
@@ -148,7 +148,7 @@ const GlossaryPage = () => {
               Ready to Learn More?
             </h2>
             <p className="text-stone-600 mb-8">
-              Explore our comprehensive knowledge hub for in-depth articles on entrepreneurship topics.
+              Explore our comprehensive knowledge hub for in-depth articles on tourism and innovation topics.
             </p>
             <Button
               asChild

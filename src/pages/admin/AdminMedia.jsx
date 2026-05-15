@@ -11,7 +11,7 @@ const AdminMedia = () => {
           <h1 className="text-2xl font-bold text-stone-900">Media Library</h1>
         </div>
         <p className="text-sm text-stone-500 max-w-2xl">
-          Manage images stored in your Cloudflare R2 media library. Upload, preview, and delete assets directly from the admin console.
+          Manage images stored in your Cloudinary media library. Upload, preview, and delete assets directly from the admin console.
         </p>
       </div>
 

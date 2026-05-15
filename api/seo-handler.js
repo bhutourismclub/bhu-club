@@ -75,7 +75,7 @@ const BOT_HTML_SHELL = `<!DOCTYPE html>
     <footer style="text-align:center;padding:20px;font-size:12px;color:#78716c;">
         <p>&copy; ${new Date().getFullYear()} bhutourismclub.in. All rights reserved.</p>
         <nav>
-            <a href="/blog">Blog</a> | <a href="/entrepreneurs">Entrepreneurs</a> | <a href="/directory">Directory</a> | <a href="/about">About</a> | <a href="/contact">Contact</a>
+            <a href="/blog">Blog</a> | <a href="/members">Members</a> | <a href="/directory">Directory</a> | <a href="/about">About</a> | <a href="/contact">Contact</a>
         </nav>
     </footer>
 </body>
@@ -153,7 +153,7 @@ async function generateOgImage(title, description, image, category) {
   } catch (e) {}
 
   // Brand name via Pango
-  const brandOpts = { text: { text: `<span foreground="white" font_weight="bold" font_size="22pt">ENTREPRENEURS BD</span>`, font: 'Noto Sans', rgba: true } };
+  const brandOpts = { text: { text: `<span foreground="white" font_weight="bold" font_size="22pt">BHU TOURISM CLUB</span>`, font: 'Noto Sans', rgba: true } };
   if (fontFile) brandOpts.text.fontfile = fontFile;
   try {
     const brandBuf = await sharp(brandOpts).png().toBuffer();
@@ -223,10 +223,10 @@ const STATIC_PAGES = {
     description: 'Explore the latest stories, guides, and insights from the Bangladeshi startup ecosystem.',
     category: 'INSIGHTS'
   },
-  'entrepreneurs': {
-    title: 'Founder Directory | BHU Tourism Club',
-    description: 'Discover and connect with the visionaries building the future of Bangladesh.',
-    category: 'FOUNDERS'
+  'members': {
+    title: 'Teacher & Student Directory | BHU Tourism Club',
+    description: 'Discover and connect with the members building the future of tourism at BHU.',
+    category: 'MEMBERS'
   },
   'directory': {
     title: 'Business Directory | BHU Tourism Club',
@@ -338,6 +338,7 @@ module.exports = async (req, res) => {
       const colMap = { 
         'blog': 'posts', 
         'directory': 'listings', 
+        'members': 'profiles', 
         'entrepreneurs': 'profiles', 
         'knowledge': 'resources',
         'author': 'authors',

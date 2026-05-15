@@ -95,7 +95,7 @@ const EntrepreneurList = () => {
         pageKey="entrepreneurs"
         breadcrumbs={[
           { name: 'Home', path: '/' },
-          { name: 'Entrepreneurs', path: '/entrepreneurs' }
+          { name: 'Members', path: '/members' }
         ]}
       />
       {/* Header */}
@@ -103,10 +103,10 @@ const EntrepreneurList = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Badge className="bg-secondary text-primary mb-4">Community</Badge>
           <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-            Entrepreneurs
+            Teacher & Students
           </h1>
           <p className="text-lg text-primary max-w-2xl">
-            Connect with Bangladesh's most innovative founders and business leaders.
+            Connect with our vibrant community of teachers, students, and tourism leaders.
             Find mentors, partners, and collaborators.
           </p>
         </div>
@@ -118,11 +118,11 @@ const EntrepreneurList = () => {
           <div className="relative flex-1 max-w-md">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-400" />
             <Input
-              placeholder="Search entrepreneurs..."
+              placeholder="Search members..."
               value={search}
               onChange={(e) => updateFilters('search', e.target.value)}
               className="pl-10"
-              data-testid="entrepreneur-search-input"
+              data-testid="member-search-input"
             />
           </div>
           <Select value={industry || 'all'} onValueChange={(v) => updateFilters('industry', v)}>
@@ -169,7 +169,7 @@ const EntrepreneurList = () => {
         ) : profiles.length === 0 ? (
           <div className="text-center py-16">
             <Users className="w-16 h-16 text-stone-300 mx-auto mb-4" />
-            <p className="text-lg text-stone-500">No entrepreneurs found</p>
+            <p className="text-lg text-stone-500">No members found</p>
             {(search || industry || city) && (
               <Button
                 variant="outline"
@@ -187,7 +187,7 @@ const EntrepreneurList = () => {
               <div className="mb-12">
                 <h2 className="text-xl font-bold text-stone-900 mb-6 flex items-center gap-2">
                   <Star className="w-5 h-5 text-yellow-500 fill-yellow-500" />
-                  Featured Entrepreneurs
+                  Featured Members
                 </h2>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
                   {featuredProfiles.map((profile) => (
@@ -211,7 +211,7 @@ const EntrepreneurList = () => {
 };
 
 const ProfileCard = ({ profile, featured }) => (
-  <Link to={`/entrepreneurs/${profile.slug}`}>
+  <Link to={`/members/${profile.slug}`}>
     <Card className={`h-full border-stone-200 hover:border-secondary/20 hover:shadow-lg transition-all duration-200 rounded-2xl ${featured ? 'ring-2 ring-yellow-200' : ''}`}>
       <CardContent className="p-6">
         <div className="text-center">

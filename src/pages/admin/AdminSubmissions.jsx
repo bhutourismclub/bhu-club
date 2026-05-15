@@ -99,16 +99,16 @@ const AdminSubmissions = () => {
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
         <TabsList className="bg-stone-200/50 p-1">
           <TabsTrigger value="entrepreneurs" className="px-6">
-            Founders ({data.profiles.length})
+            Members ({data.profiles.length})
           </TabsTrigger>
           <TabsTrigger value="listings" className="px-6">
-            Businesses ({data.listings.length})
+            Partners/Directory ({data.listings.length})
           </TabsTrigger>
         </TabsList>
 
         <TabsContent value="entrepreneurs">
           {data.profiles.length === 0 ? (
-            <EmptyState message="No pending founder profiles" />
+            <EmptyState message="No pending member profiles" />
           ) : (
             <div className="grid gap-4">
               {data.profiles.map((p) => (
@@ -172,7 +172,7 @@ const AdminSubmissions = () => {
 
         <TabsContent value="listings">
           {data.listings.length === 0 ? (
-            <EmptyState message="No pending business listings" />
+            <EmptyState message="No pending directory listings" />
           ) : (
             <div className="grid gap-4">
               {data.listings.map((l) => (

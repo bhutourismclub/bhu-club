@@ -108,10 +108,10 @@ export const AuthProvider = ({ children }) => {
   };
 
   const masterAdminEmail = process.env.REACT_APP_ADMIN_EMAIL;
-  const isAdmin = user?.role === 'super_admin' || user?.role === 'editor' || (masterAdminEmail && user?.email === masterAdminEmail);
-  const isSuperAdmin = user?.role === 'super_admin' || (masterAdminEmail && user?.email === masterAdminEmail);
-  const isEntrepreneur = user?.role === 'entrepreneur';
-  const canCreatePost = ['super_admin', 'editor', 'contributor'].includes(user?.role) || (masterAdminEmail && user?.email === masterAdminEmail);
+  const isAdmin = ['super_admin', 'admin', 'editor'].includes(user?.role) || (masterAdminEmail && user?.email === masterAdminEmail);
+  const isSuperAdmin = ['super_admin', 'admin'].includes(user?.role) || (masterAdminEmail && user?.email === masterAdminEmail);
+  const isMember = user?.role === 'entrepreneur' || user?.role === 'member';
+  const canCreatePost = ['super_admin', 'admin', 'editor', 'contributor'].includes(user?.role) || (masterAdminEmail && user?.email === masterAdminEmail);
 
   return (
     <AuthContext.Provider
@@ -122,7 +122,7 @@ export const AuthProvider = ({ children }) => {
         logout,
         isAdmin,
         isSuperAdmin,
-        isEntrepreneur,
+        isMember,
         canCreatePost,
         isAuthenticated: !!user,
       }}

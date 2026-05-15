@@ -1,8 +1,6 @@
-const { S3Client, ListObjectsV2Command, PutObjectCommand, DeleteObjectCommand } = require('@aws-sdk/client-s3');
-const { getSignedUrl } = require('@aws-sdk/s3-request-presigner');
+const cloudinary = require('cloudinary').v2;
 const admin = require('firebase-admin');
 const axios = require('axios');
-const sharp = require('sharp');
 
 // Initialize Firebase Admin (Singleton)
 if (!admin.apps.length) {
@@ -16,10 +14,12 @@ if (!admin.apps.length) {
   }
 }
 
-const r2Client = new S3Client({
-  region: 'auto',
-  endpoint: `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
-  credentials: { accessKeyId: process.env.R2_ACCESS_KEY_ID, secretAccessKey: process.env.R2_SECRET_ACCESS_KEY },
+// Initialize Cloudinary
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+  secure: true
 });
 
 module.exports = async (req, res) => {
@@ -36,21 +36,23 @@ module.exports = async (req, res) => {
     await admin.auth().verifyIdToken(idToken);
 
     const { action } = req.query;
-    const bucketName = process.env.R2_BUCKET_NAME;
-    const publicUrl = process.env.R2_PUBLIC_URL;
 
     // ACTION: LIST
     if (action === 'list' && req.method === 'GET') {
-      const folderPrefix = process.env.R2_FOLDER_PREFIX || 'assets/';
-      const command = new ListObjectsV2Command({ Bucket: bucketName, Prefix: folderPrefix });
-      const response = await r2Client.send(command);
-      const mediaItems = (response.Contents || []).filter(item => ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'].includes(item.Key.split('.').pop().toLowerCase())).map(item => ({
-        url: `${publicUrl.replace(/\/$/, '')}/${item.Key}`,
-        fileName: item.Key.split('/').pop(),
-        contentType: `image/${item.Key.split('.').pop().toLowerCase()}`,
-        size: item.Size,
-        lastModified: item.LastModified,
-        key: item.Key,
+      const folderPrefix = process.env.CLOUDINARY_FOLDER || 'assets';
+      const result = await cloudinary.api.resources({
+        type: 'upload',
+        prefix: folderPrefix,
+        max_results: 100
+      });
+
+      const mediaItems = (result.resources || []).map(item => ({
+        url: item.secure_url,
+        fileName: item.public_id.split('/').pop(),
+        contentType: `image/${item.format}`,
+        size: item.bytes,
+        lastModified: item.created_at,
+        key: item.public_id,
       }));
       return res.status(200).json({ data: mediaItems });
     }
@@ -58,75 +60,57 @@ module.exports = async (req, res) => {
     // ACTION: DELETE
     if (action === 'delete' && req.method === 'DELETE') {
       const { key } = req.body;
-      if (!key) return res.status(400).json({ error: 'Key required' });
-      await r2Client.send(new DeleteObjectCommand({ Bucket: bucketName, Key: key }));
+      if (!key) return res.status(400).json({ error: 'Key (public_id) required' });
+      await cloudinary.uploader.destroy(key);
       return res.status(200).json({ success: true });
     }
 
-    // ACTION: UPLOAD (Presigned URL)
+    // ACTION: UPLOAD (Direct via Signature)
     if (action === 'upload' && req.method === 'POST') {
-      const { fileName, fileType, contentType } = req.body;
-      const folderPrefix = process.env.R2_FOLDER_PREFIX || '';
-      const uniqueKey = `${folderPrefix ? folderPrefix.replace(/\/$/, '') + '/' : ''}${fileType}/${Date.now()}-${Math.random().toString(36).substring(7)}.${fileName.split('.').pop()}`;
-      const command = new PutObjectCommand({ Bucket: bucketName, Key: uniqueKey, ContentType: contentType || 'image/jpeg' });
-      const uploadUrl = await getSignedUrl(r2Client, command, { expiresIn: 300 });
-      return res.status(200).json({ uploadUrl, publicUrl: `${publicUrl}/${uniqueKey}`, key: uniqueKey });
+      // For Admin, we can just return the signature for direct upload
+      const timestamp = Math.round((new Date()).getTime() / 1000);
+      const folder = process.env.CLOUDINARY_FOLDER || 'assets';
+      const signature = cloudinary.utils.api_sign_request(
+        { timestamp, folder },
+        process.env.CLOUDINARY_API_SECRET
+      );
+
+      return res.status(200).json({
+        signature,
+        timestamp,
+        cloudName: process.env.CLOUDINARY_CLOUD_NAME,
+        apiKey: process.env.CLOUDINARY_API_KEY,
+        folder
+      });
     }
 
-    // ACTION: OPTIMIZE
+    // ACTION: OPTIMIZE (Server-side)
     if (action === 'optimize' && req.method === 'POST') {
-      const { sourceUrl, fileBase64, contentType, fileName, width, height, quality = 80, format = 'auto', crop = false } = req.body;
-      let buffer;
-      let sourceMime = contentType;
-      if (sourceUrl) {
-        const response = await axios.get(sourceUrl, { responseType: 'arraybuffer' });
-        buffer = Buffer.from(response.data);
-        sourceMime = response.headers['content-type'] || sourceMime;
-      } else {
-        buffer = Buffer.from(fileBase64, 'base64');
-      }
-
-      const getExt = (mime) => {
-        const m = (mime || '').toLowerCase();
-        if (m.includes('png')) return 'png';
-        if (m.includes('webp')) return 'webp';
-        if (m.includes('gif')) return 'gif';
-        return 'jpg';
-      };
-
-      const targetExt = format !== 'auto' ? format : getExt(sourceMime);
-      const optimizedKey = `assets/optimized/${Date.now()}-${Math.random().toString(36).substring(2, 10)}.${targetExt}`;
+      const { sourceUrl, fileBase64, width, height, quality = 'auto', crop = 'fill' } = req.body;
       
-      let pipeline = sharp(buffer);
-      if (width || height) {
-        pipeline = pipeline.resize({ 
-          width: width ? Number(width) : undefined, 
-          height: height ? Number(height) : undefined, 
-          fit: crop ? 'cover' : 'inside',
-          withoutEnlargement: true 
-        });
-      }
+      let uploadSource;
+      if (sourceUrl) uploadSource = sourceUrl;
+      else if (fileBase64) uploadSource = `data:image/jpeg;base64,${fileBase64}`;
+      else return res.status(400).json({ error: 'Source required' });
 
-      let optimizedBuffer;
-      const qNum = Number(quality);
-      if (targetExt === 'png') optimizedBuffer = await pipeline.png({ quality: qNum, compressionLevel: 9 }).toBuffer();
-      else if (targetExt === 'webp') optimizedBuffer = await pipeline.webp({ quality: qNum }).toBuffer();
-      else if (targetExt === 'gif') optimizedBuffer = await pipeline.gif().toBuffer();
-      else optimizedBuffer = await pipeline.jpeg({ quality: qNum, mozjpeg: true }).toBuffer();
-
-      await r2Client.send(new PutObjectCommand({ 
-        Bucket: bucketName, 
-        Key: optimizedKey, 
-        ContentType: `image/${targetExt === 'jpg' ? 'jpeg' : targetExt}`, 
-        Body: optimizedBuffer 
-      }));
+      const result = await cloudinary.uploader.upload(uploadSource, {
+        folder: `${process.env.CLOUDINARY_FOLDER || 'assets'}/optimized`,
+        transformation: [
+          { 
+            width: width ? Number(width) : undefined, 
+            height: height ? Number(height) : undefined, 
+            crop: crop === 'cover' ? 'fill' : (crop ? 'limit' : undefined),
+            quality: quality,
+            fetch_format: 'auto'
+          }
+        ]
+      });
 
       return res.status(200).json({ 
-        publicUrl: `${publicUrl.replace(/\/$/, '')}/${optimizedKey}`, 
-        key: optimizedKey, 
+        publicUrl: result.secure_url, 
+        key: result.public_id, 
         optimized: true,
-        originalSize: buffer.length,
-        optimizedSize: optimizedBuffer.length
+        originalSize: result.bytes // Cloudinary returns the final size
       });
     }
 
@@ -136,3 +120,4 @@ module.exports = async (req, res) => {
     return res.status(500).json({ error: error.message });
   }
 };
+

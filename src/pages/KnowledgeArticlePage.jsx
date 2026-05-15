@@ -84,7 +84,7 @@ const KnowledgeArticlePage = () => {
         title={article.title}
         description={isFirestore ? (article.seo_description || article.excerpt) : article.description}
         type="article"
-        keywords={[article.title, article.subtitle, 'Entrepreneurship Knowledge', 'Business Guide'].filter(Boolean)}
+        keywords={[article.title, article.subtitle, 'Tourism Knowledge', 'Heritage Guide'].filter(Boolean)}
         breadcrumbs={[
           { name: 'Home', path: '/' },
           { name: 'Knowledge Hub', path: '/knowledge' },
@@ -168,7 +168,7 @@ const KnowledgeArticlePage = () => {
 
             {/* Main Content */}
             <article className="lg:col-span-3">
-              <div className="prose-entrepreneurship max-w-none">
+              <div className="prose-tourism max-w-none">
                 {isFirestore ? (
                   /* Firestore rich HTML content */
                   (() => {

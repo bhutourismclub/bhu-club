@@ -109,7 +109,7 @@ const PrivacyPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto">
             <Link to="/">
-              <Button variant="outline" className="border-secondary text-secondary hover:bg-stone-50">
+              <Button className="bg-transparent border border-secondary text-secondary hover:bg-secondary hover:text-white transition-colors">
                 <ArrowLeft className="mr-2 w-4 h-4" />
                 Back to Home
               </Button>
